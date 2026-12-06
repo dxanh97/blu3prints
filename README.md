@@ -17,4 +17,8 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Click a cell to pick a card (type to search, Enter picks the first match), right-click a cell to clear it. The grid is saved in the browser's localStorage.
+Open http://localhost:5173/blu3prints/. Click a cell to pick a card (type to search, Enter picks the first match), right-click a cell to clear it. The grid is saved in the browser's localStorage.
+
+## Deploy
+
+Pushes to `main` build and publish the site to GitHub Pages via `.github/workflows/deploy.yml` (https://dxanh97.github.io/blu3prints/). One-time setup: repo Settings → Pages → Source: **GitHub Actions**. The Vite `base` in `vite.config.js` must match the repo name.
