@@ -6,9 +6,9 @@ A floor planner for Blue Prince: a 9 × 5 grid where each cell can hold any room
 
 - `src/`: React + Vite app
 - `src/assets/rooms/`: room card PNGs named `room-direction.png` (`-n/-e/-s/-w`, `-ns/-ew`, `-ne/-nw/-se/-sw`)
-- `src/assets/other-rooms/`: all other card PNGs (upgrade variants like `room-upgrade-direction.png`, `-4` cards, the antechamber, misc tiles)
+- `src/assets/other-rooms/`: all other card PNGs (upgrade variants like `room-upgrade-direction.png`, `-4` cards, the antechamber, misc tiles). Only searched when the main search has no results (via the "Search other rooms" button).
 
-Both asset folders are loaded by the app (`src/cards.js`).
+Both folders are loaded by the app (`src/cards.js`).
 
 ## Run
 
