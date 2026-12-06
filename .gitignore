@@ -1,0 +1,10 @@
+# This folder is also the game install: only track the project files below.
+/*
+!/.gitignore
+!/README.md
+!/planner/
+!/Room Cards/
+!/tools/
+
+planner/node_modules/
+planner/dist/

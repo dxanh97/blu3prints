@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0f1a2b;
+  color: #e6edf7;
+  font-family: system-ui, sans-serif;
+}
+button { font: inherit; cursor: pointer; }
+
+.app { padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+header { display: flex; align-items: center; gap: 16px; }
+header h1 { margin: 0; font-size: 20px; }
+header button, .picker-bar button {
+  background: #1f3557; color: inherit; border: 1px solid #36547f; border-radius: 6px; padding: 6px 12px;
+}
+
+/* The 9×5 house grid: sized so all rows fit in the viewport */
+.grid {
+  display: grid;
+  gap: 4px;
+  height: calc(100vh - 80px);
+  aspect-ratio: 5 / 9;
+  max-width: 100%;
+}
+.cell {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px dashed #36547f;
+  border-radius: 4px;
+  background: #142339;
+  color: #4d6a94;
+  font-size: 28px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.cell:hover { border-color: #7aa7e0; }
+.cell.filled { border: none; }
+.cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
+  display: grid; place-items: center; z-index: 10;
+}
+.picker {
+  width: min(1000px, 94vw); height: 86vh;
+  background: #13213a; border: 1px solid #36547f; border-radius: 10px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.picker-bar { display: flex; gap: 8px; align-items: center; padding: 12px; border-bottom: 1px solid #26406a; }
+.picker-bar input {
+  flex: 1; padding: 8px 10px; font-size: 16px;
+  background: #0b1424; color: inherit; border: 1px solid #36547f; border-radius: 6px;
+}
+.count { color: #7f99be; font-size: 13px; min-width: 32px; text-align: right; }
+.results {
+  flex: 1; overflow-y: auto; padding: 12px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; align-content: start;
+}
+.result {
+  background: none; border: 2px solid transparent; border-radius: 6px; padding: 4px; color: inherit;
+  display: flex; flex-direction: column; gap: 4px; align-items: center;
+}
+.result:hover { border-color: #7aa7e0; }
+.result.selected { border-color: #f0c040; }
+.result img { width: 100%; aspect-ratio: 1; display: block; }
+.result span { font-size: 11px; color: #a9bbd6; word-break: break-all; }
