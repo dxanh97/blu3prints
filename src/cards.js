@@ -1,5 +1,5 @@
-// Every PNG in ../Room Cards, resolved to a served URL at build time.
-const modules = import.meta.glob('../../Room Cards/*.png', {
+// Every PNG in assets/rooms and assets/other-rooms, resolved to a served URL at build time.
+const modules = import.meta.glob('./assets/{rooms,other-rooms}/*.png', {
   eager: true,
   query: '?url',
   import: 'default',

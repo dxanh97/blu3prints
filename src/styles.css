@@ -14,12 +14,12 @@ header button, .picker-bar button {
   background: #1f3557; color: inherit; border: 1px solid #36547f; border-radius: 6px; padding: 6px 12px;
 }
 
-/* The 9×5 house grid: sized so all rows fit in the viewport */
+/* The 9×5 house grid plus one extra top row: sized so all rows fit in the viewport */
 .grid {
   display: grid;
   gap: 4px;
   height: calc(100vh - 80px);
-  aspect-ratio: 5 / 9;
+  aspect-ratio: 5 / 10;
   max-width: 100%;
 }
 .cell {
@@ -34,6 +34,7 @@ header button, .picker-bar button {
   place-items: center;
   overflow: hidden;
 }
+.cell.spacer { visibility: hidden; }
 .cell:hover { border-color: #7aa7e0; }
 .cell.filled { border: none; }
 .cell img { width: 100%; height: 100%; object-fit: cover; display: block; }

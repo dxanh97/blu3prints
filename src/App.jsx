@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { cards, cardById } from './cards.js'
 
-const ROWS = 9
+const ROWS = 10 // 9 house rows + 1 extra top row (only the middle column is usable)
 const COLS = 5
+const TOP_COL = 2 // zero-based index of the third column, the only active cell in the top row
 const STORAGE_KEY = 'bp-planner-grid'
 
 function loadGrid() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
     if (Array.isArray(saved) && saved.length === ROWS * COLS) return saved
+    // Older saves had 9 rows: shift them down under the new top row
+    if (Array.isArray(saved) && saved.length === (ROWS - 1) * COLS) return [...Array(COLS).fill(null), ...saved]
   } catch {}
   return Array(ROWS * COLS).fill(null)
 }
@@ -35,6 +38,10 @@ export default function App() {
 
       <div className="grid" style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}>
         {grid.map((id, i) => {
+          const row = Math.floor(i / COLS)
+          const col = i % COLS
+          // Top row: only the third column gets a cell; the rest are empty spacers
+          if (row === 0 && col !== TOP_COL) return <div key={i} className="cell spacer" aria-hidden="true" />
           const card = id && cardById[id]
           return (
             <button
@@ -45,7 +52,7 @@ export default function App() {
                 e.preventDefault()
                 setCell(i, null)
               }}
-              title={card ? `${id} (right-click to clear)` : `Row ${Math.floor(i / COLS) + 1}, col ${(i % COLS) + 1}`}
+              title={card ? `${id} (right-click to clear)` : row === 0 ? 'Top cell' : `Row ${row}, col ${col + 1}`}
             >
               {card ? <img src={card.url} alt={id} /> : <span>+</span>}
             </button>

@@ -1,10 +1,18 @@
-# This folder is also the game install: only track the project files below.
-/*
-!/.gitignore
-!/README.md
-!/planner/
-!/Room Cards/
-!/tools/
+# Dependencies
+node_modules/
 
-planner/node_modules/
-planner/dist/
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp

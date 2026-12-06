@@ -4,22 +4,17 @@ A floor planner for Blue Prince: a 9 × 5 grid where each cell can hold any room
 
 ## Layout
 
-- `planner/`: React + Vite app
-- `Room Cards/`: room card PNGs, named `room-direction.png` (`-n/-e/-s/-w`, `-ns/-ew`, `-4`)
-- `tools/export_room_cards.py`: re-extracts the cards from a game install with UnityPy
+- `src/`: React + Vite app
+- `src/assets/rooms/`: room card PNGs named `room-direction.png` (`-n/-e/-s/-w`, `-ns/-ew`, `-ne/-nw/-se/-sw`)
+- `src/assets/other-rooms/`: all other card PNGs (upgrade variants like `room-upgrade-direction.png`, `-4` cards, the antechamber, misc tiles)
+
+Both asset folders are loaded by the app (`src/cards.js`).
 
 ## Run
 
 ```
-npm --prefix planner install
-npm --prefix planner run dev
+npm install
+npm run dev
 ```
 
 Open http://localhost:5173. Click a cell to pick a card (type to search, Enter picks the first match), right-click a cell to clear it. The grid is saved in the browser's localStorage.
-
-## Re-extracting the cards
-
-```
-pip install UnityPy
-python tools/export_room_cards.py "<game folder>/BLUE PRINCE_Data" "Room Cards"
-```
