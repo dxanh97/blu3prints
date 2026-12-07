@@ -5,8 +5,8 @@ A floor planner for Blue Prince: a 9 × 5 grid where each cell can hold any room
 ## Layout
 
 - `src/`: React + Vite app
-- `src/assets/rooms/`: room WebP cards named `room-direction.webp` (`-n/-e/-s/-w`, `-ns/-ew`, `-ne/-nw/-se/-sw`), plus `vestibule-4.webp`
-- `src/assets/other-rooms/`: all other WebP cards (upgrade variants like `room-upgrade-direction.webp`, other `-4` cards, the antechamber, misc tiles). Only searched when the main search has no results (via the "Search other rooms" button).
+- `src/assets/rooms/`: room WebP cards named `room-direction.webp` (`-n/-e/-s/-w`, `-ns/-ew`, `-ne/-nw/-se/-sw`, `-4` for four-ways)
+- `src/assets/other-rooms/`: all other WebP cards (upgrade variants like `room-upgrade-direction.webp`, the antechamber, misc tiles). Only searched when the main search has no results (via the "Search other rooms" button).
 
 Both folders are loaded by the app (`src/cards.js`).
 
