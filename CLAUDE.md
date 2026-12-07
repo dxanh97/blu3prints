@@ -1,6 +1,10 @@
 # blu3prints
 
-Blue Prince floor planner: React 19 + Vite, no UI library. All styles are hand-written in `src/styles.css`; components live in `src/App.jsx`; room cards are loaded in `src/cards.js`, which takes each card's display name, room grouping and orientation from `src/rooms.json` (add new card images there too).
+Blue Prince floor planner: React 19 + Vite + TypeScript (strict), no UI library. All styles are hand-written in `src/styles.css`; components live in `src/App.tsx`; room cards are loaded in `src/cards.ts`, which takes each card's display name, room grouping and orientation from `src/rooms.json` (add new card images there too).
+
+## Code
+
+**No comments.** The code is the only source of truth: don't add comments (line, block, JSDoc or JSX `{/* */}`) to `.ts`, `.tsx` or `.css` files, and remove any you come across. Make intent clear through names, types and small functions instead.
 
 ## Design
 
@@ -9,4 +13,5 @@ Blue Prince floor planner: React 19 + Vite, no UI library. All styles are hand-w
 ## Commands
 
 - `npm run dev`: dev server (also configured in `.claude/launch.json`)
-- `npm run build`: production build; must pass before finishing
+- `npm run typecheck`: `tsc` type check only
+- `npm run build`: type check + production build; must pass before finishing

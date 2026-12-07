@@ -1,45 +1,79 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { cards, otherCards, cardById } from './cards.js';
-import { parseNote, noteToHtml, htmlToNote, noteIsBlank } from './notes.js';
+import type { ChangeEvent, ReactNode } from 'react';
+import { cards, otherCards, cardById } from './cards';
+import type { Card } from './cards';
+import { parseNote, noteToHtml, htmlToNote, noteIsBlank } from './notes';
 
-const ROWS = 10; // 9 house rows + 1 extra top row (only the middle column is usable)
+const ROWS = 10;
 const COLS = 5;
-const TOP_COL = 2; // zero-based index of the third column, the only active cell in the top row
+const TOP_COL = 2;
 const STORAGE_KEY = 'bp-planner-grid';
 const COL_LETTERS = 'ABCDE';
 const TOTAL_CELLS = (ROWS - 1) * COLS + 1;
 const LANTERNS_KEY = 'bp-planner-lanterns';
 const WALLS_KEY = 'bp-planner-walls';
 const NOTES_KEY = 'bp-planner-notes';
-const LANTERN_COLORS = ['yellow', 'orange', 'green', 'purple', 'blue', 'red'];
+const LANTERN_COLORS = ['yellow', 'orange', 'green', 'purple', 'blue', 'red'] as const;
 const ZOOM_KEY = 'bp-planner-zoom-level';
 const MENU_KEY = 'bp-planner-menu';
-const VIEW_KEY = 'bp-planner-view'; // what drafted cells show: 'rooms' (card art) or 'notes'
-const ZOOM_MIN = 0.1; // low enough to fit the whole plan in a short, wide window
-const ZOOM_MAX = 3; // 1 = the plan fills the width
+const VIEW_KEY = 'bp-planner-view';
+const ZOOM_MIN = 0.1;
+const ZOOM_MAX = 3;
 const ZOOM_STEP = 0.25;
 
-const clampZoom = (z) =>
+type LanternColor = (typeof LANTERN_COLORS)[number];
+type View = 'rooms' | 'notes';
+type Grid = (string | null)[];
+type Lanterns = Record<string, LanternColor>;
+type Walls = Record<string, true>;
+type Notes = Record<number, string>;
+type CellPos = { row: number; col: number };
+type Point = { x: number; y: number };
+
+interface Lantern {
+  key: string;
+  label: string;
+  left: string;
+  top: string;
+  start: boolean;
+  end: boolean;
+}
+
+interface Wall {
+  key: string;
+  dir: 'h' | 'v';
+  label: string;
+  left: string;
+  top: string;
+}
+
+interface DialogOptions {
+  eyebrow: string;
+  title: string;
+  message: string;
+  confirmLabel?: string;
+  danger?: boolean;
+  info?: boolean;
+  onConfirm?: () => void;
+}
+
+const clampZoom = (z: number) =>
   Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
-// The next multiple of ZOOM_STEP up (dir = 1) or down (dir = -1), so a pinched value like 137% snaps back to the steps
-const stepZoom = (dir) => (z) =>
+const stepZoom = (dir: 1 | -1) => (z: number) =>
   (dir > 0
     ? Math.floor(z / ZOOM_STEP + 0.001) + 1
     : Math.ceil(z / ZOOM_STEP - 0.001) - 1) * ZOOM_STEP;
 const loadZoom = () => clampZoom(Number(localStorage.getItem(ZOOM_KEY)) || 1);
 
-// Until the user zooms, the whole plan is fitted into the window, except on phones (the 600px breakpoint
-// in styles.css), where it stays at 100% so the rooms are big enough to tap.
-// Cells, gaps and strokes scale with zoom; the column letters and page margins don't.
-function defaultZoom(sheet) {
+function defaultZoom(sheet: HTMLElement): number {
   if (window.matchMedia('(max-width: 600px)').matches) return 1;
-  const px = (value) => parseFloat(value) || 0;
+  const px = (value: string) => parseFloat(value) || 0;
   const style = getComputedStyle(sheet);
   const label = px(style.getPropertyValue('--label'));
   const drawn = Number(sheet.style.getPropertyValue('--zoom')) || 1;
   const scaled =
     (px(style.paddingTop) +
-      sheet.querySelector('.plan').offsetHeight -
+      sheet.querySelector<HTMLElement>('.plan')!.offsetHeight -
       label) /
     drawn;
   const fixed =
@@ -47,50 +81,42 @@ function defaultZoom(sheet) {
     window.scrollY +
     label +
     px(style.getPropertyValue('--foot')) +
-    px(getComputedStyle(sheet.parentElement).paddingBottom);
-  const fit = Math.floor(((window.innerHeight - fixed) / scaled) * 100) / 100; // round down, so it never overflows
+    px(getComputedStyle(sheet.parentElement!).paddingBottom);
+  const fit = Math.floor(((window.innerHeight - fixed) / scaled) * 100) / 100;
   return clampZoom(Math.min(1, fit));
 }
 
-function loadGrid() {
+function loadGrid(): Grid {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
     if (Array.isArray(saved) && saved.length === ROWS * COLS) return saved;
-    // Older saves had 9 rows: shift them down under the new top row
     if (Array.isArray(saved) && saved.length === (ROWS - 1) * COLS)
       return [...Array(COLS).fill(null), ...saved];
   } catch {}
   return Array(ROWS * COLS).fill(null);
 }
 
-// Ranks are counted from the bottom of the house (rank 1) up to rank 9; the extra top row has no rank.
-const rankOf = (row) => (row === 0 ? null : ROWS - row);
-const cellCode = (row, col) =>
+const rankOf = (row: number) => (row === 0 ? null : ROWS - row);
+const cellCode = (row: number, col: number) =>
   row === 0 ? 'TOP' : `${COL_LETTERS[col]}${rankOf(row)}`;
 
-const titleCase = (w) => w[0].toUpperCase() + w.slice(1);
+const titleCase = (w: string) => w[0].toUpperCase() + w.slice(1);
 
-// Lanterns sit in the gaps between cells, and in the gap between the outer cells and the house frame.
-// Inner keys: "h:r:c" is between (r, c) and (r, c + 1); "v:r:c" is between (r, c) and (r + 1, c).
-// Outer keys: "ot:c" above column c, "ol:r" / "or:r" left / right of row r,
-// "tl" / "tr" left / right of the top cell.
-const LANTERNS = (() => {
-  const list = [];
-  // x is the lantern's horizontal position in cell units, used to keep its menu inside the page
-  const add = (key, label, x, left, top) =>
+const LANTERNS = ((): Lantern[] => {
+  const list: Lantern[] = [];
+  const add = (key: string, label: string, x: number, left: string, top: string) =>
     list.push({ key, label, left, top, start: x < 1, end: x >= 3.5 });
 
-  const midGap = 'calc(var(--gap) / 2)'; // outer circles sit mid-way between the cell edge and the house frame
-  const colX = (c) =>
+  const midGap = 'calc(var(--gap) / 2)';
+  const colX = (c: number) =>
     `calc(var(--label) + var(--gap) + ${c} * (var(--cell) + var(--gap)) + var(--cell) / 2)`;
-  const rowY = (r) =>
+  const rowY = (r: number) =>
     `calc(${r} * (var(--cell) + var(--gap)) + var(--cell) / 2)`;
-  const leftEdge = (c) =>
+  const leftEdge = (c: number) =>
     `calc(var(--label) + var(--gap) + ${c} * (var(--cell) + var(--gap)))`;
-  const rightEdge = (c) =>
+  const rightEdge = (c: number) =>
     `calc(var(--label) + var(--gap) + ${c} * (var(--cell) + var(--gap)) + var(--cell))`;
 
-  // Between neighbouring cells
   for (let r = 1; r < ROWS; r++) {
     for (let c = 0; c < COLS - 1; c++) {
       add(
@@ -115,7 +141,6 @@ const LANTERNS = (() => {
     }
   }
 
-  // Outside the house: top, left and right sides of the frame (none along the bottom)
   for (let c = 0; c < COLS; c++) {
     const topRow = c === TOP_COL ? 0 : 1;
     add(
@@ -158,18 +183,14 @@ const LANTERNS = (() => {
   );
   return list;
 })();
-// Walls run between the closest corners of neighbouring rooms, along both edges of each gap.
-// "lh:r:c:top|bottom" crosses the gap between (r, c) and (r, c + 1);
-// "lv:r:c:left|right" crosses the gap between (r, c) and (r + 1, c).
-// The top row has four more rooms beside the top room. They can't be drafted, but walls can run between them.
-const roomCode = (row, col) =>
+const roomCode = (row: number, col: number) =>
   row === 0 && col !== TOP_COL ? `${COL_LETTERS[col]}10` : cellCode(row, col);
 
-const WALLS = (() => {
-  const list = [];
-  const cellX = (c) =>
+const WALLS = ((): Wall[] => {
+  const list: Wall[] = [];
+  const cellX = (c: number) =>
     `calc(var(--label) + var(--gap) + ${c} * (var(--cell) + var(--gap)))`;
-  const cellY = (r) => `calc(${r} * (var(--cell) + var(--gap)))`;
+  const cellY = (r: number) => `calc(${r} * (var(--cell) + var(--gap)))`;
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS - 1; c++) {
       for (const [edge, dy] of [
@@ -206,20 +227,20 @@ const WALLS = (() => {
 })();
 const WALL_KEYS = new Set(WALLS.map((l) => l.key));
 
-// Walls are stored as a list of the keys that are solid
-const cleanWalls = (raw) =>
+const cleanWalls = (raw: unknown): Walls =>
   Array.isArray(raw)
     ? Object.fromEntries(
         raw.filter((k) => WALL_KEYS.has(k)).map((k) => [k, true]),
       )
     : {};
 
-function loadWalls() {
+function loadWalls(): Walls {
   try {
     return cleanWalls(
       JSON.parse(
         localStorage.getItem(WALLS_KEY) ??
-          localStorage.getItem('bp-planner-lines'),
+          localStorage.getItem('bp-planner-lines') ??
+          'null',
       ),
     );
   } catch {
@@ -227,22 +248,22 @@ function loadWalls() {
   }
 }
 
-const LANTERN_BY_KEY = Object.fromEntries(LANTERNS.map((m) => [m.key, m]));
+const LANTERN_BY_KEY: Record<string, Lantern> = Object.fromEntries(LANTERNS.map((m) => [m.key, m]));
 
-// Keep only known lanterns with a known colour
-const cleanLanterns = (raw) =>
+const cleanLanterns = (raw: unknown): Lanterns =>
   Object.fromEntries(
     Object.entries(raw && typeof raw === 'object' ? raw : {}).filter(
       ([k, v]) => LANTERN_BY_KEY[k] && LANTERN_COLORS.includes(v),
     ),
   );
 
-function loadLanterns() {
+function loadLanterns(): Lanterns {
   try {
     return cleanLanterns(
       JSON.parse(
         localStorage.getItem(LANTERNS_KEY) ??
-          localStorage.getItem('bp-planner-marks'),
+          localStorage.getItem('bp-planner-marks') ??
+          'null',
       ),
     );
   } catch {
@@ -250,8 +271,7 @@ function loadLanterns() {
   }
 }
 
-// Notes belong to a drafted cell: { cellIndex: text }
-const cleanNotes = (raw) =>
+const cleanNotes = (raw: unknown): Notes =>
   Object.fromEntries(
     Object.entries(raw && typeof raw === 'object' ? raw : {}).filter(
       ([k, v]) =>
@@ -263,53 +283,53 @@ const cleanNotes = (raw) =>
     ),
   );
 
-function loadNotes() {
+function loadNotes(): Notes {
   try {
-    return cleanNotes(JSON.parse(localStorage.getItem(NOTES_KEY)));
+    return cleanNotes(JSON.parse(localStorage.getItem(NOTES_KEY) ?? 'null'));
   } catch {
     return {};
   }
 }
 
-// "The Pool · N": a card's room name and orientation, for labels and tooltips
-const cardLabel = (card) => (card.dir ? `${card.name} · ${card.dir}` : card.name);
+const cardLabel = (card: Card) => (card.dir ? `${card.name} · ${card.dir}` : card.name);
+
+const cardOf = (id: string | null | undefined) => (id ? cardById[id] : undefined);
 
 export default function App() {
   const [grid, setGrid] = useState(loadGrid);
-  const [picking, setPicking] = useState(null); // cell index the directory is drafting
-  const [inspecting, setInspecting] = useState(null); // drafted cell index whose room dialog is open
-  const [notes, setNotes] = useState(loadNotes); // { cellIndex: text }
-  const [hover, setHover] = useState(null); // { row, col } under the pointer, for the drafting crosshair
-  const [lanterns, setLanterns] = useState(loadLanterns); // { lanternKey: colour }
-  const [walls, setWalls] = useState(loadWalls); // { wallKey: true } for the solid walls
-  const [dialog, setDialog] = useState(null); // confirm / info modal: { eyebrow, title, message, ... }
-  const [openLantern, setOpenLantern] = useState(null); // lantern key whose colour menu is open
-  const [zoom, setZoom] = useState(loadZoom); // a view setting, so it isn't part of the exported plan
-  const sheetRef = useRef(null);
-  const anchorRef = useRef(null); // the point of the plan that should stay put while zooming
+  const [picking, setPicking] = useState<number | null>(null);
+  const [inspecting, setInspecting] = useState<number | null>(null);
+  const [notes, setNotes] = useState(loadNotes);
+  const [hover, setHover] = useState<CellPos | null>(null);
+  const [lanterns, setLanterns] = useState(loadLanterns);
+  const [walls, setWalls] = useState(loadWalls);
+  const [dialog, setDialog] = useState<DialogOptions | null>(null);
+  const [openLantern, setOpenLantern] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(loadZoom);
+  const sheetRef = useRef<HTMLElement>(null);
+  const anchorRef = useRef<{ x: number; y: number; fx: number; fy: number } | null>(null);
   const zoomChosenRef = useRef(localStorage.getItem(ZOOM_KEY) !== null);
   const [menuOpen, setMenuOpen] = useState(() => {
     const saved = localStorage.getItem(MENU_KEY);
-    return saved ? saved === 'open' : window.innerWidth > 960; // on small screens it would cover the plan
+    return saved ? saved === 'open' : window.innerWidth > 960;
   });
 
   useEffect(() => {
     localStorage.setItem(MENU_KEY, menuOpen ? 'open' : 'collapsed');
   }, [menuOpen]);
 
-  // A view setting like zoom: saved in this browser, not part of the exported plan
-  const [view, setView] = useState(() =>
+  const [view, setView] = useState<View>(() =>
     localStorage.getItem(VIEW_KEY) === 'notes' ? 'notes' : 'rooms',
   );
   useEffect(() => {
     localStorage.setItem(VIEW_KEY, view);
   }, [view]);
 
-  // `next` maps the current zoom to the new one; `point` is in client coordinates (default: middle of the view)
-  const zoomTo = (next, point) => {
+  const zoomTo = (next: (z: number) => number, point?: Point) => {
     const sheet = sheetRef.current;
+    if (!sheet) return;
     const s = sheet.getBoundingClientRect();
-    const p = sheet.querySelector('.plan').getBoundingClientRect();
+    const p = sheet.querySelector('.plan')!.getBoundingClientRect();
     const x =
       point?.x ??
       (Math.max(s.left, 0) + Math.min(s.right, window.innerWidth)) / 2;
@@ -326,19 +346,18 @@ export default function App() {
     setZoom((z) => clampZoom(next(z)));
   };
 
-  // Back to the default view: forget the chosen zoom, so the plan is fitted again from now on
   const fitPlan = () => {
     zoomChosenRef.current = false;
     anchorRef.current = null;
     localStorage.removeItem(ZOOM_KEY);
-    setZoom(defaultZoom(sheetRef.current));
+    if (sheetRef.current) setZoom(defaultZoom(sheetRef.current));
     window.scrollTo(0, 0);
   };
 
-  // Before the first paint, and again when the window is resized
   useLayoutEffect(() => {
     const fit = () => {
-      if (!zoomChosenRef.current) setZoom(defaultZoom(sheetRef.current));
+      if (!zoomChosenRef.current && sheetRef.current)
+        setZoom(defaultZoom(sheetRef.current));
     };
     fit();
     window.addEventListener('resize', fit);
@@ -347,14 +366,14 @@ export default function App() {
 
   useLayoutEffect(() => {
     const anchor = anchorRef.current;
-    if (!anchor) return; // first render: the default isn't saved, only a zoom the user chose
+    if (!anchor) return;
     anchorRef.current = null;
     localStorage.setItem(ZOOM_KEY, String(zoom));
     const sheet = sheetRef.current;
-    const p = sheet.querySelector('.plan').getBoundingClientRect();
+    if (!sheet) return;
+    const p = sheet.querySelector('.plan')!.getBoundingClientRect();
     sheet.scrollLeft += p.left + anchor.fx * p.width - anchor.x;
     const dy = p.top + anchor.fy * p.height - anchor.y;
-    // The plan is usually taller than the window: scroll whichever of the sheet or the page is doing the scrolling
     if (
       sheet.scrollHeight > sheet.clientHeight + 1 &&
       sheet.classList.contains('zoomed')
@@ -363,13 +382,13 @@ export default function App() {
     else window.scrollBy(0, dy);
   }, [zoom]);
 
-  // Pinch on a trackpad (or Ctrl + scroll) zooms the plan instead of the page. Needs a non-passive listener.
   useEffect(() => {
     const sheet = sheetRef.current;
-    const onWheel = (e) => {
+    if (!sheet) return;
+    const onWheel = (e: WheelEvent) => {
       if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
-      const delta = Math.max(-25, Math.min(25, e.deltaY)); // a mouse wheel notch is much bigger than a pinch step
+      const delta = Math.max(-25, Math.min(25, e.deltaY));
       zoomTo((z) => z * Math.exp(-delta * 0.01), {
         x: e.clientX,
         y: e.clientY,
@@ -395,7 +414,7 @@ export default function App() {
     localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
   }, [notes]);
 
-  const toggleWall = (key) =>
+  const toggleWall = (key: string) =>
     setWalls((l) => {
       const { [key]: on, ...rest } = l;
       return on ? rest : { ...rest, [key]: true };
@@ -403,9 +422,9 @@ export default function App() {
 
   useEffect(() => {
     if (!openLantern) return;
-    const onDown = (e) =>
-      !e.target.closest('.lantern, .lantern-pop') && setOpenLantern(null);
-    const onKey = (e) => e.key === 'Escape' && setOpenLantern(null);
+    const onDown = (e: MouseEvent) =>
+      !(e.target as Element).closest('.lantern, .lantern-pop') && setOpenLantern(null);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpenLantern(null);
     document.addEventListener('mousedown', onDown);
     window.addEventListener('keydown', onKey);
     return () => {
@@ -414,7 +433,7 @@ export default function App() {
     };
   }, [openLantern]);
 
-  const setLantern = (key, color) => {
+  const setLantern = (key: string, color: LanternColor | null) => {
     setLanterns((m) => {
       const { [key]: _, ...rest } = m;
       return color ? { ...rest, [key]: color } : rest;
@@ -422,17 +441,16 @@ export default function App() {
     setOpenLantern(null);
   };
 
-  const setCell = (index, id) =>
+  const setCell = (index: number, id: string | null) =>
     setGrid((g) => g.map((v, i) => (i === index ? id : v)));
 
-  const setNote = (index, text) =>
+  const setNote = (index: number, text: string) =>
     setNotes((n) => {
       const { [index]: _, ...rest } = n;
       return text ? { ...rest, [index]: text } : rest;
     });
 
-  // Clearing a cell takes its notes with it, so ask first when there is something written
-  const clearCell = (index) => {
+  const clearCell = (index: number) => {
     const wipe = () => {
       setCell(index, null);
       setNote(index, '');
@@ -450,26 +468,25 @@ export default function App() {
     });
   };
 
-  const placed = grid.filter((id) => id && cardById[id]).length;
+  const placed = grid.filter(cardOf).length;
   const complete = placed >= TOTAL_CELLS;
 
-  const fileRef = useRef(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  const importJson = async (e) => {
-    const file = e.target.files[0];
-    e.target.value = ''; // allow re-importing the same file
+  const importJson = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     try {
       const data = JSON.parse(await file.text());
-      const incoming = Array.isArray(data) ? data : data?.grid;
+      const incoming: unknown = Array.isArray(data) ? data : data?.grid;
       if (!Array.isArray(incoming) || incoming.length !== ROWS * COLS) {
         throw new Error(
           `Expected a grid of ${ROWS * COLS} cells (${ROWS} rows × ${COLS} columns).`,
         );
       }
-      // Unknown room IDs and the unusable top-row spacers become empty
       let dropped = 0;
-      const next = incoming.map((id, i) => {
+      const next: Grid = incoming.map((id, i) => {
         if (id == null) return null;
         if (
           typeof id !== 'string' ||
@@ -484,7 +501,7 @@ export default function App() {
       const nextLanterns = cleanLanterns(data?.lanterns ?? data?.marks);
       const nextWalls = cleanWalls(data?.walls ?? data?.lines);
       const nextNotes = Object.fromEntries(
-        Object.entries(cleanNotes(data?.notes)).filter(([i]) => next[i]),
+        Object.entries(cleanNotes(data?.notes)).filter(([i]) => next[Number(i)]),
       );
       setDialog({
         eyebrow: 'Import plan',
@@ -506,7 +523,7 @@ export default function App() {
       setDialog({
         eyebrow: 'Import failed',
         title: 'Could not import',
-        message: err.message,
+        message: err instanceof Error ? err.message : String(err),
         info: true,
       });
     }
@@ -551,6 +568,8 @@ export default function App() {
       },
     });
 
+  const inspectedCard = inspecting === null ? undefined : cardOf(grid[inspecting]);
+
   return (
     <div className={`app${menuOpen ? '' : ' collapsed'}`}>
       {!menuOpen && (
@@ -565,7 +584,6 @@ export default function App() {
         </button>
       )}
 
-      {/* Before the title block, so the menu covers it where they overlap */}
       <div className="zoom" role="group" aria-label="Zoom">
         <button
           className="btn btn-icon"
@@ -804,10 +822,10 @@ export default function App() {
 
       {dialog && <ConfirmDialog {...dialog} onClose={() => setDialog(null)} />}
 
-      {inspecting !== null && (
+      {inspecting !== null && inspectedCard && (
         <RoomDialog
           code={cellCode(Math.floor(inspecting / COLS), inspecting % COLS)}
-          id={grid[inspecting]}
+          card={inspectedCard}
           note={notes[inspecting] ?? ''}
           onNote={(text) => setNote(inspecting, text)}
           onClear={() => {
@@ -838,7 +856,18 @@ export default function App() {
   );
 }
 
-function Row({ row, grid, notes, hover, onHover, onPick, onInspect, onClear }) {
+interface RowProps {
+  row: number;
+  grid: Grid;
+  notes: Notes | null;
+  hover: CellPos | null;
+  onHover: (cell: CellPos) => void;
+  onPick: (index: number) => void;
+  onInspect: (index: number) => void;
+  onClear: (index: number) => void;
+}
+
+function Row({ row, grid, notes, hover, onHover, onPick, onInspect, onClear }: RowProps) {
   const rank = rankOf(row);
   return (
     <>
@@ -851,10 +880,9 @@ function Row({ row, grid, notes, hover, onHover, onPick, onInspect, onClear }) {
       </div>
       {Array.from({ length: COLS }, (_, col) => {
         const i = row * COLS + col;
-        // Top row: only the third column gets a cell; the rest are empty spacers
         if (row === 0 && col !== TOP_COL) return null;
         const id = grid[i];
-        const card = id && cardById[id];
+        const card = cardOf(id);
         const code = cellCode(row, col);
         return (
           <button
@@ -880,7 +908,6 @@ function Row({ row, grid, notes, hover, onHover, onPick, onInspect, onClear }) {
             }
           >
             {card && notes ? (
-              // Notes view: the room name over its notes, in place of the card art
               <span className="cell-note" aria-hidden="true">
                 <span className="cell-note-room">{card.name}</span>
                 {!noteIsBlank(notes[i]) ? (
@@ -908,7 +935,6 @@ function Row({ row, grid, notes, hover, onHover, onPick, onInspect, onClear }) {
   );
 }
 
-// Replaces the browser's confirm()/alert(). `info` shows a single OK button instead of Cancel + action.
 function ConfirmDialog({
   eyebrow,
   title,
@@ -918,17 +944,16 @@ function ConfirmDialog({
   info,
   onConfirm,
   onClose,
-}) {
-  const focusRef = useRef(null);
+}: DialogOptions & { onClose: () => void }) {
+  const focusRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     focusRef.current?.focus();
-    const onKey = (e) => e.key === 'Escape' && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  // A destructive action starts on Cancel, so a stray Enter can't trigger it
   const cancel = (
     <button className="btn" onClick={onClose} ref={danger ? focusRef : null}>
       Cancel
@@ -961,7 +986,7 @@ function ConfirmDialog({
               <button
                 className={`btn${danger ? ' btn-redline' : ''}`}
                 onClick={() => {
-                  onConfirm();
+                  onConfirm?.();
                   onClose();
                 }}
                 ref={danger ? null : focusRef}
@@ -976,18 +1001,26 @@ function ConfirmDialog({
   );
 }
 
-// Opened from a drafted cell. Notes save as they're typed, so closing never loses anything.
-function RoomDialog({ code, id, note, onNote, onClear, onReselect, onClose }) {
-  const { name, dir } = cardById[id];
-  const layoutRef = useRef(null);
-  const bodyRef = useRef(null);
+interface RoomDialogProps {
+  code: string;
+  card: Card;
+  note: string;
+  onNote: (text: string) => void;
+  onClear: () => void;
+  onReselect: () => void;
+  onClose: () => void;
+}
 
-  // The card is a square as tall as the details column beside it.
-  // CSS can't size a grid column from its row's height, so measure it (and again whenever the column resizes).
+function RoomDialog({ code, card, note, onNote, onClear, onReselect, onClose }: RoomDialogProps) {
+  const { name, dir } = card;
+  const layoutRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+
   useLayoutEffect(() => {
     const body = bodyRef.current;
+    if (!body) return;
     const fit = () =>
-      layoutRef.current.style.setProperty('--art', `${Math.round(body.offsetHeight)}px`);
+      layoutRef.current?.style.setProperty('--art', `${Math.round(body.offsetHeight)}px`);
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(body);
@@ -995,13 +1028,12 @@ function RoomDialog({ code, id, note, onNote, onClear, onReselect, onClose }) {
   }, []);
 
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
   return (
-    // Closes on a press that starts on the scrim, so selecting text and letting go outside doesn't
     <div
       className="overlay"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
@@ -1019,9 +1051,8 @@ function RoomDialog({ code, id, note, onNote, onClear, onReselect, onClose }) {
         >
           <Icon name="close" />
         </button>
-        {/* Card on the left; name, notes and actions on the right (stacked on narrow screens) */}
         <div className="room-layout" ref={layoutRef}>
-          <img className="room-art" src={cardById[id].url} alt={cardLabel(cardById[id])} />
+          <img className="room-art" src={card.url} alt={cardLabel(card)} />
           <div className="room-body" ref={bodyRef}>
             <div className="picker-title">
               <span className="eyebrow">Drafted room{dir && ` · ${dir}`}</span>
@@ -1045,10 +1076,9 @@ function RoomDialog({ code, id, note, onNote, onClear, onReselect, onClose }) {
   );
 }
 
-// A note's formatting as inline elements, for the plan's notes view
-function NoteText({ note }) {
+function NoteText({ note }: { note: string }) {
   return parseNote(note).map(({ text, bold, italic }, i) => {
-    let el = text;
+    let el: ReactNode = text;
     if (italic) el = <em>{el}</em>;
     if (bold) el = <strong>{el}</strong>;
     return <Fragment key={i}>{el}</Fragment>;
@@ -1058,34 +1088,32 @@ function NoteText({ note }) {
 const FORMATS = [
   { command: 'bold', label: 'Bold', icon: 'bold' },
   { command: 'italic', label: 'Italic', icon: 'italic' },
-];
+] as const;
 
-// Rich notes field: bold and italic, saved as **markers** on every input.
-// Uncontrolled: the HTML is set once on open, so typing never resets the caret.
-function NoteEditor({ note, onNote }) {
-  const ref = useRef(null);
-  const [active, setActive] = useState({ bold: false, italic: false });
-  const [empty, setEmpty] = useState(!note); // shows the placeholder
+type Format = (typeof FORMATS)[number]['command'];
+
+function NoteEditor({ note, onNote }: { note: string; onNote: (text: string) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<Record<Format, boolean>>({ bold: false, italic: false });
+  const [empty, setEmpty] = useState(!note);
 
   useEffect(() => {
     const field = ref.current;
+    if (!field) return;
     field.innerHTML = noteToHtml(note);
-    // Focus once on open, with the caret after the existing text
     field.focus();
     const range = document.createRange();
     range.selectNodeContents(field);
     range.collapse(false);
     const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    sel?.removeAllRanges();
+    sel?.addRange(range);
   }, []);
 
-  // Keep Bold / Italic pressed while the caret is in formatted text
   useEffect(() => {
     const sync = () => {
       const sel = window.getSelection();
-      if (!sel.rangeCount || !ref.current.contains(sel.anchorNode)) return;
+      if (!sel?.rangeCount || !ref.current?.contains(sel.anchorNode)) return;
       setActive({
         bold: document.queryCommandState('bold'),
         italic: document.queryCommandState('italic'),
@@ -1097,13 +1125,14 @@ function NoteEditor({ note, onNote }) {
 
   const save = () => {
     const field = ref.current;
+    if (!field) return;
     const text = htmlToNote(field);
     setEmpty(!field.textContent && !field.querySelector('br + br, div'));
     onNote(text);
   };
 
-  const format = (command) => {
-    ref.current.focus();
+  const format = (command: Format) => {
+    ref.current?.focus();
     document.execCommand(command);
     setActive((a) => ({ ...a, [command]: document.queryCommandState(command) }));
     save();
@@ -1120,7 +1149,6 @@ function NoteEditor({ note, onNote }) {
             <button
               key={command}
               className="btn btn-icon"
-              // Keep the selection in the field while pressing the button
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => format(command)}
               aria-label={label}
@@ -1143,15 +1171,13 @@ function NoteEditor({ note, onNote }) {
         data-placeholder="Clues, codes, things to come back to…"
         onInput={save}
         onKeyDown={(e) => {
-          // Enter adds a line break rather than a new block, so the stored text keeps plain newlines
-          if (e.key === 'Enter' && !e.isComposing) {
+          if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
             e.preventDefault();
             document.execCommand('insertLineBreak');
             save();
           }
         }}
         onPaste={(e) => {
-          // Pasted text comes in unformatted
           e.preventDefault();
           document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
         }}
@@ -1160,20 +1186,26 @@ function NoteEditor({ note, onNote }) {
   );
 }
 
-function Picker({ code, current, onPick, onClose }) {
+interface PickerProps {
+  code: string;
+  current: string | null;
+  onPick: (id: string | null) => void;
+  onClose: () => void;
+}
+
+function Picker({ code, current, onPick, onClose }: PickerProps) {
   const [query, setQuery] = useState('');
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     inputRef.current?.focus();
-    const onKey = (e) => e.key === 'Escape' && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const [searchOther, setSearchOther] = useState(false); // opt-in search of the other-rooms folder
+  const [searchOther, setSearchOther] = useState(false);
 
-  // Card search text uses spaces for dashes ("aquarium eel e"), so dashes in the query count as spaces too
   const terms = useMemo(
     () =>
       query
@@ -1186,28 +1218,26 @@ function Picker({ code, current, onPick, onClose }) {
     () => cards.filter((c) => terms.every((t) => c.search.includes(t))),
     [terms],
   );
-  // Other rooms are only searched after the main directory came up empty and the user asked for them
   const showingOther = searchOther && mainResults.length === 0;
   const results = useMemo(() => {
     const found = showingOther
       ? otherCards.filter((c) => terms.every((t) => c.search.includes(t)))
       : mainResults;
     if (!current) return found;
-    // Editing a drafted room: its card comes first, then its other orientations, then everything else
     const room = cardById[current]?.room;
-    const rank = (c) => (c.id === current ? 0 : c.room === room ? 1 : 2);
+    const rank = (c: Card) => (c.id === current ? 0 : c.room === room ? 1 : 2);
     return found
-      .map((c, i) => [c, i])
+      .map((c, i) => [c, i] as const)
       .sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1])
       .map(([c]) => c);
   }, [showingOther, mainResults, terms, current]);
 
-  // Group orientations of the same room under one heading
   const groups = useMemo(() => {
-    const map = new Map();
+    const map = new Map<string, Card[]>();
     for (const c of results) {
-      if (!map.has(c.room)) map.set(c.room, []);
-      map.get(c.room).push(c);
+      const group = map.get(c.room);
+      if (group) group.push(c);
+      else map.set(c.room, [c]);
     }
     return [...map];
   }, [results]);
@@ -1319,10 +1349,8 @@ function Picker({ code, current, onPick, onClose }) {
   );
 }
 
-// Decorative compass for the directory: N is up, matching the N/E/S/W tags on the cards.
-// Each point is split into a solid half and an open half.
 function CompassRose() {
-  const point = (angle, length, half) => (
+  const point = (angle: number, length: number, half: number) => (
     <g key={angle} transform={`rotate(${angle})`}>
       <path
         className="compass-solid"
@@ -1344,7 +1372,6 @@ function CompassRose() {
           d="M0 -47V-58"
         />
       ))}
-      {/* diagonals first, so the four cardinal points sit on top */}
       {[45, 135, 225, 315].map((angle) => point(angle, 55, 8))}
       {[0, 90, 180, 270].map((angle) => point(angle, 74, 11))}
       <text y="-87">N</text>
@@ -1365,14 +1392,16 @@ const ICONS = {
   plus: 'M12 5v14M5 12h14',
   swap: 'M4 8h15m0 0l-4-4m4 4l-4 4M20 16H5m0 0l4-4m-4 4l4 4',
   menu: 'M4 7h16M4 12h16M4 17h16',
-  collapse: 'M4 5h16v14H4zM15 5v14M8 9l3 3-3 3', // side panel with an arrow pushing it away
-  image: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9.5h.01', // framed picture
+  collapse: 'M4 5h16v14H4zM15 5v14M8 9l3 3-3 3',
+  image: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9.5h.01',
   bold: 'M7 5h6a3.5 3.5 0 0 1 0 7H7zm0 7h7a3.5 3.5 0 0 1 0 7H7z',
   italic: 'M10 5h8M6 19h8M14 5l-4 14',
-  note: 'M6 4h12v16H6zM9 9h6M9 13h6M9 17h3', // sheet with ruled lines
+  note: 'M6 4h12v16H6zM9 9h6M9 13h6M9 17h3',
 };
 
-function Icon({ name }) {
+type IconName = keyof typeof ICONS;
+
+function Icon({ name }: { name: IconName }) {
   return (
     <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d={ICONS[name]} />

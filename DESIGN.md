@@ -2,7 +2,7 @@
 
 The visual and interaction rules for the Blue Prince Planner. Every UI change follows this file. If a change needs something the spec doesn't cover, extend the spec in the same change, so the next agent inherits the decision.
 
-Source of truth: tokens and components live in [`src/styles.css`](src/styles.css), markup in [`src/App.jsx`](src/App.jsx), fonts and favicon in [`index.html`](index.html).
+Source of truth: tokens and components live in [`src/styles.css`](src/styles.css), markup in [`src/App.tsx`](src/App.tsx), fonts and favicon in [`index.html`](index.html).
 
 ---
 
@@ -173,7 +173,7 @@ States: hover → `rgba(255,255,255,.09)` fill and `--line` border (redline: tin
 There is deliberately **no filled "primary" button**. If one is ever needed, it's a solid `--accent` fill with `--accent-ink` text, and at most one per view.
 
 ### Icon `<Icon name>`
-24×24 stroke paths in the `ICONS` map in `App.jsx`, rendered at 16px with `stroke: currentColor`, 1.8 width, round caps. Add new icons to the map in the same style (single path, no fills). Always `aria-hidden`.
+24×24 stroke paths in the `ICONS` map in `App.tsx`, rendered at 16px with `stroke: currentColor`, 1.8 width, round caps. Add new icons to the map in the same style (single path, no fills). Always `aria-hidden`.
 
 ### Title block `.titleblock` / `.tb-row`
 Framed panel split into rows by `--line-soft` dividers, like a drawing's title block. The brand row holds the "Collapse menu" icon button (see Layout). Each row is eyebrow + content. `.tb-split` makes two side-by-side cells with a vertical divider. New app-level info and actions go here as a new `.tb-row`, not in a floating toolbar.
@@ -243,7 +243,7 @@ Clicking a drafted cell opens this; an empty cell goes straight to the directory
 ### Note editor `.notes` / `.notes-field`
 `.notes-head` puts the "Notes" eyebrow on the left and `.notes-tools` on the right: **Bold** and **Italic** icon toggles (`.btn .btn-icon`, `aria-pressed` follows the caret). `.notes-field` is a `contenteditable` `role="textbox"` with the old textarea's look (`--line-soft` border, `--fill-rest`, 16px mono, line-height 1.6). It's a fixed **5 lines** tall and scrolls beyond that; no resize handle, and a `data-placeholder` shown while it's empty. Formatting is only bold (weight 600) and italic; pasted text comes in unformatted, and `Enter` inserts a line break. The buttons are the visible way to format; the browser's own bold/italic keys also work, but don't mention keys in General notes.
 
-Notes are **stored as plain text with markdown-style markers** (`**bold**`, `*italic*`, `\*` for a literal asterisk) by `src/notes.js`, so older plain-text notes and exports still read. Markers close at each line break. The editor is uncontrolled: its HTML is set once on open and serialised back on every input. The plan's notes view renders the same markers as `<strong>` / `<em>`.
+Notes are **stored as plain text with markdown-style markers** (`**bold**`, `*italic*`, `\*` for a literal asterisk) by `src/notes.ts`, so older plain-text notes and exports still read. Markers close at each line break. The editor is uncontrolled: its HTML is set once on open and serialised back on every input. The plan's notes view renders the same markers as `<strong>` / `<em>`.
 
 Notes belong to the cell: reselecting the room keeps them, clearing the cell removes them. Clearing a cell that has notes (from this dialog, the directory or a right-click) asks first with a destructive confirm dialog; without notes it clears at once. Persisted in `localStorage` (`bp-planner-notes`, keyed by cell index) and included in the JSON export (`notes`).
 
@@ -257,7 +257,7 @@ Notes belong to the cell: reselecting the room keeps them, clearing the cell rem
 - `.empty`: plain sentence explaining what to try next, followed by a default `.btn` "Search other rooms" (search icon). Only the main directory (`assets/rooms`) is searched by default; the button opts in to `assets/other-rooms` (upgrade variants, antechamber, misc tiles) for that query. Results then show under a `.results-note` eyebrow ("Other rooms · …"); if they're empty too, the sentence says so and the button is gone. Editing the query returns to the main directory. Cards placed from either folder render on the plan.
 
 ### Compass rose `.compass`
-A white (`--ink`) eight-point compass floating in the bottom-right corner of the room directory, with N up to match the `.dir` tags. Drawn as inline SVG by `CompassRose` in `App.jsx`: double ring with eight ticks, points split into a solid half and a `--paper-deep` half, N/E/S/W in `--font-display`, a `--surface-glass` face and a `--shadow-card` drop shadow so it reads over card art. 160px (104px at ≤960px). Decorative: `aria-hidden`, `pointer-events: none`, static. `.results` has bottom padding so the last row scrolls clear of it. It appears only in the directory.
+A white (`--ink`) eight-point compass floating in the bottom-right corner of the room directory, with N up to match the `.dir` tags. Drawn as inline SVG by `CompassRose` in `App.tsx`: double ring with eight ticks, points split into a solid half and a `--paper-deep` half, N/E/S/W in `--font-display`, a `--surface-glass` face and a `--shadow-card` drop shadow so it reads over card art. 160px (104px at ≤960px). Decorative: `aria-hidden`, `pointer-events: none`, static. `.results` has bottom padding so the last row scrolls clear of it. It appears only in the directory.
 
 ### Chips and tags
 - `.code-chip`: accent **outline**, for identifying a cell.

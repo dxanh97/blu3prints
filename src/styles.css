@@ -1,4 +1,3 @@
-/* ───────────────────────── Blueprint tokens ───────────────────────── */
 :root {
   --paper: #123a6b;
   --paper-hi: #1a4a85;
@@ -10,18 +9,17 @@
   --ink-faint: rgba(222, 236, 255, 0.5);
 
   --line: rgba(226, 239, 255, 0.85);
-  --stroke: #c4d6ec; /* opaque plan stroke (walls, solid lines): overlaps must not brighten */
+  --stroke: #c4d6ec;
   --line-soft: rgba(206, 226, 255, 0.38);
   --line-faint: rgba(206, 226, 255, 0.2);
   --grid-major: rgba(206, 226, 255, 0.11);
   --grid-minor: rgba(206, 226, 255, 0.05);
 
-  --accent: #ffcf5a; /* drafting highlighter */
+  --accent: #ffcf5a;
   --accent-ink: #1b2438;
-  --done: #6fe3a1; /* sheet complete */
+  --done: #6fe3a1;
   --done-soft: rgba(111, 227, 161, 0.55);
   --done-strong: rgba(111, 227, 161, 0.85);
-  /* Lantern colours: data the user picks, not UI chrome */
   --lantern-yellow: #fff023;
   --lantern-orange: #ff9500;
   --lantern-green: #2bf55c;
@@ -32,7 +30,6 @@
   --redline-soft: rgba(255, 154, 138, 0.45);
   --redline-wash: rgba(255, 154, 138, 0.1);
 
-  /* Surfaces and fills (translucent, so the drafting grid shows through) */
   --fill-rest: rgba(255, 255, 255, 0.03);
   --fill-hover: rgba(255, 255, 255, 0.08);
   --surface-glass: rgba(9, 34, 68, 0.6);
@@ -40,24 +37,21 @@
   --surface-chip: rgba(6, 22, 46, 0.88);
   --scrim: rgba(4, 16, 34, 0.72);
 
-  /* Elevation */
   --shadow-card: 0 8px 18px rgba(3, 14, 32, 0.45);
   --shadow-dialog: 0 40px 100px rgba(0, 0, 0, 0.55);
   --shadow-caption: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.45);
 
   --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --font-caption: 'Berkshire Swash', Georgia, serif; /* in-game location caption only */
+  --font-caption: 'Berkshire Swash', Georgia, serif;
   --font-caption-sub: 'EB Garamond', Garamond, Georgia, serif;
 
-  /* Plan geometry at 100% zoom; .sheet multiplies these by --zoom.
-     The plan fills the width: label + 5 cells + 6 gaps (a quarter cell each) = label + 6.5 cells. */
   --label: 26px;
-  --side: 180px; /* page margins, clear of .menu-open and any scrollbar */
+  --side: 180px;
   --cell-fit: calc((100vw - var(--side) - var(--label)) / 6.5);
   --gap-fit: calc(var(--cell-fit) / 4);
-  --dot-fit: min(var(--cell-fit) * 0.105, var(--gap-fit) - var(--wall-fit)); /* lantern circle: fits between the strokes */
-  --wall-fit: 8px; /* weight of walls, house frame and room outlines */
+  --dot-fit: min(var(--cell-fit) * 0.105, var(--gap-fit) - var(--wall-fit));
+  --wall-fit: 8px;
 
   color-scheme: dark;
 }
@@ -107,13 +101,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   stroke-linejoin: round;
 }
 
-/* ───────────────────────── Sheet layout ───────────────────────── */
 .app {
   min-height: 100dvh;
-  padding-top: 28px; /* keeps the top of the house frame off the window edge */
+  padding-top: 28px;
 }
 
-/* Drawing-sheet border around the whole page */
 .app::before {
   content: '';
   position: fixed;
@@ -127,34 +119,31 @@ button { font: inherit; color: inherit; cursor: pointer; }
   --gap: calc(var(--gap-fit) * var(--zoom, 1));
   --dot: calc(var(--dot-fit) * var(--zoom, 1));
   --wall: calc(var(--wall-fit) * var(--zoom, 1));
-  --frame: var(--gap); /* the house frame sits outside the outer ring of lanterns */
-  --foot: 80px; /* space under the plan for the caption and .zoom; the fitted zoom reads it too */
-  --entry: calc(2 * var(--gap) - 1.5 * var(--wall)); /* width of the opening below C1 */
+  --frame: var(--gap);
+  --foot: 80px;
+  --entry: calc(2 * var(--gap) - 1.5 * var(--wall));
   display: grid;
   place-items: center;
   min-width: 0;
   min-height: calc(100dvh - 56px);
-  padding-top: calc(var(--gap) + var(--wall)); /* the house frame sticks out above .plan */
+  padding-top: calc(var(--gap) + var(--wall));
 }
-/* Zoomed past the window: the sheet becomes a scrolling viewport onto the plan */
 .sheet.zoomed {
   display: flex;
   height: calc(100dvh - 56px);
   overflow: auto;
-  padding: calc(var(--gap) + var(--wall)); /* the house frame sticks out of .plan */
-  padding-bottom: max(var(--foot), var(--gap) + var(--wall)); /* the last row scrolls clear of .zoom */
+  padding: calc(var(--gap) + var(--wall));
+  padding-bottom: max(var(--foot), var(--gap) + var(--wall));
   border: 1px solid var(--line-faint);
   scrollbar-color: var(--line-soft) transparent;
 }
 .sheet.zoomed .plan { flex: none; margin: auto; }
 
-/* ───────────────────────── Title block ───────────────────────── */
-/* The title block floats over the sheet, so opening it never moves or resizes the plan */
 .titleblock {
   position: fixed;
   top: 28px;
   right: 28px;
-  z-index: 6; /* above the plan and its colour menu, below dialogs */
+  z-index: 6;
   width: 320px;
   max-height: calc(100dvh - 56px);
   overflow-y: auto;
@@ -173,12 +162,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .menu-open:hover:not(:disabled) { background: var(--paper); }
 
-/* Zoom controls, floating in the bottom-left corner */
 .zoom {
   position: fixed;
   left: 40px;
-  bottom: 52px; /* inside the zoomed sheet, clear of its horizontal scrollbar */
-  z-index: 6; /* same layer as the title block, which comes later and so covers it */
+  bottom: 52px;
+  z-index: 6;
   display: flex;
   gap: 4px;
   padding: 4px;
@@ -267,7 +255,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   justify-content: space-between;
   gap: 12px;
 }
-/* Segmented switch: buttons joined edge to edge, the pressed one outlined in accent */
 .seg { display: flex; }
 .seg .btn { min-width: 86px; }
 .seg .btn + .btn { margin-left: -1px; }
@@ -302,7 +289,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-redline { color: var(--redline); border-color: var(--redline-soft); }
 .btn-redline:hover:not(:disabled) { background: var(--redline-wash); border-color: var(--redline); }
 .btn-icon { padding: 8px; width: 38px; }
-/* Toggle buttons (view switch, note formatting): pressed = accent outline and text, no fill */
 .btn[aria-pressed='true'], .btn[aria-pressed='true']:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
 
 .tb-notes ol {
@@ -314,14 +300,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .tb-notes li::marker { color: var(--ink-faint); }
 
-/* ───────────────────────── Floor plan ───────────────────────── */
 .plan {
   position: relative;
   display: grid;
   grid-template-columns: var(--label) repeat(5, var(--cell));
   grid-template-rows: repeat(10, var(--cell)) var(--label);
   gap: var(--gap);
-  padding-right: var(--gap); /* room for the right wall, which sits one gap outside the last column */
+  padding-right: var(--gap);
 }
 
 .axis {
@@ -336,17 +321,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .axis-row { align-items: center; justify-content: flex-end; padding-right: calc(var(--wall) / 2 + 4px); }
 .axis.active { color: var(--accent); font-weight: 600; }
 
-/* House frame: a solid line around ranks 1–9, plus the top cell */
 .house-frame {
   grid-row: 2 / 11;
   grid-column: 2 / 7;
-  margin: calc((var(--frame) + var(--wall) / 2) * -1); /* the stroke is centred one --frame outside the cell edges, on the same grid as .wall */
-  border: var(--wall) solid var(--stroke); /* same stroke as a solid .wall */
+  margin: calc((var(--frame) + var(--wall) / 2) * -1);
+  border: var(--wall) solid var(--stroke);
   pointer-events: none;
   z-index: 2;
 }
-/* Two openings in the house wall: the top edge under the top room, so the top room flows into the house,
-   and the entry in the middle of the bottom edge */
 .house-frame:not(.house-frame-top) {
   --open-l: calc(2 * (var(--cell) + var(--gap)) + var(--wall));
   --open-y: calc(var(--wall) + 1px);
@@ -363,7 +345,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin-bottom: calc(var(--frame) - var(--gap) - var(--wall) / 2);
 }
 
-/* Walls between the closest corners of neighbouring rooms: invisible until toggled solid */
 .wall {
   --wall-hit: calc(12px * var(--zoom, 1));
   position: absolute;
@@ -381,11 +362,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .wall-v::before { height: 100%; border-left-width: var(--wall); }
 .wall:hover::before { border-style: dashed; border-color: var(--line-soft); }
 .wall.on::before, .wall.on:hover::before { border-style: solid; border-color: var(--stroke); }
-/* Focus: the wall itself turns accent, not its 12px hit box */
 .wall:focus-visible { outline: none; }
 .wall:focus-visible::before, .wall.on:focus-visible::before { border-style: solid; border-color: var(--accent); }
 
-/* Gap lanterns: a small circle between neighbouring cells, click to pick a colour */
 .lantern {
   position: absolute;
   z-index: 3;
@@ -408,7 +387,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: background 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 .lantern:hover::before, .lantern[aria-expanded='true']::before { border: 1px solid var(--line); background: var(--fill-hover); transform: scale(1.3); }
-/* A lit lantern glows in its own colour; the glow scales with the circle */
 .lantern.set::before {
   border: none;
   background: var(--lantern-color);
@@ -451,7 +429,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .swatch:hover { box-shadow: 0 0 0 2px var(--line); }
 .swatch[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--paper-deep), 0 0 0 3px var(--ink); }
 
-/* Cells */
 .cell {
   position: relative;
   padding: 0;
@@ -487,12 +464,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .cell.filled {
   border: none;
-  border-radius: 0; /* square, so the outline joins the lines at crisp corners */
+  border-radius: 0;
   overflow: visible;
   box-shadow: var(--shadow-card);
   z-index: 1;
 }
-/* Solid outline: the same stroke as a solid .wall and the house frame, centred on the cell edge */
 .cell.filled::after {
   content: '';
   position: absolute;
@@ -503,7 +479,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .cell.filled:hover::after { border-color: var(--accent); }
 .cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
-/* Notes view: a drafted cell shows its room name and notes instead of the card art */
 .cell.noted { background: var(--paper-deep); }
 .cell-note {
   --pad: calc(var(--cell) * 0.07);
@@ -518,7 +493,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .cell-note-room {
   flex: none;
-  font-size: calc(var(--cell) * 0.08); /* --cell includes --zoom, so notes scale with the plan */
+  font-size: calc(var(--cell) * 0.08);
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1.3;
@@ -539,13 +514,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   flex: 1;
   color: var(--ink);
   white-space: pre-line;
-  /* Long notes fade out at the bottom of the cell instead of cutting through a line */
   mask-image: linear-gradient(to bottom, black calc(100% - 1.2em), transparent);
 }
 .cell-note-empty { color: var(--ink-faint); font-style: italic; }
 
-/* ───────────────────────── Location caption ───────────────────────── */
-/* Bottom-right corner, like the room name in the game */
 .caption {
   position: fixed;
   right: max(24px, 2vw);
@@ -562,9 +534,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .caption-title { font-family: var(--font-caption); color: var(--ink); }
 .caption-sub { font-family: var(--font-caption-sub); font-style: italic; font-size: 0.72em; color: var(--ink-dim); }
-.sheet:not(.zoomed) { padding-bottom: var(--foot); } /* scrolled to the end, the caption and .zoom don't hide the last row */
+.sheet:not(.zoomed) { padding-bottom: var(--foot); }
 
-/* ───────────────────────── Room directory ───────────────────────── */
 .overlay {
   position: fixed;
   inset: 0;
@@ -619,7 +590,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-top: 1px solid var(--line-soft);
 }
 
-/* Drafted-room dialog: the room's card on the left, its name, notes and actions on the right */
 .room-dialog {
   position: relative;
   width: min(780px, 94vw);
@@ -629,7 +599,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .room-close { position: absolute; top: 14px; right: 14px; z-index: 1; }
 .room-layout {
-  /* --art: height of .room-body, measured in RoomDialog, so the card is a square as tall as the details */
   --art-size: min(var(--art, 320px), 45%);
   display: grid;
   grid-template-columns: var(--art-size) minmax(0, 1fr);
@@ -647,7 +616,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--fill-rest);
 }
 .room-body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.room-body .picker-title { padding-right: 44px; } /* clear of the close button */
+.room-body .picker-title { padding-right: 44px; }
 .room-body h2 {
   margin: 4px 0 0;
   font-family: var(--font-display);
@@ -659,11 +628,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .room-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .picker-title { min-width: 0; overflow-wrap: anywhere; }
-.notes { display: flex; flex-direction: column; flex: none; } /* never squeezed below its 5 lines */
+.notes { display: flex; flex-direction: column; flex: none; }
 .notes-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .notes-tools { display: flex; gap: 6px; }
 .notes-field {
-  /* Always 5 lines tall, then scrolls (border-box: lines + padding + border) */
   display: block;
   width: 100%;
   height: calc(5 * 1.6em + 2 * 10px + 2 * 1px);
@@ -755,7 +723,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .results {
   flex: 1;
   overflow-y: auto;
-  padding: 4px 22px calc(var(--compass) + 24px); /* the last row scrolls clear of the compass */
+  padding: 4px 22px calc(var(--compass) + 24px);
   scrollbar-color: var(--line-soft) transparent;
 }
 
@@ -767,7 +735,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items: baseline;
   gap: 12px;
   margin: 0 0 12px;
-  padding: 8px 0 8px; /* the other 10px sits under .group-cards, so the next heading's solid fill clears the selected card's crop marks and tag */
+  padding: 8px 0 8px;
   background: var(--paper-deep);
   border-bottom: 1px dashed var(--line-soft);
   font-family: var(--font-display);
@@ -816,7 +784,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   text-align: center;
 }
 .result.selected { border-color: var(--accent); }
-/* Crop marks: four accent corner brackets just outside the card's frame, like a selection on a drawing */
 .result.selected::before {
   content: '';
   position: absolute;
@@ -835,7 +802,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
     linear-gradient(var(--accent), var(--accent)) bottom right / var(--tick) var(--arm);
   background-repeat: no-repeat;
 }
-/* "Current" breaks the card's bottom frame line like a label on a drawing, so it never covers the art */
 .current-tag {
   position: absolute;
   left: 50%;
@@ -863,12 +829,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .empty p { margin: 0 0 16px; }
 .results-note { padding: 16px 0 0; }
 
-/* Compass rose floating in the directory's bottom-right corner; clicks pass through to the cards */
 .compass {
   position: absolute;
   right: 16px;
   bottom: 16px;
-  z-index: 2; /* above the cards and sticky headings */
+  z-index: 2;
   width: var(--compass);
   height: var(--compass);
   pointer-events: none;
@@ -891,13 +856,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.985); } }
 
-/* ───────────────────────── Narrow screens ───────────────────────── */
 @media (max-width: 960px) {
   :root {
     --label: 20px;
     --side: 120px;
   }
-  .app { padding: 60px 16px 32px; } /* the top padding keeps .menu-open clear of the plan */
+  .app { padding: 60px 16px 32px; }
   .app::before { inset: 6px; }
   .titleblock { top: 12px; right: 12px; left: 12px; width: auto; max-height: calc(100dvh - 24px); }
   .menu-open { top: 12px; right: 12px; }
@@ -906,7 +870,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .tb-brand h1 br { display: none; }
   .tb-split, .tb-notes { display: none; }
   .sheet { min-height: 0; }
-  .sheet.zoomed { height: auto; } /* the page scrolls down, the sheet scrolls sideways */
+  .sheet.zoomed { height: auto; }
 
   .picker {
     --compass: 104px;
@@ -924,12 +888,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .search { margin: 0 16px; }
   .results { padding: 4px 16px calc(var(--compass) + 20px); }
   .group-cards { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 6px; }
-  .result.selected::before { inset: -3px; --arm: 8px; } /* stays inside the 6px gap */
+  .result.selected::before { inset: -3px; --arm: 8px; }
   .result { padding: 2px; }
   .dir { right: 5px; bottom: 5px; font-size: 9.5px; }
 }
 
-/* Phones: tighter fixed gaps, so the cells stay tappable */
 @media (max-width: 600px) {
   .room-layout { grid-template-columns: 1fr; gap: 16px; }
   .room-art { width: min(220px, 60%, 30dvh); justify-self: center; padding: 4px; }
