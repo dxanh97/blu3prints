@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { cards, otherCards, cardById } from './cards.js';
+import { parseNote, noteToHtml, htmlToNote, noteIsBlank } from './notes.js';
 
 const ROWS = 10; // 9 house rows + 1 extra top row (only the middle column is usable)
 const COLS = 5;
@@ -9,18 +10,47 @@ const COL_LETTERS = 'ABCDE';
 const TOTAL_CELLS = (ROWS - 1) * COLS + 1;
 const LANTERNS_KEY = 'bp-planner-lanterns';
 const WALLS_KEY = 'bp-planner-walls';
+const NOTES_KEY = 'bp-planner-notes';
 const LANTERN_COLORS = ['yellow', 'orange', 'green', 'purple', 'blue', 'red'];
-const ZOOM_KEY = 'bp-planner-zoom';
+const ZOOM_KEY = 'bp-planner-zoom-level';
 const MENU_KEY = 'bp-planner-menu';
-const ZOOM_MIN = 0.25; // far enough out to see the whole plan on a desktop screen
+const VIEW_KEY = 'bp-planner-view'; // what drafted cells show: 'rooms' (card art) or 'notes'
+const ZOOM_MIN = 0.1; // low enough to fit the whole plan in a short, wide window
 const ZOOM_MAX = 3; // 1 = the plan fills the width
 const ZOOM_STEP = 0.25;
 
-const clampZoom = (z) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
+const clampZoom = (z) =>
+  Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
 // The next multiple of ZOOM_STEP up (dir = 1) or down (dir = -1), so a pinched value like 137% snaps back to the steps
 const stepZoom = (dir) => (z) =>
-  (dir > 0 ? Math.floor(z / ZOOM_STEP + 0.001) + 1 : Math.ceil(z / ZOOM_STEP - 0.001) - 1) * ZOOM_STEP;
+  (dir > 0
+    ? Math.floor(z / ZOOM_STEP + 0.001) + 1
+    : Math.ceil(z / ZOOM_STEP - 0.001) - 1) * ZOOM_STEP;
 const loadZoom = () => clampZoom(Number(localStorage.getItem(ZOOM_KEY)) || 1);
+
+// Until the user zooms, the whole plan is fitted into the window, except on phones (the 600px breakpoint
+// in styles.css), where it stays at 100% so the rooms are big enough to tap.
+// Cells, gaps and strokes scale with zoom; the column letters and page margins don't.
+function defaultZoom(sheet) {
+  if (window.matchMedia('(max-width: 600px)').matches) return 1;
+  const px = (value) => parseFloat(value) || 0;
+  const style = getComputedStyle(sheet);
+  const label = px(style.getPropertyValue('--label'));
+  const drawn = Number(sheet.style.getPropertyValue('--zoom')) || 1;
+  const scaled =
+    (px(style.paddingTop) +
+      sheet.querySelector('.plan').offsetHeight -
+      label) /
+    drawn;
+  const fixed =
+    sheet.getBoundingClientRect().top +
+    window.scrollY +
+    label +
+    px(style.getPropertyValue('--foot')) +
+    px(getComputedStyle(sheet.parentElement).paddingBottom);
+  const fit = Math.floor(((window.innerHeight - fixed) / scaled) * 100) / 100; // round down, so it never overflows
+  return clampZoom(Math.min(1, fit));
+}
 
 function loadGrid() {
   try {
@@ -42,7 +72,7 @@ const titleCase = (w) => w[0].toUpperCase() + w.slice(1);
 
 // Lanterns sit in the gaps between cells, and in the gap between the outer cells and the house frame.
 // Inner keys: "h:r:c" is between (r, c) and (r, c + 1); "v:r:c" is between (r, c) and (r + 1, c).
-// Outer keys: "ot:c" / "ob:c" above / below column c, "ol:r" / "or:r" left / right of row r,
+// Outer keys: "ot:c" above column c, "ol:r" / "or:r" left / right of row r,
 // "tl" / "tr" left / right of the top cell.
 const LANTERNS = (() => {
   const list = [];
@@ -85,7 +115,7 @@ const LANTERNS = (() => {
     }
   }
 
-  // Outside the house: top, bottom, left and right sides of the frame
+  // Outside the house: top, left and right sides of the frame (none along the bottom)
   for (let c = 0; c < COLS; c++) {
     const topRow = c === TOP_COL ? 0 : 1;
     add(
@@ -94,13 +124,6 @@ const LANTERNS = (() => {
       c + 0.5,
       colX(c),
       `calc(${topRow} * (var(--cell) + var(--gap)) - ${midGap})`,
-    );
-    add(
-      `ob:${c}`,
-      `below ${cellCode(ROWS - 1, c)}`,
-      c + 0.5,
-      colX(c),
-      `calc(${ROWS} * var(--cell) + ${ROWS - 1} * var(--gap) + ${midGap})`,
     );
   }
   for (let r = 1; r < ROWS; r++) {
@@ -157,7 +180,7 @@ const WALLS = (() => {
           key: `lh:${r}:${c}:${edge}`,
           dir: 'h',
           label: `${titleCase(edge)} wall between ${roomCode(r, c)} and ${roomCode(r, c + 1)}`,
-          left: `calc(${cellX(c)} + var(--cell) - 1px)`,
+          left: `calc(${cellX(c)} + var(--cell) - var(--wall) / 2)`,
           top: `calc(${cellY(r)} + ${dy})`,
         });
       }
@@ -174,7 +197,7 @@ const WALLS = (() => {
           dir: 'v',
           label: `${titleCase(edge)} wall between ${roomCode(r, c)} and ${roomCode(r + 1, c)}`,
           left: `calc(${cellX(c)} + ${dx})`,
-          top: `calc(${cellY(r)} + var(--cell) - 1px)`,
+          top: `calc(${cellY(r)} + var(--cell) - var(--wall) / 2)`,
         });
       }
     }
@@ -227,17 +250,35 @@ function loadLanterns() {
   }
 }
 
-// "billiardroom-ne" → { room: "billiardroom", dir: "NE" }
-const splitId = (id) => {
-  const i = id.lastIndexOf('-');
-  return i < 0
-    ? { room: id, dir: '' }
-    : { room: id.slice(0, i), dir: id.slice(i + 1).toUpperCase() };
-};
+// Notes belong to a drafted cell: { cellIndex: text }
+const cleanNotes = (raw) =>
+  Object.fromEntries(
+    Object.entries(raw && typeof raw === 'object' ? raw : {}).filter(
+      ([k, v]) =>
+        Number.isInteger(Number(k)) &&
+        Number(k) >= 0 &&
+        Number(k) < ROWS * COLS &&
+        typeof v === 'string' &&
+        v !== '',
+    ),
+  );
+
+function loadNotes() {
+  try {
+    return cleanNotes(JSON.parse(localStorage.getItem(NOTES_KEY)));
+  } catch {
+    return {};
+  }
+}
+
+// "The Pool · N": a card's room name and orientation, for labels and tooltips
+const cardLabel = (card) => (card.dir ? `${card.name} · ${card.dir}` : card.name);
 
 export default function App() {
   const [grid, setGrid] = useState(loadGrid);
-  const [picking, setPicking] = useState(null); // cell index being edited
+  const [picking, setPicking] = useState(null); // cell index the directory is drafting
+  const [inspecting, setInspecting] = useState(null); // drafted cell index whose room dialog is open
+  const [notes, setNotes] = useState(loadNotes); // { cellIndex: text }
   const [hover, setHover] = useState(null); // { row, col } under the pointer, for the drafting crosshair
   const [lanterns, setLanterns] = useState(loadLanterns); // { lanternKey: colour }
   const [walls, setWalls] = useState(loadWalls); // { wallKey: true } for the solid walls
@@ -246,6 +287,7 @@ export default function App() {
   const [zoom, setZoom] = useState(loadZoom); // a view setting, so it isn't part of the exported plan
   const sheetRef = useRef(null);
   const anchorRef = useRef(null); // the point of the plan that should stay put while zooming
+  const zoomChosenRef = useRef(localStorage.getItem(ZOOM_KEY) !== null);
   const [menuOpen, setMenuOpen] = useState(() => {
     const saved = localStorage.getItem(MENU_KEY);
     return saved ? saved === 'open' : window.innerWidth > 960; // on small screens it would cover the plan
@@ -255,28 +297,69 @@ export default function App() {
     localStorage.setItem(MENU_KEY, menuOpen ? 'open' : 'collapsed');
   }, [menuOpen]);
 
+  // A view setting like zoom: saved in this browser, not part of the exported plan
+  const [view, setView] = useState(() =>
+    localStorage.getItem(VIEW_KEY) === 'notes' ? 'notes' : 'rooms',
+  );
+  useEffect(() => {
+    localStorage.setItem(VIEW_KEY, view);
+  }, [view]);
+
   // `next` maps the current zoom to the new one; `point` is in client coordinates (default: middle of the view)
   const zoomTo = (next, point) => {
     const sheet = sheetRef.current;
     const s = sheet.getBoundingClientRect();
     const p = sheet.querySelector('.plan').getBoundingClientRect();
-    const x = point?.x ?? (Math.max(s.left, 0) + Math.min(s.right, window.innerWidth)) / 2;
-    const y = point?.y ?? (Math.max(s.top, 0) + Math.min(s.bottom, window.innerHeight)) / 2;
-    anchorRef.current = { x, y, fx: (x - p.left) / p.width, fy: (y - p.top) / p.height };
+    const x =
+      point?.x ??
+      (Math.max(s.left, 0) + Math.min(s.right, window.innerWidth)) / 2;
+    const y =
+      point?.y ??
+      (Math.max(s.top, 0) + Math.min(s.bottom, window.innerHeight)) / 2;
+    anchorRef.current = {
+      x,
+      y,
+      fx: (x - p.left) / p.width,
+      fy: (y - p.top) / p.height,
+    };
+    zoomChosenRef.current = true;
     setZoom((z) => clampZoom(next(z)));
   };
 
-  useLayoutEffect(() => {
-    localStorage.setItem(ZOOM_KEY, String(zoom));
-    const anchor = anchorRef.current;
-    if (!anchor) return;
+  // Back to the default view: forget the chosen zoom, so the plan is fitted again from now on
+  const fitPlan = () => {
+    zoomChosenRef.current = false;
     anchorRef.current = null;
+    localStorage.removeItem(ZOOM_KEY);
+    setZoom(defaultZoom(sheetRef.current));
+    window.scrollTo(0, 0);
+  };
+
+  // Before the first paint, and again when the window is resized
+  useLayoutEffect(() => {
+    const fit = () => {
+      if (!zoomChosenRef.current) setZoom(defaultZoom(sheetRef.current));
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+
+  useLayoutEffect(() => {
+    const anchor = anchorRef.current;
+    if (!anchor) return; // first render: the default isn't saved, only a zoom the user chose
+    anchorRef.current = null;
+    localStorage.setItem(ZOOM_KEY, String(zoom));
     const sheet = sheetRef.current;
     const p = sheet.querySelector('.plan').getBoundingClientRect();
     sheet.scrollLeft += p.left + anchor.fx * p.width - anchor.x;
     const dy = p.top + anchor.fy * p.height - anchor.y;
     // The plan is usually taller than the window: scroll whichever of the sheet or the page is doing the scrolling
-    if (sheet.scrollHeight > sheet.clientHeight + 1 && sheet.classList.contains('zoomed')) sheet.scrollTop += dy;
+    if (
+      sheet.scrollHeight > sheet.clientHeight + 1 &&
+      sheet.classList.contains('zoomed')
+    )
+      sheet.scrollTop += dy;
     else window.scrollBy(0, dy);
   }, [zoom]);
 
@@ -287,7 +370,10 @@ export default function App() {
       if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       const delta = Math.max(-25, Math.min(25, e.deltaY)); // a mouse wheel notch is much bigger than a pinch step
-      zoomTo((z) => z * Math.exp(-delta * 0.01), { x: e.clientX, y: e.clientY });
+      zoomTo((z) => z * Math.exp(-delta * 0.01), {
+        x: e.clientX,
+        y: e.clientY,
+      });
     };
     sheet.addEventListener('wheel', onWheel, { passive: false });
     return () => sheet.removeEventListener('wheel', onWheel);
@@ -304,6 +390,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem(WALLS_KEY, JSON.stringify(Object.keys(walls)));
   }, [walls]);
+
+  useEffect(() => {
+    localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+  }, [notes]);
 
   const toggleWall = (key) =>
     setWalls((l) => {
@@ -334,6 +424,31 @@ export default function App() {
 
   const setCell = (index, id) =>
     setGrid((g) => g.map((v, i) => (i === index ? id : v)));
+
+  const setNote = (index, text) =>
+    setNotes((n) => {
+      const { [index]: _, ...rest } = n;
+      return text ? { ...rest, [index]: text } : rest;
+    });
+
+  // Clearing a cell takes its notes with it, so ask first when there is something written
+  const clearCell = (index) => {
+    const wipe = () => {
+      setCell(index, null);
+      setNote(index, '');
+    };
+    if (noteIsBlank(notes[index])) return wipe();
+    const code = cellCode(Math.floor(index / COLS), index % COLS);
+    setDialog({
+      eyebrow: 'Clear cell',
+      title: `Clear cell ${code}?`,
+      message:
+        'This removes the room and its notes from the plan and can’t be undone.',
+      confirmLabel: 'Clear cell',
+      danger: true,
+      onConfirm: wipe,
+    });
+  };
 
   const placed = grid.filter((id) => id && cardById[id]).length;
   const complete = placed >= TOTAL_CELLS;
@@ -368,11 +483,14 @@ export default function App() {
       });
       const nextLanterns = cleanLanterns(data?.lanterns ?? data?.marks);
       const nextWalls = cleanWalls(data?.walls ?? data?.lines);
+      const nextNotes = Object.fromEntries(
+        Object.entries(cleanNotes(data?.notes)).filter(([i]) => next[i]),
+      );
       setDialog({
         eyebrow: 'Import plan',
         title: 'Replace the current grid?',
         message:
-          'The imported plan replaces every room, lantern and wall on the sheet.' +
+          'The imported plan replaces every room, note, lantern and wall on the sheet.' +
           (dropped
             ? ` ${dropped} ${dropped === 1 ? 'cell has' : 'cells have'} an unknown room or invalid position and will be left empty.`
             : ''),
@@ -381,6 +499,7 @@ export default function App() {
           setGrid(next);
           setLanterns(nextLanterns);
           setWalls(nextWalls);
+          setNotes(nextNotes);
         },
       });
     } catch (err) {
@@ -401,6 +520,7 @@ export default function App() {
       grid,
       lanterns,
       walls: Object.keys(walls),
+      notes,
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], {
       type: 'application/json',
@@ -408,7 +528,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'blue-prince-plan.json';
+    a.download = 'blu3prints.json';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -420,13 +540,14 @@ export default function App() {
       eyebrow: 'Clear sheet',
       title: 'Clear the whole grid?',
       message:
-        'This removes every room, lantern and wall from the plan and can’t be undone.',
+        'This removes every room, note, lantern and wall from the plan and can’t be undone.',
       confirmLabel: 'Clear grid',
       danger: true,
       onConfirm: () => {
         setGrid(Array(ROWS * COLS).fill(null));
         setLanterns({});
         setWalls({});
+        setNotes({});
       },
     });
 
@@ -443,6 +564,36 @@ export default function App() {
           <Icon name="menu" />
         </button>
       )}
+
+      {/* Before the title block, so the menu covers it where they overlap */}
+      <div className="zoom" role="group" aria-label="Zoom">
+        <button
+          className="btn btn-icon"
+          onClick={() => zoomTo(stepZoom(-1))}
+          disabled={zoom <= ZOOM_MIN}
+          aria-label="Zoom out"
+          title="Zoom out"
+        >
+          <Icon name="minus" />
+        </button>
+        <button
+          className="btn zoom-value"
+          onClick={fitPlan}
+          aria-label={`Zoom ${Math.round(zoom * 100)}%. Click to fit the whole plan.`}
+          title="Fit the whole plan"
+        >
+          {Math.round(zoom * 100)}%
+        </button>
+        <button
+          className="btn btn-icon"
+          onClick={() => zoomTo(stepZoom(1))}
+          disabled={zoom >= ZOOM_MAX}
+          aria-label="Zoom in"
+          title="Zoom in"
+        >
+          <Icon name="plus" />
+        </button>
+      </div>
 
       <aside className="titleblock" aria-label="Drawing details">
         <div className="tb-row tb-brand">
@@ -480,6 +631,26 @@ export default function App() {
           </div>
         </div>
 
+        <div className="tb-row tb-view">
+          <span className="eyebrow" id="view-label">Plan shows</span>
+          <div className="seg" role="group" aria-labelledby="view-label">
+            <button
+              className="btn"
+              onClick={() => setView('rooms')}
+              aria-pressed={view === 'rooms'}
+            >
+              <Icon name="image" /> Rooms
+            </button>
+            <button
+              className="btn"
+              onClick={() => setView('notes')}
+              aria-pressed={view === 'notes'}
+            >
+              <Icon name="note" /> Notes
+            </button>
+          </div>
+        </div>
+
         <div className="tb-row tb-actions">
           <button className="btn" onClick={exportJson}>
             <Icon name="download" /> Export
@@ -503,57 +674,32 @@ export default function App() {
           </button>
         </div>
 
-        <div className="tb-row tb-zoom">
-          <span className="eyebrow">Zoom</span>
-          <div className="tb-zoom-tools">
-            <button
-              className="btn btn-icon"
-              onClick={() => zoomTo(stepZoom(-1))}
-              disabled={zoom <= ZOOM_MIN}
-              aria-label="Zoom out"
-              title="Zoom out"
-            >
-              <Icon name="minus" />
-            </button>
-            <button
-              className="btn zoom-value"
-              onClick={() => zoomTo(() => 1)}
-              aria-label={`Zoom ${Math.round(zoom * 100)}%. Click to fill the width with the plan.`}
-              title="Fill the width"
-            >
-              {Math.round(zoom * 100)}%
-            </button>
-            <button
-              className="btn btn-icon"
-              onClick={() => zoomTo(stepZoom(1))}
-              disabled={zoom >= ZOOM_MAX}
-              aria-label="Zoom in"
-              title="Zoom in"
-            >
-              <Icon name="plus" />
-            </button>
-          </div>
-        </div>
-
         <div className="tb-row tb-notes">
           <span className="eyebrow">General notes</span>
           <ol>
             <li>Click a cell to draft a room.</li>
+            <li>Click a drafted room to add notes or reselect it.</li>
+            <li>Use B and I in the notes for bold and italic.</li>
+            <li>Switch the plan to notes to read them in place.</li>
             <li>Right-click a cell to erase it.</li>
+            <li>Erasing a cell also removes its notes.</li>
             <li>Click a circle to change its lantern colour.</li>
             <li>Click the edge of a gap to toggle a wall.</li>
             <li>In the directory, type to filter.</li>
+            <li>No match? Search other rooms.</li>
             <li>Pinch over the plan to zoom.</li>
             <li>Plans save in this browser automatically.</li>
+            <li>Export a plan to back it up or move it.</li>
           </ol>
         </div>
       </aside>
 
-      <main className={`sheet${zoom > 1 ? ' zoomed' : ''}`} ref={sheetRef} style={{ '--zoom': zoom }}>
-        <div
-          className="plan"
-          onMouseLeave={() => setHover(null)}
-        >
+      <main
+        className={`sheet${zoom > 1 ? ' zoomed' : ''}`}
+        ref={sheetRef}
+        style={{ '--zoom': zoom }}
+      >
+        <div className="plan" onMouseLeave={() => setHover(null)}>
           {Array.from(COL_LETTERS).map((letter, col) => (
             <div
               key={letter}
@@ -570,10 +716,12 @@ export default function App() {
               key={row}
               row={row}
               grid={grid}
+              notes={view === 'notes' ? notes : null}
               hover={hover}
               onHover={setHover}
               onPick={setPicking}
-              onClear={(i) => setCell(i, null)}
+              onInspect={setInspecting}
+              onClear={clearCell}
             />
           ))}
 
@@ -606,7 +754,9 @@ export default function App() {
                   top: m.top,
                   '--lantern-color': color && `var(--lantern-${color})`,
                 }}
-                onClick={() => setOpenLantern(openLantern === m.key ? null : m.key)}
+                onClick={() =>
+                  setOpenLantern(openLantern === m.key ? null : m.key)
+                }
                 aria-label={`Lantern between ${m.label}: ${color ?? 'none'}. Click to choose a colour.`}
                 aria-expanded={openLantern === m.key}
                 title={`${m.label} · ${color ?? 'no lantern'}`}
@@ -654,12 +804,31 @@ export default function App() {
 
       {dialog && <ConfirmDialog {...dialog} onClose={() => setDialog(null)} />}
 
+      {inspecting !== null && (
+        <RoomDialog
+          code={cellCode(Math.floor(inspecting / COLS), inspecting % COLS)}
+          id={grid[inspecting]}
+          note={notes[inspecting] ?? ''}
+          onNote={(text) => setNote(inspecting, text)}
+          onClear={() => {
+            setInspecting(null);
+            clearCell(inspecting);
+          }}
+          onReselect={() => {
+            setInspecting(null);
+            setPicking(inspecting);
+          }}
+          onClose={() => setInspecting(null)}
+        />
+      )}
+
       {picking !== null && (
         <Picker
           code={cellCode(Math.floor(picking / COLS), picking % COLS)}
           current={grid[picking]}
           onPick={(id) => {
-            setCell(picking, id);
+            if (id) setCell(picking, id);
+            else clearCell(picking);
             setPicking(null);
           }}
           onClose={() => setPicking(null)}
@@ -669,7 +838,7 @@ export default function App() {
   );
 }
 
-function Row({ row, grid, hover, onHover, onPick, onClear }) {
+function Row({ row, grid, notes, hover, onHover, onPick, onInspect, onClear }) {
   const rank = rankOf(row);
   return (
     <>
@@ -690,27 +859,39 @@ function Row({ row, grid, hover, onHover, onPick, onClear }) {
         return (
           <button
             key={i}
-            className={`cell${card ? ' filled' : ''}${row === 0 ? ' top' : ''}`}
+            className={`cell${card ? ' filled' : ''}${card && notes ? ' noted' : ''}${row === 0 ? ' top' : ''}`}
             style={{ gridRow: row + 1, gridColumn: col + 2 }}
-            onClick={() => onPick(i)}
+            onClick={() => (card ? onInspect(i) : onPick(i))}
             onMouseEnter={() => onHover({ row, col })}
             onFocus={() => onHover({ row, col })}
             onContextMenu={(e) => {
               e.preventDefault();
-              onClear(i);
+              if (id) onClear(i);
             }}
             aria-label={
               card
-                ? `${code}: ${id}. Click to change, right-click to clear.`
+                ? `${code}: ${cardLabel(card)}. Click for notes and actions, right-click to clear.`
                 : `${code}: empty. Click to draft a room.`
             }
             title={
               card
-                ? `${code} · ${id} (right-click to clear)`
+                ? `${code} · ${cardLabel(card)} (right-click to clear)`
                 : `${code} · empty`
             }
           >
-            {card ? (
+            {card && notes ? (
+              // Notes view: the room name over its notes, in place of the card art
+              <span className="cell-note" aria-hidden="true">
+                <span className="cell-note-room">{card.name}</span>
+                {!noteIsBlank(notes[i]) ? (
+                  <span className="cell-note-text">
+                    <NoteText note={notes[i]} />
+                  </span>
+                ) : (
+                  <span className="cell-note-empty">No notes</span>
+                )}
+              </span>
+            ) : card ? (
               <img src={card.url} alt="" />
             ) : (
               <>
@@ -795,6 +976,190 @@ function ConfirmDialog({
   );
 }
 
+// Opened from a drafted cell. Notes save as they're typed, so closing never loses anything.
+function RoomDialog({ code, id, note, onNote, onClear, onReselect, onClose }) {
+  const { name, dir } = cardById[id];
+  const layoutRef = useRef(null);
+  const bodyRef = useRef(null);
+
+  // The card is a square as tall as the details column beside it.
+  // CSS can't size a grid column from its row's height, so measure it (and again whenever the column resizes).
+  useLayoutEffect(() => {
+    const body = bodyRef.current;
+    const fit = () =>
+      layoutRef.current.style.setProperty('--art', `${Math.round(body.offsetHeight)}px`);
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(body);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  return (
+    // Closes on a press that starts on the scrim, so selecting text and letting go outside doesn't
+    <div
+      className="overlay"
+      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <div
+        className="dialog room-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Room in cell ${code}`}
+      >
+        <button
+          className="btn btn-icon room-close"
+          onClick={onClose}
+          aria-label="Close room"
+        >
+          <Icon name="close" />
+        </button>
+        {/* Card on the left; name, notes and actions on the right (stacked on narrow screens) */}
+        <div className="room-layout" ref={layoutRef}>
+          <img className="room-art" src={cardById[id].url} alt={cardLabel(cardById[id])} />
+          <div className="room-body" ref={bodyRef}>
+            <div className="picker-title">
+              <span className="eyebrow">Drafted room{dir && ` · ${dir}`}</span>
+              <h2>
+                {name} <span className="code-chip">{code}</span>
+              </h2>
+            </div>
+            <NoteEditor note={note} onNote={onNote} />
+            <div className="room-actions">
+              <button className="btn" onClick={onReselect}>
+                <Icon name="swap" /> Reselect room
+              </button>
+              <button className="btn btn-redline" onClick={onClear}>
+                <Icon name="erase" /> Clear cell
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// A note's formatting as inline elements, for the plan's notes view
+function NoteText({ note }) {
+  return parseNote(note).map(({ text, bold, italic }, i) => {
+    let el = text;
+    if (italic) el = <em>{el}</em>;
+    if (bold) el = <strong>{el}</strong>;
+    return <Fragment key={i}>{el}</Fragment>;
+  });
+}
+
+const FORMATS = [
+  { command: 'bold', label: 'Bold', icon: 'bold' },
+  { command: 'italic', label: 'Italic', icon: 'italic' },
+];
+
+// Rich notes field: bold and italic, saved as **markers** on every input.
+// Uncontrolled: the HTML is set once on open, so typing never resets the caret.
+function NoteEditor({ note, onNote }) {
+  const ref = useRef(null);
+  const [active, setActive] = useState({ bold: false, italic: false });
+  const [empty, setEmpty] = useState(!note); // shows the placeholder
+
+  useEffect(() => {
+    const field = ref.current;
+    field.innerHTML = noteToHtml(note);
+    // Focus once on open, with the caret after the existing text
+    field.focus();
+    const range = document.createRange();
+    range.selectNodeContents(field);
+    range.collapse(false);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Keep Bold / Italic pressed while the caret is in formatted text
+  useEffect(() => {
+    const sync = () => {
+      const sel = window.getSelection();
+      if (!sel.rangeCount || !ref.current.contains(sel.anchorNode)) return;
+      setActive({
+        bold: document.queryCommandState('bold'),
+        italic: document.queryCommandState('italic'),
+      });
+    };
+    document.addEventListener('selectionchange', sync);
+    return () => document.removeEventListener('selectionchange', sync);
+  }, []);
+
+  const save = () => {
+    const field = ref.current;
+    const text = htmlToNote(field);
+    setEmpty(!field.textContent && !field.querySelector('br + br, div'));
+    onNote(text);
+  };
+
+  const format = (command) => {
+    ref.current.focus();
+    document.execCommand(command);
+    setActive((a) => ({ ...a, [command]: document.queryCommandState(command) }));
+    save();
+  };
+
+  return (
+    <div className="notes">
+      <div className="notes-head">
+        <span className="eyebrow" id="notes-label">
+          Notes
+        </span>
+        <div className="notes-tools" role="group" aria-label="Formatting">
+          {FORMATS.map(({ command, label, icon }) => (
+            <button
+              key={command}
+              className="btn btn-icon"
+              // Keep the selection in the field while pressing the button
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => format(command)}
+              aria-label={label}
+              aria-pressed={active[command]}
+              title={label}
+            >
+              <Icon name={icon} />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div
+        ref={ref}
+        className={`notes-field${empty ? ' is-blank' : ''}`}
+        contentEditable
+        suppressContentEditableWarning
+        role="textbox"
+        aria-multiline="true"
+        aria-labelledby="notes-label"
+        data-placeholder="Clues, codes, things to come back to…"
+        onInput={save}
+        onKeyDown={(e) => {
+          // Enter adds a line break rather than a new block, so the stored text keeps plain newlines
+          if (e.key === 'Enter' && !e.isComposing) {
+            e.preventDefault();
+            document.execCommand('insertLineBreak');
+            save();
+          }
+        }}
+        onPaste={(e) => {
+          // Pasted text comes in unformatted
+          e.preventDefault();
+          document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+        }}
+      />
+    </div>
+  );
+}
+
 function Picker({ code, current, onPick, onClose }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
@@ -829,9 +1194,8 @@ function Picker({ code, current, onPick, onClose }) {
       : mainResults;
     if (!current) return found;
     // Editing a drafted room: its card comes first, then its other orientations, then everything else
-    const room = splitId(current).room;
-    const rank = (c) =>
-      c.id === current ? 0 : splitId(c.id).room === room ? 1 : 2;
+    const room = cardById[current]?.room;
+    const rank = (c) => (c.id === current ? 0 : c.room === room ? 1 : 2);
     return found
       .map((c, i) => [c, i])
       .sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1])
@@ -842,9 +1206,8 @@ function Picker({ code, current, onPick, onClose }) {
   const groups = useMemo(() => {
     const map = new Map();
     for (const c of results) {
-      const { room, dir } = splitId(c.id);
-      if (!map.has(room)) map.set(room, []);
-      map.get(room).push({ ...c, dir });
+      if (!map.has(c.room)) map.set(c.room, []);
+      map.get(c.room).push(c);
     }
     return [...map];
   }, [results]);
@@ -924,7 +1287,7 @@ function Picker({ code, current, onPick, onClose }) {
           {groups.map(([room, items]) => (
             <section key={room} className="group">
               <h3>
-                {room}
+                {items[0].name}
                 <span>
                   {items.length === 1
                     ? '1 orientation'
@@ -937,9 +1300,9 @@ function Picker({ code, current, onPick, onClose }) {
                     key={c.id}
                     className={`result${c.id === current ? ' selected' : ''}`}
                     onClick={() => onPick(c.id)}
-                    title={c.id}
+                    title={cardLabel(c)}
                   >
-                    <img src={c.url} alt={c.id} loading="lazy" />
+                    <img src={c.url} alt={cardLabel(c)} loading="lazy" />
                     <span className="dir">{c.dir || '—'}</span>
                     {c.id === current && (
                       <span className="current-tag">Current</span>
@@ -950,8 +1313,45 @@ function Picker({ code, current, onPick, onClose }) {
             </section>
           ))}
         </div>
+        <CompassRose />
       </div>
     </div>
+  );
+}
+
+// Decorative compass for the directory: N is up, matching the N/E/S/W tags on the cards.
+// Each point is split into a solid half and an open half.
+function CompassRose() {
+  const point = (angle, length, half) => (
+    <g key={angle} transform={`rotate(${angle})`}>
+      <path
+        className="compass-solid"
+        d={`M0 0V${-length}L${-half} ${-half}Z`}
+      />
+      <path className="compass-open" d={`M0 0V${-length}L${half} ${-half}Z`} />
+    </g>
+  );
+  return (
+    <svg className="compass" viewBox="-100 -100 200 200" aria-hidden="true">
+      <circle className="compass-face" r="58" />
+      <circle className="compass-ring" r="58" />
+      <circle className="compass-ring" r="47" />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <path
+          key={i}
+          className="compass-ring"
+          transform={`rotate(${22.5 + i * 45})`}
+          d="M0 -47V-58"
+        />
+      ))}
+      {/* diagonals first, so the four cardinal points sit on top */}
+      {[45, 135, 225, 315].map((angle) => point(angle, 55, 8))}
+      {[0, 90, 180, 270].map((angle) => point(angle, 74, 11))}
+      <text y="-87">N</text>
+      <text x="87">E</text>
+      <text y="87">S</text>
+      <text x="-87">W</text>
+    </svg>
   );
 }
 
@@ -963,8 +1363,13 @@ const ICONS = {
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm9 2l-4-4',
   minus: 'M5 12h14',
   plus: 'M12 5v14M5 12h14',
+  swap: 'M4 8h15m0 0l-4-4m4 4l-4 4M20 16H5m0 0l4-4m-4 4l4 4',
   menu: 'M4 7h16M4 12h16M4 17h16',
   collapse: 'M4 5h16v14H4zM15 5v14M8 9l3 3-3 3', // side panel with an arrow pushing it away
+  image: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9.5h.01', // framed picture
+  bold: 'M7 5h6a3.5 3.5 0 0 1 0 7H7zm0 7h7a3.5 3.5 0 0 1 0 7H7z',
+  italic: 'M10 5h8M6 19h8M14 5l-4 14',
+  note: 'M6 4h12v16H6zM9 9h6M9 13h6M9 17h3', // sheet with ruled lines
 };
 
 function Icon({ name }) {

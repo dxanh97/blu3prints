@@ -1,0 +1,1339 @@
+[
+  {
+    "id": "aquarium",
+    "name": "Aquarium",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/aquarium-n.webp", "src/assets/rooms/aquarium-e.webp", "src/assets/rooms/aquarium-s.webp", "src/assets/rooms/aquarium-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "archives",
+    "name": "Archives",
+    "orientations": ["4"],
+    "filePaths": ["src/assets/rooms/archives-4.webp"],
+    "list": "main"
+  },
+  {
+    "id": "attic",
+    "name": "Attic",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/attic-n.webp", "src/assets/rooms/attic-e.webp", "src/assets/rooms/attic-s.webp", "src/assets/rooms/attic-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "ballroom",
+    "name": "Ballroom",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/rooms/ballroom-n.webp", "src/assets/rooms/ballroom-e.webp"],
+    "list": "main"
+  },
+  {
+    "id": "bedroom",
+    "name": "Bedroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/bedroom-n.webp", "src/assets/rooms/bedroom-e.webp", "src/assets/rooms/bedroom-s.webp", "src/assets/rooms/bedroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "billiardroom",
+    "name": "Billiard Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/billiardroom-n.webp", "src/assets/rooms/billiardroom-e.webp", "src/assets/rooms/billiardroom-s.webp", "src/assets/rooms/billiardroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "boilerroom",
+    "name": "Boiler Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/boilerroom-n.webp", "src/assets/rooms/boilerroom-e.webp", "src/assets/rooms/boilerroom-s.webp", "src/assets/rooms/boilerroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "bookshop",
+    "name": "Bookshop",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/bookshop-n.webp", "src/assets/rooms/bookshop-e.webp", "src/assets/rooms/bookshop-s.webp", "src/assets/rooms/bookshop-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "boudoir",
+    "name": "Boudoir",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/boudoir-n.webp", "src/assets/rooms/boudoir-e.webp", "src/assets/rooms/boudoir-s.webp", "src/assets/rooms/boudoir-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "bunkroom",
+    "name": "Bunk Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/bunkroom-n.webp", "src/assets/rooms/bunkroom-e.webp", "src/assets/rooms/bunkroom-s.webp", "src/assets/rooms/bunkroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "casino",
+    "name": "Casino",
+    "orientations": ["ne", "se", "sw", "nw"],
+    "filePaths": ["src/assets/rooms/casino-ne.webp", "src/assets/rooms/casino-se.webp", "src/assets/rooms/casino-sw.webp", "src/assets/rooms/casino-nw.webp"],
+    "list": "main"
+  },
+  {
+    "id": "chamberofmirrors",
+    "name": "Chamber of Mirrors",
+    "orientations": ["e", "s", "w", "4"],
+    "filePaths": ["src/assets/rooms/chamberofmirrors-e.webp", "src/assets/rooms/chamberofmirrors-s.webp", "src/assets/rooms/chamberofmirrors-w.webp", "src/assets/rooms/chamberofmirrors-4.webp"],
+    "list": "main"
+  },
+  {
+    "id": "chapel",
+    "name": "Chapel",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/chapel-n.webp", "src/assets/rooms/chapel-e.webp", "src/assets/rooms/chapel-s.webp", "src/assets/rooms/chapel-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "classroom",
+    "name": "Classroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/classroom-n.webp", "src/assets/rooms/classroom-e.webp", "src/assets/rooms/classroom-s.webp", "src/assets/rooms/classroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "clocktower",
+    "name": "Clock Tower",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/clocktower-n.webp", "src/assets/rooms/clocktower-e.webp", "src/assets/rooms/clocktower-s.webp", "src/assets/rooms/clocktower-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "cloister",
+    "name": "Cloister",
+    "orientations": ["4"],
+    "filePaths": ["src/assets/rooms/cloister-4.webp"],
+    "list": "main"
+  },
+  {
+    "id": "closedexhibit",
+    "name": "Closed Exhibit",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/closedexhibit-n.webp", "src/assets/rooms/closedexhibit-e.webp", "src/assets/rooms/closedexhibit-s.webp", "src/assets/rooms/closedexhibit-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "closet",
+    "name": "Closet",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/closet-n.webp", "src/assets/rooms/closet-e.webp", "src/assets/rooms/closet-s.webp", "src/assets/rooms/closet-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "coatcheck",
+    "name": "Coat Check",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/coatcheck-n.webp", "src/assets/rooms/coatcheck-e.webp", "src/assets/rooms/coatcheck-s.webp", "src/assets/rooms/coatcheck-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "commissary",
+    "name": "Commissary",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/commissary-n.webp", "src/assets/rooms/commissary-e.webp", "src/assets/rooms/commissary-s.webp", "src/assets/rooms/commissary-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "conferenceroom",
+    "name": "Conference Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/conferenceroom-n.webp", "src/assets/rooms/conferenceroom-e.webp", "src/assets/rooms/conferenceroom-s.webp", "src/assets/rooms/conferenceroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "conservatory",
+    "name": "Conservatory",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/conservatory-n.webp", "src/assets/rooms/conservatory-e.webp", "src/assets/rooms/conservatory-s.webp", "src/assets/rooms/conservatory-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "corridor",
+    "name": "Corridor",
+    "orientations": ["ns", "ew"],
+    "filePaths": ["src/assets/rooms/corridor-ns.webp", "src/assets/rooms/corridor-ew.webp"],
+    "list": "main"
+  },
+  {
+    "id": "courtyard",
+    "name": "Courtyard",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/courtyard-n.webp", "src/assets/rooms/courtyard-e.webp", "src/assets/rooms/courtyard-s.webp", "src/assets/rooms/courtyard-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "darkroom",
+    "name": "Darkroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/darkroom-n.webp", "src/assets/rooms/darkroom-e.webp", "src/assets/rooms/darkroom-s.webp", "src/assets/rooms/darkroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "den",
+    "name": "Den",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/den-n.webp", "src/assets/rooms/den-e.webp", "src/assets/rooms/den-s.webp", "src/assets/rooms/den-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "diningroom",
+    "name": "Dining Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/diningroom-n.webp", "src/assets/rooms/diningroom-e.webp", "src/assets/rooms/diningroom-s.webp", "src/assets/rooms/diningroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "dormitory",
+    "name": "Dormitory",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/dormitory-n.webp", "src/assets/rooms/dormitory-e.webp", "src/assets/rooms/dormitory-s.webp", "src/assets/rooms/dormitory-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "dovecote",
+    "name": "Dovecote",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/dovecote-n.webp", "src/assets/rooms/dovecote-e.webp", "src/assets/rooms/dovecote-s.webp", "src/assets/rooms/dovecote-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "draftingstudio",
+    "name": "Drafting Studio",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/draftingstudio-n.webp", "src/assets/rooms/draftingstudio-e.webp", "src/assets/rooms/draftingstudio-s.webp", "src/assets/rooms/draftingstudio-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "drawingroom",
+    "name": "Drawing Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/drawingroom-n.webp", "src/assets/rooms/drawingroom-e.webp", "src/assets/rooms/drawingroom-s.webp", "src/assets/rooms/drawingroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "eastwinghall",
+    "name": "East Wing Hall",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/eastwinghall-n.webp", "src/assets/rooms/eastwinghall-e.webp", "src/assets/rooms/eastwinghall-s.webp", "src/assets/rooms/eastwinghall-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "entrancehall",
+    "name": "Entrance Hall",
+    "orientations": ["4"],
+    "filePaths": ["src/assets/rooms/entrancehall-4.webp"],
+    "list": "main"
+  },
+  {
+    "id": "foyer",
+    "name": "Foyer",
+    "orientations": ["ns", "ew"],
+    "filePaths": ["src/assets/rooms/foyer-ns.webp", "src/assets/rooms/foyer-ew.webp"],
+    "list": "main"
+  },
+  {
+    "id": "freezer",
+    "name": "Freezer",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/freezer-n.webp", "src/assets/rooms/freezer-e.webp", "src/assets/rooms/freezer-s.webp", "src/assets/rooms/freezer-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "furnace",
+    "name": "Furnace",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/furnace-n.webp", "src/assets/rooms/furnace-e.webp", "src/assets/rooms/furnace-s.webp", "src/assets/rooms/furnace-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "gallery",
+    "name": "Gallery",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/rooms/gallery-n.webp", "src/assets/rooms/gallery-e.webp"],
+    "list": "main"
+  },
+  {
+    "id": "garage",
+    "name": "Garage",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/garage-n.webp", "src/assets/rooms/garage-e.webp", "src/assets/rooms/garage-s.webp", "src/assets/rooms/garage-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "giftshop",
+    "name": "Gift Shop",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/giftshop-n.webp", "src/assets/rooms/giftshop-e.webp", "src/assets/rooms/giftshop-s.webp", "src/assets/rooms/giftshop-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "greathall",
+    "name": "Great Hall",
+    "orientations": ["s", "w", "ns", "ew"],
+    "filePaths": ["src/assets/rooms/greathall-s.webp", "src/assets/rooms/greathall-w.webp", "src/assets/rooms/greathall-ns.webp", "src/assets/rooms/greathall-ew.webp"],
+    "list": "main"
+  },
+  {
+    "id": "greenhouse",
+    "name": "Greenhouse",
+    "orientations": ["n", "s"],
+    "filePaths": ["src/assets/rooms/greenhouse-n.webp", "src/assets/rooms/greenhouse-s.webp"],
+    "list": "main"
+  },
+  {
+    "id": "guestbedroom",
+    "name": "Guest Bedroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/guestbedroom-n.webp", "src/assets/rooms/guestbedroom-e.webp", "src/assets/rooms/guestbedroom-s.webp", "src/assets/rooms/guestbedroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "gymnasium",
+    "name": "Gymnasium",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/gymnasium-n.webp", "src/assets/rooms/gymnasium-e.webp", "src/assets/rooms/gymnasium-s.webp", "src/assets/rooms/gymnasium-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "hallway",
+    "name": "Hallway",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/hallway-n.webp", "src/assets/rooms/hallway-e.webp", "src/assets/rooms/hallway-s.webp", "src/assets/rooms/hallway-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "herladyshipschamber",
+    "name": "Her Ladyship's Chamber",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/herladyshipschamber-n.webp", "src/assets/rooms/herladyshipschamber-e.webp", "src/assets/rooms/herladyshipschamber-s.webp", "src/assets/rooms/herladyshipschamber-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "hovel",
+    "name": "Hovel",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/rooms/hovel-n.webp"],
+    "list": "main"
+  },
+  {
+    "id": "kitchen",
+    "name": "Kitchen",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/kitchen-n.webp", "src/assets/rooms/kitchen-e.webp", "src/assets/rooms/kitchen-s.webp", "src/assets/rooms/kitchen-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "laboratory",
+    "name": "Laboratory",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/laboratory-n.webp", "src/assets/rooms/laboratory-e.webp", "src/assets/rooms/laboratory-s.webp", "src/assets/rooms/laboratory-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "laundryroom",
+    "name": "Laundry Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/laundryroom-n.webp", "src/assets/rooms/laundryroom-e.webp", "src/assets/rooms/laundryroom-s.webp", "src/assets/rooms/laundryroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "lavatory",
+    "name": "Lavatory",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/lavatory-n.webp", "src/assets/rooms/lavatory-e.webp", "src/assets/rooms/lavatory-s.webp", "src/assets/rooms/lavatory-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "library",
+    "name": "Library",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/library-n.webp", "src/assets/rooms/library-e.webp", "src/assets/rooms/library-s.webp", "src/assets/rooms/library-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "lockerroom",
+    "name": "Locker Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/lockerroom-n.webp", "src/assets/rooms/lockerroom-e.webp", "src/assets/rooms/lockerroom-s.webp", "src/assets/rooms/lockerroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "locksmith",
+    "name": "Locksmith",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/locksmith-n.webp", "src/assets/rooms/locksmith-e.webp", "src/assets/rooms/locksmith-s.webp", "src/assets/rooms/locksmith-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "lostandfound",
+    "name": "Lost & Found",
+    "orientations": ["ne", "se", "sw", "nw"],
+    "filePaths": ["src/assets/rooms/lostandfound-ne.webp", "src/assets/rooms/lostandfound-se.webp", "src/assets/rooms/lostandfound-sw.webp", "src/assets/rooms/lostandfound-nw.webp"],
+    "list": "main"
+  },
+  {
+    "id": "maidschambers",
+    "name": "Maid's Chamber",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/maidschambers-n.webp", "src/assets/rooms/maidschambers-e.webp", "src/assets/rooms/maidschambers-s.webp", "src/assets/rooms/maidschambers-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "mailroom",
+    "name": "Mail Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/mailroom-n.webp", "src/assets/rooms/mailroom-e.webp", "src/assets/rooms/mailroom-s.webp", "src/assets/rooms/mailroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "masterbedroom",
+    "name": "Master Bedroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/masterbedroom-n.webp", "src/assets/rooms/masterbedroom-e.webp", "src/assets/rooms/masterbedroom-s.webp", "src/assets/rooms/masterbedroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "mechanarium",
+    "name": "Mechanarium",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/mechanarium-n.webp", "src/assets/rooms/mechanarium-e.webp", "src/assets/rooms/mechanarium-s.webp", "src/assets/rooms/mechanarium-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "monringroom",
+    "name": "Morning Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/monringroom-n.webp", "src/assets/rooms/monringroom-e.webp", "src/assets/rooms/monringroom-s.webp", "src/assets/rooms/monringroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "musicroom",
+    "name": "Music Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/musicroom-n.webp", "src/assets/rooms/musicroom-e.webp", "src/assets/rooms/musicroom-s.webp", "src/assets/rooms/musicroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "nook",
+    "name": "Nook",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/nook-n.webp", "src/assets/rooms/nook-e.webp", "src/assets/rooms/nook-s.webp", "src/assets/rooms/nook-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "nursery",
+    "name": "Nursery",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/nursery-n.webp", "src/assets/rooms/nursery-e.webp", "src/assets/rooms/nursery-s.webp", "src/assets/rooms/nursery-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "observatory",
+    "name": "Observatory",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/observatory-n.webp", "src/assets/rooms/observatory-e.webp", "src/assets/rooms/observatory-s.webp", "src/assets/rooms/observatory-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "office",
+    "name": "Office",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/office-n.webp", "src/assets/rooms/office-e.webp", "src/assets/rooms/office-s.webp", "src/assets/rooms/office-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "pantry",
+    "name": "Pantry",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/pantry-n.webp", "src/assets/rooms/pantry-e.webp", "src/assets/rooms/pantry-s.webp", "src/assets/rooms/pantry-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "parlor",
+    "name": "Parlor",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/parlor-n.webp", "src/assets/rooms/parlor-e.webp", "src/assets/rooms/parlor-s.webp", "src/assets/rooms/parlor-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "passageway",
+    "name": "Passageway",
+    "orientations": ["4"],
+    "filePaths": ["src/assets/rooms/passageway-4.webp"],
+    "list": "main"
+  },
+  {
+    "id": "patio",
+    "name": "Patio",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/patio-n.webp", "src/assets/rooms/patio-e.webp", "src/assets/rooms/patio-s.webp", "src/assets/rooms/patio-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "planetarium",
+    "name": "Planetarium",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/planetarium-n.webp", "src/assets/rooms/planetarium-e.webp", "src/assets/rooms/planetarium-s.webp", "src/assets/rooms/planetarium-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "pumproom",
+    "name": "Pump Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/pumproom-n.webp", "src/assets/rooms/pumproom-e.webp", "src/assets/rooms/pumproom-s.webp", "src/assets/rooms/pumproom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "room46",
+    "name": "Room 46",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/rooms/room46-n.webp"],
+    "list": "main"
+  },
+  {
+    "id": "room8",
+    "name": "Room 8",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/room8-n.webp", "src/assets/rooms/room8-e.webp", "src/assets/rooms/room8-s.webp", "src/assets/rooms/room8-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "rootcellar",
+    "name": "Root Cellar",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/rooms/rootcellar-n.webp"],
+    "list": "main"
+  },
+  {
+    "id": "rotunda",
+    "name": "Rotunda",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/rotunda-n.webp", "src/assets/rooms/rotunda-e.webp", "src/assets/rooms/rotunda-s.webp", "src/assets/rooms/rotunda-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "rumpusroom",
+    "name": "Rumpus Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/rumpusroom-n.webp", "src/assets/rooms/rumpusroom-e.webp", "src/assets/rooms/rumpusroom-s.webp", "src/assets/rooms/rumpusroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "sauna",
+    "name": "Sauna",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/sauna-n.webp", "src/assets/rooms/sauna-e.webp", "src/assets/rooms/sauna-s.webp", "src/assets/rooms/sauna-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "schoolhouse",
+    "name": "Schoolhouse",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/rooms/schoolhouse-n.webp"],
+    "list": "main"
+  },
+  {
+    "id": "secretgarden",
+    "name": "Secret Garden",
+    "orientations": ["n", "e", "w"],
+    "filePaths": ["src/assets/rooms/secretgarden-n.webp", "src/assets/rooms/secretgarden-e.webp", "src/assets/rooms/secretgarden-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "secretpassage",
+    "name": "Secret Passage",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/secretpassage-n.webp", "src/assets/rooms/secretpassage-e.webp", "src/assets/rooms/secretpassage-s.webp", "src/assets/rooms/secretpassage-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "security",
+    "name": "Security",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/security-n.webp", "src/assets/rooms/security-e.webp", "src/assets/rooms/security-s.webp", "src/assets/rooms/security-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "servantsquarters",
+    "name": "Servant's Quarters",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/servantsquarters-n.webp", "src/assets/rooms/servantsquarters-e.webp", "src/assets/rooms/servantsquarters-s.webp", "src/assets/rooms/servantsquarters-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "shelter",
+    "name": "Shelter",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/rooms/shelter-n.webp"],
+    "list": "main"
+  },
+  {
+    "id": "showroom",
+    "name": "Showroom",
+    "orientations": ["ns", "ew"],
+    "filePaths": ["src/assets/rooms/showroom-ns.webp", "src/assets/rooms/showroom-ew.webp"],
+    "list": "main"
+  },
+  {
+    "id": "shrine",
+    "name": "Shrine",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/rooms/shrine-n.webp"],
+    "list": "main"
+  },
+  {
+    "id": "solarium",
+    "name": "Solarium",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/solarium-n.webp", "src/assets/rooms/solarium-e.webp", "src/assets/rooms/solarium-s.webp", "src/assets/rooms/solarium-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "spareroom",
+    "name": "Spare Room",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/rooms/spareroom-n.webp", "src/assets/rooms/spareroom-e.webp"],
+    "list": "main"
+  },
+  {
+    "id": "storeroom",
+    "name": "Storeroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/storeroom-n.webp", "src/assets/rooms/storeroom-e.webp", "src/assets/rooms/storeroom-s.webp", "src/assets/rooms/storeroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "study",
+    "name": "Study",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/study-n.webp", "src/assets/rooms/study-e.webp", "src/assets/rooms/study-s.webp", "src/assets/rooms/study-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "terrace",
+    "name": "Terrace",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/terrace-n.webp", "src/assets/rooms/terrace-e.webp", "src/assets/rooms/terrace-s.webp", "src/assets/rooms/terrace-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "thearmory",
+    "name": "The Armory",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/thearmory-n.webp", "src/assets/rooms/thearmory-e.webp", "src/assets/rooms/thearmory-s.webp", "src/assets/rooms/thearmory-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "thefoundation",
+    "name": "The Foundation",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/thefoundation-n.webp", "src/assets/rooms/thefoundation-e.webp", "src/assets/rooms/thefoundation-s.webp", "src/assets/rooms/thefoundation-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "thekennel",
+    "name": "The Kennel",
+    "orientations": ["n", "w"],
+    "filePaths": ["src/assets/rooms/thekennel-n.webp", "src/assets/rooms/thekennel-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "thepool",
+    "name": "The Pool",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/thepool-n.webp", "src/assets/rooms/thepool-e.webp", "src/assets/rooms/thepool-s.webp", "src/assets/rooms/thepool-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "throneroom",
+    "name": "Throne Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/throneroom-n.webp", "src/assets/rooms/throneroom-e.webp", "src/assets/rooms/throneroom-s.webp", "src/assets/rooms/throneroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "tomb",
+    "name": "Tomb",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/rooms/tomb-n.webp"],
+    "list": "main"
+  },
+  {
+    "id": "toolshed",
+    "name": "Toolshed",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/rooms/toolshed-n.webp"],
+    "list": "main"
+  },
+  {
+    "id": "tradingpost",
+    "name": "Trading Post",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/rooms/tradingpost-n.webp"],
+    "list": "main"
+  },
+  {
+    "id": "treasuretrove",
+    "name": "Treasure Trove",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/treasuretrove-n.webp", "src/assets/rooms/treasuretrove-e.webp", "src/assets/rooms/treasuretrove-s.webp", "src/assets/rooms/treasuretrove-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "trophyroom",
+    "name": "Trophy Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/trophyroom-n.webp", "src/assets/rooms/trophyroom-e.webp", "src/assets/rooms/trophyroom-s.webp", "src/assets/rooms/trophyroom-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "tunnel",
+    "name": "Tunnel",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/rooms/tunnel-n.webp"],
+    "list": "main"
+  },
+  {
+    "id": "utilitycloset",
+    "name": "Utility Closet",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/utilitycloset-n.webp", "src/assets/rooms/utilitycloset-e.webp", "src/assets/rooms/utilitycloset-s.webp", "src/assets/rooms/utilitycloset-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "vault",
+    "name": "Vault",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/vault-n.webp", "src/assets/rooms/vault-e.webp", "src/assets/rooms/vault-s.webp", "src/assets/rooms/vault-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "veranda",
+    "name": "Veranda",
+    "orientations": ["n", "s"],
+    "filePaths": ["src/assets/rooms/veranda-n.webp", "src/assets/rooms/veranda-s.webp"],
+    "list": "main"
+  },
+  {
+    "id": "vestibule",
+    "name": "Vestibule",
+    "orientations": ["4"],
+    "filePaths": ["src/assets/rooms/vestibule-4.webp"],
+    "list": "main"
+  },
+  {
+    "id": "walkincloset",
+    "name": "Walk-in Closet",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/walkincloset-n.webp", "src/assets/rooms/walkincloset-e.webp", "src/assets/rooms/walkincloset-s.webp", "src/assets/rooms/walkincloset-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "weightroom",
+    "name": "Weight Room",
+    "orientations": ["4"],
+    "filePaths": ["src/assets/rooms/weightroom-4.webp"],
+    "list": "main"
+  },
+  {
+    "id": "westwinghall",
+    "name": "West Wing Hall",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/westwinghall-n.webp", "src/assets/rooms/westwinghall-e.webp", "src/assets/rooms/westwinghall-s.webp", "src/assets/rooms/westwinghall-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "winecellar",
+    "name": "Wine Cellar",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/winecellar-n.webp", "src/assets/rooms/winecellar-e.webp", "src/assets/rooms/winecellar-s.webp", "src/assets/rooms/winecellar-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "workshop",
+    "name": "Workshop",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/rooms/workshop-n.webp", "src/assets/rooms/workshop-e.webp", "src/assets/rooms/workshop-s.webp", "src/assets/rooms/workshop-w.webp"],
+    "list": "main"
+  },
+  {
+    "id": "antechamber-open",
+    "name": "Antechamber",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/antechamber-open.webp"],
+    "list": "other"
+  },
+  {
+    "id": "antechamber",
+    "name": "Antechamber",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/antechamber.webp"],
+    "list": "other"
+  },
+  {
+    "id": "aquarium-eel",
+    "name": "Electric Eel Aquarium",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/aquarium-eel-n.webp", "src/assets/other-rooms/aquarium-eel-e.webp", "src/assets/other-rooms/aquarium-eel-s.webp", "src/assets/other-rooms/aquarium-eel-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "aquarium-goldfish",
+    "name": "Goldfish Aquarium",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/aquarium-goldfish-n.webp", "src/assets/other-rooms/aquarium-goldfish-e.webp", "src/assets/other-rooms/aquarium-goldfish-s.webp", "src/assets/other-rooms/aquarium-goldfish-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "aquarium-starfish",
+    "name": "Starfish Aquarium",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/aquarium-starfish-n.webp", "src/assets/other-rooms/aquarium-starfish-e.webp", "src/assets/other-rooms/aquarium-starfish-s.webp", "src/assets/other-rooms/aquarium-starfish-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "archivetile",
+    "name": "Archived Floor Plan",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/archivetile.webp"],
+    "list": "other"
+  },
+  {
+    "id": "billiardroom-breakroom",
+    "name": "Break Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/billiardroom-breakroom-n.webp", "src/assets/other-rooms/billiardroom-breakroom-e.webp", "src/assets/other-rooms/billiardroom-breakroom-s.webp", "src/assets/other-rooms/billiardroom-breakroom-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "billiardroom-poolhallA",
+    "name": "Pool Hall",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/billiardroom-poolhallA-n.webp", "src/assets/other-rooms/billiardroom-poolhallA-e.webp", "src/assets/other-rooms/billiardroom-poolhallA-s.webp", "src/assets/other-rooms/billiardroom-poolhallA-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "billiardroom-poolhallB",
+    "name": "Pool Hall",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/billiardroom-poolhallB-n.webp", "src/assets/other-rooms/billiardroom-poolhallB-e.webp", "src/assets/other-rooms/billiardroom-poolhallB-s.webp", "src/assets/other-rooms/billiardroom-poolhallB-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "billiardroom-poolhallC",
+    "name": "Pool Hall",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/billiardroom-poolhallC-n.webp", "src/assets/other-rooms/billiardroom-poolhallC-e.webp", "src/assets/other-rooms/billiardroom-poolhallC-s.webp", "src/assets/other-rooms/billiardroom-poolhallC-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "billiardroom-speakeasy",
+    "name": "Speakeasy",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/billiardroom-speakeasy-n.webp", "src/assets/other-rooms/billiardroom-speakeasy-e.webp", "src/assets/other-rooms/billiardroom-speakeasy-s.webp", "src/assets/other-rooms/billiardroom-speakeasy-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "boudoir-obs",
+    "name": "Boudoir",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/boudoir-obs-n.webp", "src/assets/other-rooms/boudoir-obs-e.webp", "src/assets/other-rooms/boudoir-obs-s.webp", "src/assets/other-rooms/boudoir-obs-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "boudoir-par",
+    "name": "Boudoir",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/boudoir-par-n.webp", "src/assets/other-rooms/boudoir-par-e.webp", "src/assets/other-rooms/boudoir-par-s.webp", "src/assets/other-rooms/boudoir-par-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "boudoir-walk",
+    "name": "Boudoir",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/boudoir-walk-n.webp", "src/assets/other-rooms/boudoir-walk-e.webp", "src/assets/other-rooms/boudoir-walk-s.webp", "src/assets/other-rooms/boudoir-walk-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "bunkroom-gems",
+    "name": "Bunk Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/bunkroom-gems-n.webp", "src/assets/other-rooms/bunkroom-gems-e.webp", "src/assets/other-rooms/bunkroom-gems-s.webp", "src/assets/other-rooms/bunkroom-gems-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "bunkroom-gold",
+    "name": "Bunk Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/bunkroom-gold-n.webp", "src/assets/other-rooms/bunkroom-gold-e.webp", "src/assets/other-rooms/bunkroom-gold-s.webp", "src/assets/other-rooms/bunkroom-gold-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "bunkroom-keys",
+    "name": "Bunk Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/bunkroom-keys-n.webp", "src/assets/other-rooms/bunkroom-keys-e.webp", "src/assets/other-rooms/bunkroom-keys-s.webp", "src/assets/other-rooms/bunkroom-keys-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "cloister-of-dauja",
+    "name": "Cloister of Dauja",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/cloister-of-dauja.webp"],
+    "list": "other"
+  },
+  {
+    "id": "cloister-of-draxus",
+    "name": "Cloister of Draxus",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/cloister-of-draxus.webp"],
+    "list": "other"
+  },
+  {
+    "id": "cloister-of-joya",
+    "name": "Cloister of Joya",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/cloister-of-joya.webp"],
+    "list": "other"
+  },
+  {
+    "id": "cloister-of-lydia",
+    "name": "Cloister of Lydia",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/cloister-of-lydia.webp"],
+    "list": "other"
+  },
+  {
+    "id": "cloister-of-mila",
+    "name": "Cloister of Mila",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/cloister-of-mila.webp"],
+    "list": "other"
+  },
+  {
+    "id": "cloister-of-orinda",
+    "name": "Cloister of Orinda",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/cloister-of-orinda.webp"],
+    "list": "other"
+  },
+  {
+    "id": "cloister-of-rynna",
+    "name": "Cloister of Rynna",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/cloister-of-rynna.webp"],
+    "list": "other"
+  },
+  {
+    "id": "cloister-of-veia",
+    "name": "Cloister of Veia",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/cloister-of-veia.webp"],
+    "list": "other"
+  },
+  {
+    "id": "closet-bed",
+    "name": "Bedroom Closet",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/closet-bed-n.webp", "src/assets/other-rooms/closet-bed-e.webp", "src/assets/other-rooms/closet-bed-s.webp", "src/assets/other-rooms/closet-bed-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "closet-empty",
+    "name": "Empty Closet",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/closet-empty-n.webp", "src/assets/other-rooms/closet-empty-e.webp", "src/assets/other-rooms/closet-empty-s.webp", "src/assets/other-rooms/closet-empty-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "closet-hall",
+    "name": "Hallway Closet",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/closet-hall-n.webp", "src/assets/other-rooms/closet-hall-e.webp", "src/assets/other-rooms/closet-hall-s.webp", "src/assets/other-rooms/closet-hall-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "corriyard",
+    "name": "Corriyard",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/corriyard-n.webp", "src/assets/other-rooms/corriyard-e.webp", "src/assets/other-rooms/corriyard-s.webp", "src/assets/other-rooms/corriyard-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "courtyard-digs",
+    "name": "Courtyard",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/courtyard-digs-n.webp", "src/assets/other-rooms/courtyard-digs-e.webp", "src/assets/other-rooms/courtyard-digs-s.webp", "src/assets/other-rooms/courtyard-digs-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "courtyard-gems",
+    "name": "Courtyard",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/courtyard-gems-n.webp", "src/assets/other-rooms/courtyard-gems-e.webp", "src/assets/other-rooms/courtyard-gems-s.webp", "src/assets/other-rooms/courtyard-gems-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "emptyfloorplan",
+    "name": "Empty Floor Plan",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/emptyfloorplan.webp"],
+    "list": "other"
+  },
+  {
+    "id": "garage-pierce",
+    "name": "Garage",
+    "orientations": ["n", "w"],
+    "filePaths": ["src/assets/other-rooms/garage-pierce-n.webp", "src/assets/other-rooms/garage-pierce-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "greathall-unlocked",
+    "name": "Great Hall",
+    "orientations": ["ns", "ew"],
+    "filePaths": ["src/assets/other-rooms/greathall-ns-unlocked.webp", "src/assets/other-rooms/greathall-ew-unlocked.webp"],
+    "list": "other"
+  },
+  {
+    "id": "greenhousesecret",
+    "name": "Greenhouse",
+    "orientations": ["n", "s"],
+    "filePaths": ["src/assets/other-rooms/greenhousesecret-n.webp", "src/assets/other-rooms/greenhousesecret-s.webp"],
+    "list": "other"
+  },
+  {
+    "id": "guestbedroom-geist",
+    "name": "Geist Bedroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/guestbedroom-geist-n.webp", "src/assets/other-rooms/guestbedroom-geist-e.webp", "src/assets/other-rooms/guestbedroom-geist-s.webp", "src/assets/other-rooms/guestbedroom-geist-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "guestbedroom-guess",
+    "name": "Guess Bedroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/guestbedroom-guess-n.webp", "src/assets/other-rooms/guestbedroom-guess-e.webp", "src/assets/other-rooms/guestbedroom-guess-s.webp", "src/assets/other-rooms/guestbedroom-guess-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "guestbedroom-quest",
+    "name": "Quest Bedroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/guestbedroom-quest-n.webp", "src/assets/other-rooms/guestbedroom-quest-e.webp", "src/assets/other-rooms/guestbedroom-quest-s.webp", "src/assets/other-rooms/guestbedroom-quest-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "hallway-1key",
+    "name": "Hallway",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/hallway-1key-n.webp", "src/assets/other-rooms/hallway-1key-e.webp", "src/assets/other-rooms/hallway-1key-s.webp", "src/assets/other-rooms/hallway-1key-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "hallway-2keys",
+    "name": "Hallway",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/hallway-2keys-n.webp", "src/assets/other-rooms/hallway-2keys-e.webp", "src/assets/other-rooms/hallway-2keys-s.webp", "src/assets/other-rooms/hallway-2keys-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "hallway-4keys",
+    "name": "Hallway",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/hallway-4keys-n.webp", "src/assets/other-rooms/hallway-4keys-e.webp", "src/assets/other-rooms/hallway-4keys-s.webp", "src/assets/other-rooms/hallway-4keys-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "hovel-alt",
+    "name": "Hovel",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/other-rooms/hovel-n-alt.webp"],
+    "list": "other"
+  },
+  {
+    "id": "mailroom-deliv",
+    "name": "Mail Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/mailroom-n-deliv.webp", "src/assets/other-rooms/mailroom-e-deliv.webp", "src/assets/other-rooms/mailroom-s-deliv.webp", "src/assets/other-rooms/mailroom-w-deliv.webp"],
+    "list": "other"
+  },
+  {
+    "id": "mailroom-freight",
+    "name": "Mail Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/mailroom-freight-n.webp", "src/assets/other-rooms/mailroom-freight-e.webp", "src/assets/other-rooms/mailroom-freight-s.webp", "src/assets/other-rooms/mailroom-freight-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "mailroom-intransit",
+    "name": "Mail Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/mailroom-intransit-n.webp", "src/assets/other-rooms/mailroom-intransit-e.webp", "src/assets/other-rooms/mailroom-intransit-s.webp", "src/assets/other-rooms/mailroom-intransit-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "mailroom-nocontact",
+    "name": "Mail Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/mailroom-nocontact-n.webp", "src/assets/other-rooms/mailroom-nocontact-e.webp", "src/assets/other-rooms/mailroom-nocontact-s.webp", "src/assets/other-rooms/mailroom-nocontact-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "mailroom-sameday",
+    "name": "Mail Room",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/mailroom-sameday-n.webp", "src/assets/other-rooms/mailroom-sameday-e.webp", "src/assets/other-rooms/mailroom-sameday-s.webp", "src/assets/other-rooms/mailroom-sameday-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "nook-2keys",
+    "name": "Nook",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/nook-2keys-n.webp", "src/assets/other-rooms/nook-2keys-e.webp", "src/assets/other-rooms/nook-2keys-s.webp", "src/assets/other-rooms/nook-2keys-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "nook-breakfast",
+    "name": "Breakfast Nook",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/nook-breakfast-n.webp", "src/assets/other-rooms/nook-breakfast-e.webp", "src/assets/other-rooms/nook-breakfast-s.webp", "src/assets/other-rooms/nook-breakfast-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "nook-reading",
+    "name": "Reading Nook",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/nook-reading-n.webp", "src/assets/other-rooms/nook-reading-e.webp", "src/assets/other-rooms/nook-reading-s.webp", "src/assets/other-rooms/nook-reading-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "nursery-10",
+    "name": "Nursery",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/nursery-10-n.webp", "src/assets/other-rooms/nursery-10-e.webp", "src/assets/other-rooms/nursery-10-s.webp", "src/assets/other-rooms/nursery-10-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "nursery-indoor",
+    "name": "Indoor Nursery",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/nursery-indoor-n.webp", "src/assets/other-rooms/nursery-indoor-e.webp", "src/assets/other-rooms/nursery-indoor-s.webp", "src/assets/other-rooms/nursery-indoor-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "nursesstation",
+    "name": "Nurse's Station",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/nursesstation-n.webp", "src/assets/other-rooms/nursesstation-e.webp", "src/assets/other-rooms/nursesstation-s.webp", "src/assets/other-rooms/nursesstation-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "parlor-3gems",
+    "name": "Parlor",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/parlor-3gems-n.webp", "src/assets/other-rooms/parlor-3gems-e.webp", "src/assets/other-rooms/parlor-3gems-s.webp", "src/assets/other-rooms/parlor-3gems-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "parlor-funeral",
+    "name": "Funeral Parlor",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/parlor-funeral-n.webp", "src/assets/other-rooms/parlor-funeral-e.webp", "src/assets/other-rooms/parlor-funeral-s.webp", "src/assets/other-rooms/parlor-funeral-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "parlor-riddle",
+    "name": "Parlor",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/parlor-riddle-n.webp", "src/assets/other-rooms/parlor-riddle-e.webp", "src/assets/other-rooms/parlor-riddle-s.webp", "src/assets/other-rooms/parlor-riddle-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "parlor-windup",
+    "name": "Parlor",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/parlor-windup-n.webp", "src/assets/other-rooms/parlor-windup-e.webp", "src/assets/other-rooms/parlor-windup-s.webp", "src/assets/other-rooms/parlor-windup-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "rootcellar-alt",
+    "name": "Root Cellar",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/other-rooms/rootcellar-n-alt.webp"],
+    "list": "other"
+  },
+  {
+    "id": "rotunda-old",
+    "name": "Rotunda",
+    "orientations": ["any"],
+    "filePaths": ["src/assets/other-rooms/rotunda-old.webp"],
+    "list": "other"
+  },
+  {
+    "id": "schoolhouse-alt",
+    "name": "Schoolhouse",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/other-rooms/schoolhouse-n-alt.webp"],
+    "list": "other"
+  },
+  {
+    "id": "shelter-alt",
+    "name": "Shelter",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/other-rooms/shelter-n-alt.webp"],
+    "list": "other"
+  },
+  {
+    "id": "shrine-alt",
+    "name": "Shrine",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/other-rooms/shrine-n-alt.webp"],
+    "list": "other"
+  },
+  {
+    "id": "sparebedroom",
+    "name": "Spare Bedroom",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/other-rooms/sparebedroom-n.webp", "src/assets/other-rooms/sparebedroom-e.webp"],
+    "list": "other"
+  },
+  {
+    "id": "sparegreenroom",
+    "name": "Spare Greenroom",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/other-rooms/sparegreenroom-n.webp", "src/assets/other-rooms/sparegreenroom-e.webp"],
+    "list": "other"
+  },
+  {
+    "id": "sparehall",
+    "name": "Spare Hall",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/other-rooms/sparehall-n.webp", "src/assets/other-rooms/sparehall-e.webp"],
+    "list": "other"
+  },
+  {
+    "id": "spareroom-foyer",
+    "name": "Spare Foyer",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/other-rooms/spareroom-foyer-n.webp", "src/assets/other-rooms/spareroom-foyer-e.webp"],
+    "list": "other"
+  },
+  {
+    "id": "spareroom-greathall",
+    "name": "Spare Great Hall",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/other-rooms/spareroom-greathall-n.webp", "src/assets/other-rooms/spareroom-greathall-e.webp"],
+    "list": "other"
+  },
+  {
+    "id": "spareroom-ladyships",
+    "name": "Her Ladyship's Spare Room",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/other-rooms/spareroom-ladyships-n.webp", "src/assets/other-rooms/spareroom-ladyships-e.webp"],
+    "list": "other"
+  },
+  {
+    "id": "spareroom-master",
+    "name": "Spare Master Bedroom",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/other-rooms/spareroom-master-n.webp", "src/assets/other-rooms/spareroom-master-e.webp"],
+    "list": "other"
+  },
+  {
+    "id": "spareroom-patio",
+    "name": "Spare Patio",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/other-rooms/spareroom-patio-n.webp", "src/assets/other-rooms/spareroom-patio-e.webp"],
+    "list": "other"
+  },
+  {
+    "id": "spareroom-secret",
+    "name": "Spare Secret Passage",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/spareroom-secret-n.webp", "src/assets/other-rooms/spareroom-secret-e.webp", "src/assets/other-rooms/spareroom-secret-s.webp", "src/assets/other-rooms/spareroom-secret-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "spareroom-servants",
+    "name": "Servant's Spare Quarters",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/other-rooms/spareroom-servants-n.webp", "src/assets/other-rooms/spareroom-servants-e.webp"],
+    "list": "other"
+  },
+  {
+    "id": "spareroom-terrace",
+    "name": "Spare Terrace",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/other-rooms/spareroom-terrace-n.webp", "src/assets/other-rooms/spareroom-terrace-e.webp"],
+    "list": "other"
+  },
+  {
+    "id": "spareroom-veranda",
+    "name": "Spare Veranda",
+    "orientations": ["n", "e"],
+    "filePaths": ["src/assets/other-rooms/spareroom-veranda-n.webp", "src/assets/other-rooms/spareroom-veranda-e.webp"],
+    "list": "other"
+  },
+  {
+    "id": "storeroom-gems",
+    "name": "Storeroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/storeroom-gems-n.webp", "src/assets/other-rooms/storeroom-gems-e.webp", "src/assets/other-rooms/storeroom-gems-s.webp", "src/assets/other-rooms/storeroom-gems-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "storeroom-gold",
+    "name": "Storeroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/storeroom-gold-n.webp", "src/assets/other-rooms/storeroom-gold-e.webp", "src/assets/other-rooms/storeroom-gold-s.webp", "src/assets/other-rooms/storeroom-gold-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "storeroom-keys",
+    "name": "Storeroom",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/storeroom-keys-n.webp", "src/assets/other-rooms/storeroom-keys-e.webp", "src/assets/other-rooms/storeroom-keys-s.webp", "src/assets/other-rooms/storeroom-keys-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "thepool-permapump",
+    "name": "The Pool",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/other-rooms/thepool-permapump-n.webp"],
+    "list": "other"
+  },
+  {
+    "id": "throneroom-b",
+    "name": "Throne of the Blue Prince",
+    "orientations": ["n", "e", "s", "w"],
+    "filePaths": ["src/assets/other-rooms/throneroom-b-n.webp", "src/assets/other-rooms/throneroom-b-e.webp", "src/assets/other-rooms/throneroom-b-s.webp", "src/assets/other-rooms/throneroom-b-w.webp"],
+    "list": "other"
+  },
+  {
+    "id": "tomb-alt",
+    "name": "Tomb",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/other-rooms/tomb-n-alt.webp"],
+    "list": "other"
+  },
+  {
+    "id": "toolshed-alt",
+    "name": "Toolshed",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/other-rooms/toolshed-n-alt.webp"],
+    "list": "other"
+  },
+  {
+    "id": "tradingpost-alt",
+    "name": "Trading Post",
+    "orientations": ["n"],
+    "filePaths": ["src/assets/other-rooms/tradingpost-n-alt.webp"],
+    "list": "other"
+  }
+]

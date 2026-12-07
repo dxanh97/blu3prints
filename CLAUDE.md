@@ -1,6 +1,6 @@
 # blu3prints
 
-Blue Prince floor planner: React 19 + Vite, no UI library. All styles are hand-written in `src/styles.css`; components live in `src/App.jsx`; room cards are loaded in `src/cards.js`.
+Blue Prince floor planner: React 19 + Vite, no UI library. All styles are hand-written in `src/styles.css`; components live in `src/App.jsx`; room cards are loaded in `src/cards.js`, which takes each card's display name, room grouping and orientation from `src/rooms.json` (add new card images there too).
 
 ## Design
 

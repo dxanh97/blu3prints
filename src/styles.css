@@ -22,12 +22,12 @@
   --done-soft: rgba(111, 227, 161, 0.55);
   --done-strong: rgba(111, 227, 161, 0.85);
   /* Lantern colours: data the user picks, not UI chrome */
-  --lantern-yellow: #ffcf5a;
-  --lantern-orange: #ff9248;
-  --lantern-green: #6fe3a1;
-  --lantern-purple: #b58cff;
-  --lantern-blue: #5cb8ff;
-  --lantern-red: #ff6b5e;
+  --lantern-yellow: #fff023;
+  --lantern-orange: #ff9500;
+  --lantern-green: #2bf55c;
+  --lantern-purple: #d26bff;
+  --lantern-blue: #1fe0ff;
+  --lantern-red: #ff3b4e;
   --redline: #ff9a8a;
   --redline-soft: rgba(255, 154, 138, 0.45);
   --redline-wash: rgba(255, 154, 138, 0.1);
@@ -42,7 +42,6 @@
 
   /* Elevation */
   --shadow-card: 0 8px 18px rgba(3, 14, 32, 0.45);
-  --shadow-card-hover: 0 12px 24px rgba(3, 14, 32, 0.55);
   --shadow-dialog: 0 40px 100px rgba(0, 0, 0, 0.55);
   --shadow-caption: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.45);
 
@@ -57,7 +56,8 @@
   --side: 180px; /* page margins, clear of .menu-open and any scrollbar */
   --cell-fit: calc((100vw - var(--side) - var(--label)) / 6.5);
   --gap-fit: calc(var(--cell-fit) / 4);
-  --dot-fit: calc(var(--cell-fit) * 0.15); /* lantern circle that sits in the gap */
+  --dot-fit: min(var(--cell-fit) * 0.105, var(--gap-fit) - var(--wall-fit)); /* lantern circle: fits between the strokes */
+  --wall-fit: 8px; /* weight of walls, house frame and room outlines */
 
   color-scheme: dark;
 }
@@ -110,7 +110,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ───────────────────────── Sheet layout ───────────────────────── */
 .app {
   min-height: 100dvh;
-  padding: 28px;
+  padding-top: 28px; /* keeps the top of the house frame off the window edge */
 }
 
 /* Drawing-sheet border around the whole page */
@@ -126,19 +126,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
   --cell: calc(var(--cell-fit) * var(--zoom, 1));
   --gap: calc(var(--gap-fit) * var(--zoom, 1));
   --dot: calc(var(--dot-fit) * var(--zoom, 1));
+  --wall: calc(var(--wall-fit) * var(--zoom, 1));
   --frame: var(--gap); /* the house frame sits outside the outer ring of lanterns */
+  --foot: 80px; /* space under the plan for the caption and .zoom; the fitted zoom reads it too */
+  --entry: calc(2 * var(--gap) - 1.5 * var(--wall)); /* width of the opening below C1 */
   display: grid;
   place-items: center;
   min-width: 0;
   min-height: calc(100dvh - 56px);
-  padding-top: calc(var(--gap) + 4px); /* the house frame sticks out above .plan */
+  padding-top: calc(var(--gap) + var(--wall)); /* the house frame sticks out above .plan */
 }
 /* Zoomed past the window: the sheet becomes a scrolling viewport onto the plan */
 .sheet.zoomed {
   display: flex;
   height: calc(100dvh - 56px);
   overflow: auto;
-  padding: calc(var(--gap) + 4px); /* the house frame sticks out of .plan */
+  padding: calc(var(--gap) + var(--wall)); /* the house frame sticks out of .plan */
+  padding-bottom: max(var(--foot), var(--gap) + var(--wall)); /* the last row scrolls clear of .zoom */
   border: 1px solid var(--line-faint);
   scrollbar-color: var(--line-soft) transparent;
 }
@@ -168,6 +172,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--paper-deep);
 }
 .menu-open:hover:not(:disabled) { background: var(--paper); }
+
+/* Zoom controls, floating in the bottom-left corner */
+.zoom {
+  position: fixed;
+  left: 40px;
+  bottom: 52px; /* inside the zoomed sheet, clear of its horizontal scrollbar */
+  z-index: 6; /* same layer as the title block, which comes later and so covers it */
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  background: var(--paper-deep);
+  box-shadow: var(--shadow-card);
+}
+.zoom-value { width: 64px; }
 
 .tb-row {
   padding: 16px 18px;
@@ -241,14 +261,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .ruler.complete .ruler-fill { background: linear-gradient(90deg, var(--done-soft), var(--done-strong)); }
 
-.tb-zoom {
+.tb-view {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
-.tb-zoom-tools { display: flex; gap: 6px; }
-.zoom-value { width: 64px; }
+/* Segmented switch: buttons joined edge to edge, the pressed one outlined in accent */
+.seg { display: flex; }
+.seg .btn { min-width: 86px; }
+.seg .btn + .btn { margin-left: -1px; }
+.seg .btn[aria-pressed='true'] { position: relative; z-index: 1; }
 
 .tb-actions {
   display: grid;
@@ -279,6 +302,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-redline { color: var(--redline); border-color: var(--redline-soft); }
 .btn-redline:hover:not(:disabled) { background: var(--redline-wash); border-color: var(--redline); }
 .btn-icon { padding: 8px; width: 38px; }
+/* Toggle buttons (view switch, note formatting): pressed = accent outline and text, no fill */
+.btn[aria-pressed='true'], .btn[aria-pressed='true']:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
 
 .tb-notes ol {
   margin: 10px 0 0;
@@ -301,36 +326,41 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .axis {
   display: flex;
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--ink-faint);
   transition: color 0.12s;
 }
-.axis-col { align-items: flex-start; justify-content: center; padding-top: max(0px, calc(var(--frame) - var(--gap) + 5px)); }
-.axis-row { align-items: center; justify-content: flex-end; padding-right: 8px; }
+.axis-col { align-items: flex-start; justify-content: center; padding-top: calc(var(--frame) - var(--gap) + var(--wall) / 2 + 4px); }
+.axis-row { align-items: center; justify-content: flex-end; padding-right: calc(var(--wall) / 2 + 4px); }
 .axis.active { color: var(--accent); font-weight: 600; }
 
 /* House frame: a solid line around ranks 1–9, plus the top cell */
 .house-frame {
   grid-row: 2 / 11;
   grid-column: 2 / 7;
-  margin: calc((var(--frame) + 1px) * -1); /* the 2px stroke is centred one --frame outside the cell edges, on the same grid as .wall */
-  border: 2px solid var(--stroke); /* same stroke as a solid .wall */
+  margin: calc((var(--frame) + var(--wall) / 2) * -1); /* the stroke is centred one --frame outside the cell edges, on the same grid as .wall */
+  border: var(--wall) solid var(--stroke); /* same stroke as a solid .wall */
   pointer-events: none;
   z-index: 2;
 }
-/* Open the house wall's top edge under the top room, so the top room flows into the house */
+/* Two openings in the house wall: the top edge under the top room, so the top room flows into the house,
+   and the entry in the middle of the bottom edge */
 .house-frame:not(.house-frame-top) {
-  --open-l: calc(2 * (var(--cell) + var(--gap)) + 2px);
+  --open-l: calc(2 * (var(--cell) + var(--gap)) + var(--wall));
+  --open-y: calc(var(--wall) + 1px);
   --open-r: calc(3 * var(--cell) + 2 * var(--gap) + 2 * var(--frame));
-  clip-path: polygon(0 0, var(--open-l) 0, var(--open-l) 8px, var(--open-r) 8px, var(--open-r) 0, 100% 0, 100% 100%, 0 100%);
+  --entry-l: calc(50% - var(--entry) / 2);
+  --entry-r: calc(50% + var(--entry) / 2);
+  --entry-y: calc(100% - var(--open-y));
+  clip-path: polygon(0 0, var(--open-l) 0, var(--open-l) var(--open-y), var(--open-r) var(--open-y), var(--open-r) 0, 100% 0, 100% 100%, var(--entry-r) 100%, var(--entry-r) var(--entry-y), var(--entry-l) var(--entry-y), var(--entry-l) 100%, 0 100%);
 }
 .house-frame-top {
   grid-row: 1 / 2;
   grid-column: 4 / 5;
   border-bottom: none;
-  margin-bottom: calc(var(--frame) - var(--gap) - 1px);
+  margin-bottom: calc(var(--frame) - var(--gap) - var(--wall) / 2);
 }
 
 /* Walls between the closest corners of neighbouring rooms: invisible until toggled solid */
@@ -345,10 +375,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   place-items: center;
 }
 .wall::before { content: ''; border: 0 solid transparent; transition: border-color 0.15s; }
-.wall-h { width: calc(var(--gap) + 2px); height: var(--wall-hit); transform: translateY(-50%); }
-.wall-v { width: var(--wall-hit); height: calc(var(--gap) + 2px); transform: translateX(-50%); }
-.wall-h::before { width: 100%; border-top-width: 2px; }
-.wall-v::before { height: 100%; border-left-width: 2px; }
+.wall-h { width: calc(var(--gap) + var(--wall)); height: var(--wall-hit); transform: translateY(-50%); }
+.wall-v { width: var(--wall-hit); height: calc(var(--gap) + var(--wall)); transform: translateX(-50%); }
+.wall-h::before { width: 100%; border-top-width: var(--wall); }
+.wall-v::before { height: 100%; border-left-width: var(--wall); }
 .wall:hover::before { border-style: dashed; border-color: var(--line-soft); }
 .wall.on::before, .wall.on:hover::before { border-style: solid; border-color: var(--stroke); }
 /* Focus: the wall itself turns accent, not its 12px hit box */
@@ -378,10 +408,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: background 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 .lantern:hover::before, .lantern[aria-expanded='true']::before { border: 1px solid var(--line); background: var(--fill-hover); transform: scale(1.3); }
-.lantern.set::before { border: none; background: var(--lantern-color); }
+/* A lit lantern glows in its own colour; the glow scales with the circle */
+.lantern.set::before {
+  border: none;
+  background: var(--lantern-color);
+  box-shadow: 0 0 calc(var(--dot) * 0.6) calc(var(--dot) * 0.1) var(--lantern-color);
+}
 .lantern:focus-visible { outline: none; }
 .lantern:focus-visible::before { box-shadow: 0 0 0 2px var(--accent); transform: scale(1.3); }
-.lantern.set:hover::before, .lantern.set[aria-expanded='true']::before { box-shadow: 0 0 0 2px var(--line); }
+.lantern.set:hover::before, .lantern.set[aria-expanded='true']::before {
+  box-shadow: 0 0 0 2px var(--line), 0 0 calc(var(--dot) * 0.6) calc(var(--dot) * 0.1) var(--lantern-color);
+}
+.lantern.set:focus-visible::before {
+  box-shadow: 0 0 0 2px var(--accent), 0 0 calc(var(--dot) * 0.6) calc(var(--dot) * 0.1) var(--lantern-color);
+}
 
 .lantern-pop {
   position: absolute;
@@ -452,21 +492,57 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: var(--shadow-card);
   z-index: 1;
 }
-/* Solid outline: the same 2px stroke as a solid .wall and the house frame, centred on the cell edge */
+/* Solid outline: the same stroke as a solid .wall and the house frame, centred on the cell edge */
 .cell.filled::after {
   content: '';
   position: absolute;
-  inset: -1px;
-  border: 2px solid var(--stroke);
+  inset: calc(var(--wall) / -2);
+  border: var(--wall) solid var(--stroke);
   pointer-events: none;
   transition: border-color 0.15s;
 }
-.cell.filled:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
-}
 .cell.filled:hover::after { border-color: var(--accent); }
 .cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Notes view: a drafted cell shows its room name and notes instead of the card art */
+.cell.noted { background: var(--paper-deep); }
+.cell-note {
+  --pad: calc(var(--cell) * 0.07);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--pad) / 2);
+  padding: calc(var(--pad) + var(--wall) / 2);
+  overflow: hidden;
+  text-align: left;
+}
+.cell-note-room {
+  flex: none;
+  font-size: calc(var(--cell) * 0.08); /* --cell includes --zoom, so notes scale with the plan */
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cell-note-text, .cell-note-empty {
+  min-height: 0;
+  font-size: calc(var(--cell) * 0.1);
+  line-height: 1.4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.cell-note-text {
+  flex: 1;
+  color: var(--ink);
+  white-space: pre-line;
+  /* Long notes fade out at the bottom of the cell instead of cutting through a line */
+  mask-image: linear-gradient(to bottom, black calc(100% - 1.2em), transparent);
+}
+.cell-note-empty { color: var(--ink-faint); font-style: italic; }
 
 /* ───────────────────────── Location caption ───────────────────────── */
 /* Bottom-right corner, like the room name in the game */
@@ -486,7 +562,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .caption-title { font-family: var(--font-caption); color: var(--ink); }
 .caption-sub { font-family: var(--font-caption-sub); font-style: italic; font-size: 0.72em; color: var(--ink-dim); }
-.sheet:not(.zoomed) { padding-bottom: 80px; } /* scrolled to the end, the caption doesn't hide the last row */
+.sheet:not(.zoomed) { padding-bottom: var(--foot); } /* scrolled to the end, the caption and .zoom don't hide the last row */
 
 /* ───────────────────────── Room directory ───────────────────────── */
 .overlay {
@@ -516,7 +592,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   animation: rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.picker { width: min(1040px, 94vw); height: min(88dvh, 920px); }
+.picker {
+  --compass: 160px;
+  position: relative;
+  width: min(1040px, 94vw);
+  height: min(88dvh, 920px);
+}
 .dialog { width: min(440px, 92vw); }
 
 .dialog-body { padding: 22px 22px 18px; }
@@ -537,6 +618,77 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 14px 22px;
   border-top: 1px solid var(--line-soft);
 }
+
+/* Drafted-room dialog: the room's card on the left, its name, notes and actions on the right */
+.room-dialog {
+  position: relative;
+  width: min(780px, 94vw);
+  max-height: 92dvh;
+  overflow-y: auto;
+  scrollbar-color: var(--line-soft) transparent;
+}
+.room-close { position: absolute; top: 14px; right: 14px; z-index: 1; }
+.room-layout {
+  /* --art: height of .room-body, measured in RoomDialog, so the card is a square as tall as the details */
+  --art-size: min(var(--art, 320px), 45%);
+  display: grid;
+  grid-template-columns: var(--art-size) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  padding: 22px;
+}
+.room-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 6px;
+  border: 1px solid var(--line-soft);
+  background: var(--fill-rest);
+}
+.room-body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.room-body .picker-title { padding-right: 44px; } /* clear of the close button */
+.room-body h2 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.room-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.picker-title { min-width: 0; overflow-wrap: anywhere; }
+.notes { display: flex; flex-direction: column; flex: none; } /* never squeezed below its 5 lines */
+.notes-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.notes-tools { display: flex; gap: 6px; }
+.notes-field {
+  /* Always 5 lines tall, then scrolls (border-box: lines + padding + border) */
+  display: block;
+  width: 100%;
+  height: calc(5 * 1.6em + 2 * 10px + 2 * 1px);
+  flex: none;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  background: var(--fill-rest);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.6;
+  scrollbar-color: var(--line-soft) transparent;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+.notes-field.is-blank::before {
+  content: attr(data-placeholder);
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+.notes-field b, .notes-field strong, .cell-note-text strong { font-weight: 600; }
 
 .picker-head {
   display: flex;
@@ -603,7 +755,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .results {
   flex: 1;
   overflow-y: auto;
-  padding: 4px 22px 28px;
+  padding: 4px 22px calc(var(--compass) + 24px); /* the last row scrolls clear of the compass */
   scrollbar-color: var(--line-soft) transparent;
 }
 
@@ -615,7 +767,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items: baseline;
   gap: 12px;
   margin: 0 0 12px;
-  padding: 18px 0 8px;
+  padding: 8px 0 8px; /* the other 10px sits under .group-cards, so the next heading's solid fill clears the selected card's crop marks and tag */
   background: var(--paper-deep);
   border-bottom: 1px dashed var(--line-soft);
   font-family: var(--font-display);
@@ -624,6 +776,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+.group:first-child h3 { padding-top: 18px; }
 .group h3 span {
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -636,6 +789,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
   gap: 12px;
+  padding-bottom: 10px;
 }
 
 .result {
@@ -661,18 +815,41 @@ button { font: inherit; color: inherit; cursor: pointer; }
   letter-spacing: 0.08em;
   text-align: center;
 }
-.result.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.result.selected { border-color: var(--accent); }
+/* Crop marks: four accent corner brackets just outside the card's frame, like a selection on a drawing */
+.result.selected::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  --arm: 12px;
+  --tick: 2px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / var(--arm) var(--tick),
+    linear-gradient(var(--accent), var(--accent)) top left / var(--tick) var(--arm),
+    linear-gradient(var(--accent), var(--accent)) top right / var(--arm) var(--tick),
+    linear-gradient(var(--accent), var(--accent)) top right / var(--tick) var(--arm),
+    linear-gradient(var(--accent), var(--accent)) bottom left / var(--arm) var(--tick),
+    linear-gradient(var(--accent), var(--accent)) bottom left / var(--tick) var(--arm),
+    linear-gradient(var(--accent), var(--accent)) bottom right / var(--arm) var(--tick),
+    linear-gradient(var(--accent), var(--accent)) bottom right / var(--tick) var(--arm);
+  background-repeat: no-repeat;
+}
+/* "Current" breaks the card's bottom frame line like a label on a drawing, so it never covers the art */
 .current-tag {
   position: absolute;
-  top: 9px;
-  left: 9px;
-  padding: 2px 6px;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  padding: 1px 7px;
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.1em;
+  line-height: 1.4;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .empty {
@@ -685,6 +862,31 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .empty p { margin: 0 0 16px; }
 .results-note { padding: 16px 0 0; }
+
+/* Compass rose floating in the directory's bottom-right corner; clicks pass through to the cards */
+.compass {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2; /* above the cards and sticky headings */
+  width: var(--compass);
+  height: var(--compass);
+  pointer-events: none;
+  filter: drop-shadow(var(--shadow-card));
+}
+.compass-face { fill: var(--surface-glass); }
+.compass-ring { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.compass-solid, .compass-open { stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.compass-solid { fill: var(--ink); }
+.compass-open { fill: var(--paper-deep); }
+.compass text {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
 
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.985); } }
@@ -699,6 +901,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .app::before { inset: 6px; }
   .titleblock { top: 12px; right: 12px; left: 12px; width: auto; max-height: calc(100dvh - 24px); }
   .menu-open { top: 12px; right: 12px; }
+  .zoom { left: 12px; bottom: 12px; }
   .tb-brand h1 { font-size: 30px; }
   .tb-brand h1 br { display: none; }
   .tb-split, .tb-notes { display: none; }
@@ -706,29 +909,35 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .sheet.zoomed { height: auto; } /* the page scrolls down, the sheet scrolls sideways */
 
   .picker {
+    --compass: 104px;
     width: 100vw;
     height: 100dvh;
     border: none;
     outline: none;
   }
   .picker-head { padding: 16px 16px 10px; }
+  .room-layout { gap: 20px; padding: 18px 16px; }
+  .room-body h2 { font-size: 22px; }
   .dialog-body { padding: 18px 16px 14px; }
   .dialog-actions { padding: 12px 16px; }
   .picker-title h2 { font-size: 22px; }
   .search { margin: 0 16px; }
-  .results { padding: 4px 16px 24px; }
+  .results { padding: 4px 16px calc(var(--compass) + 20px); }
   .group-cards { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 6px; }
+  .result.selected::before { inset: -3px; --arm: 8px; } /* stays inside the 6px gap */
   .result { padding: 2px; }
   .dir { right: 5px; bottom: 5px; font-size: 9.5px; }
-  .current-tag { top: 5px; left: 5px; }
 }
 
 /* Phones: tighter fixed gaps, so the cells stay tappable */
 @media (max-width: 600px) {
+  .room-layout { grid-template-columns: 1fr; gap: 16px; }
+  .room-art { width: min(220px, 60%, 30dvh); justify-self: center; padding: 4px; }
   :root {
-    --cell-fit: calc((100vw - 136px) / 5);
-    --gap-fit: 12px;
-    --dot-fit: 8px;
+    --cell-fit: calc((100vw - 148px) / 5);
+    --gap-fit: 14px;
+    --dot-fit: 6px;
+    --wall-fit: 6px;
   }
 }
 
