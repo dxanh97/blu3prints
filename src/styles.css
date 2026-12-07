@@ -44,16 +44,20 @@
   --shadow-card: 0 8px 18px rgba(3, 14, 32, 0.45);
   --shadow-card-hover: 0 12px 24px rgba(3, 14, 32, 0.55);
   --shadow-dialog: 0 40px 100px rgba(0, 0, 0, 0.55);
+  --shadow-caption: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.45);
 
   --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-caption: 'Berkshire Swash', Georgia, serif; /* in-game location caption only */
+  --font-caption-sub: 'EB Garamond', Garamond, Georgia, serif;
 
-  /* Plan geometry */
-  --gap: 28px;
-  --dot: 10px; /* lantern circle that sits in the gap */
+  /* Plan geometry at 100% zoom; .sheet multiplies these by --zoom.
+     The plan fills the width: label + 5 cells + 6 gaps (a quarter cell each) = label + 6.5 cells. */
   --label: 26px;
-  --frame: var(--gap); /* the house frame sits outside the outer ring of lanterns */
-  --cell: min(calc((100dvh - 400px) / 10), calc((100vw - 632px) / 5), 128px);
+  --side: 180px; /* page margins, clear of .menu-open and any scrollbar */
+  --cell-fit: calc((100vw - var(--side) - var(--label)) / 6.5);
+  --gap-fit: calc(var(--cell-fit) / 4);
+  --dot-fit: calc(var(--cell-fit) * 0.15); /* lantern circle that sits in the gap */
 
   color-scheme: dark;
 }
@@ -107,10 +111,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .app {
   min-height: 100dvh;
   padding: 28px;
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 40px;
-  align-items: start;
 }
 
 /* Drawing-sheet border around the whole page */
@@ -123,24 +123,51 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .sheet {
+  --cell: calc(var(--cell-fit) * var(--zoom, 1));
+  --gap: calc(var(--gap-fit) * var(--zoom, 1));
+  --dot: calc(var(--dot-fit) * var(--zoom, 1));
+  --frame: var(--gap); /* the house frame sits outside the outer ring of lanterns */
   display: grid;
   place-items: center;
+  min-width: 0;
   min-height: calc(100dvh - 56px);
+  padding-top: calc(var(--gap) + 4px); /* the house frame sticks out above .plan */
 }
+/* Zoomed past the window: the sheet becomes a scrolling viewport onto the plan */
+.sheet.zoomed {
+  display: flex;
+  height: calc(100dvh - 56px);
+  overflow: auto;
+  padding: calc(var(--gap) + 4px); /* the house frame sticks out of .plan */
+  border: 1px solid var(--line-faint);
+  scrollbar-color: var(--line-soft) transparent;
+}
+.sheet.zoomed .plan { flex: none; margin: auto; }
 
 /* ───────────────────────── Title block ───────────────────────── */
-.sheet { grid-column: 1; grid-row: 1; }
-
+/* The title block floats over the sheet, so opening it never moves or resizes the plan */
 .titleblock {
-  grid-column: 2;
-  grid-row: 1;
-  position: sticky;
+  position: fixed;
   top: 28px;
+  right: 28px;
+  z-index: 6; /* above the plan and its colour menu, below dialogs */
+  width: 320px;
+  max-height: calc(100dvh - 56px);
+  overflow-y: auto;
   border: 1px solid var(--line);
-  background: var(--surface-glass);
-  backdrop-filter: blur(3px);
-  box-shadow: 0 0 0 4px var(--surface-ring), 0 0 0 5px var(--line-faint);
+  background: var(--paper-deep);
+  box-shadow: 0 0 0 4px var(--surface-ring), 0 0 0 5px var(--line-faint), var(--shadow-card);
+  scrollbar-color: var(--line-soft) transparent;
 }
+.app.collapsed .titleblock { display: none; }
+.menu-open {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 6;
+  background: var(--paper-deep);
+}
+.menu-open:hover:not(:disabled) { background: var(--paper); }
 
 .tb-row {
   padding: 16px 18px;
@@ -148,8 +175,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .tb-row:last-child { border-bottom: none; }
 
+.tb-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 .tb-brand h1 {
-  margin: 8px 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 38px;
@@ -208,6 +241,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .ruler.complete .ruler-fill { background: linear-gradient(90deg, var(--done-soft), var(--done-strong)); }
 
+.tb-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tb-zoom-tools { display: flex; gap: 6px; }
+.zoom-value { width: 64px; }
+
 .tb-actions {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -246,14 +288,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--ink-dim);
 }
 .tb-notes li::marker { color: var(--ink-faint); }
-kbd {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  padding: 0 4px;
-  border: 1px solid var(--line-soft);
-  border-radius: 2px;
-  color: var(--ink);
-}
 
 /* ───────────────────────── Floor plan ───────────────────────── */
 .plan {
@@ -301,7 +335,7 @@ kbd {
 
 /* Walls between the closest corners of neighbouring rooms: invisible until toggled solid */
 .wall {
-  --wall-hit: 12px;
+  --wall-hit: calc(12px * var(--zoom, 1));
   position: absolute;
   z-index: 3;
   padding: 0;
@@ -317,7 +351,7 @@ kbd {
 .wall-v::before { height: 100%; border-left-width: 2px; }
 .wall:hover::before { border-style: dashed; border-color: var(--line-soft); }
 .wall.on::before, .wall.on:hover::before { border-style: solid; border-color: var(--stroke); }
-/* Keyboard focus: the wall itself turns accent, not its 12px hit box */
+/* Focus: the wall itself turns accent, not its 12px hit box */
 .wall:focus-visible { outline: none; }
 .wall:focus-visible::before, .wall.on:focus-visible::before { border-style: solid; border-color: var(--accent); }
 
@@ -325,8 +359,8 @@ kbd {
 .lantern {
   position: absolute;
   z-index: 3;
-  width: calc(var(--dot) + 8px);
-  height: calc(var(--dot) + 8px);
+  width: calc(var(--dot) + 8px * var(--zoom, 1));
+  height: calc(var(--dot) + 8px * var(--zoom, 1));
   padding: 0;
   border: none;
   background: none;
@@ -362,6 +396,7 @@ kbd {
   border-radius: 2px;
   box-shadow: var(--shadow-card);
 }
+.lantern-pop.start { transform: translateX(-14px); }
 .lantern-pop.end { transform: translateX(calc(-100% + 14px)); }
 .swatch {
   width: 18px;
@@ -432,6 +467,26 @@ kbd {
 }
 .cell.filled:hover::after { border-color: var(--accent); }
 .cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ───────────────────────── Location caption ───────────────────────── */
+/* Bottom-right corner, like the room name in the game */
+.caption {
+  position: fixed;
+  right: max(24px, 2vw);
+  bottom: max(20px, 3dvh);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: clamp(24px, 2.2vw, 40px);
+  line-height: 1.05;
+  white-space: nowrap;
+  text-shadow: var(--shadow-caption);
+  pointer-events: none;
+}
+.caption-title { font-family: var(--font-caption); color: var(--ink); }
+.caption-sub { font-family: var(--font-caption-sub); font-style: italic; font-size: 0.72em; color: var(--ink-dim); }
+.sheet:not(.zoomed) { padding-bottom: 80px; } /* scrolled to the end, the caption doesn't hide the last row */
 
 /* ───────────────────────── Room directory ───────────────────────── */
 .overlay {
@@ -637,23 +692,18 @@ kbd {
 /* ───────────────────────── Narrow screens ───────────────────────── */
 @media (max-width: 960px) {
   :root {
-    --gap: 24px;
-    --dot: 8px;
     --label: 20px;
-    --cell: min(calc((100vw - 216px) / 5), 96px);
+    --side: 120px;
   }
-  .app {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 20px 16px 32px;
-  }
+  .app { padding: 60px 16px 32px; } /* the top padding keeps .menu-open clear of the plan */
   .app::before { inset: 6px; }
-  .titleblock, .sheet { grid-column: auto; grid-row: auto; }
-  .titleblock { position: static; }
+  .titleblock { top: 12px; right: 12px; left: 12px; width: auto; max-height: calc(100dvh - 24px); }
+  .menu-open { top: 12px; right: 12px; }
   .tb-brand h1 { font-size: 30px; }
   .tb-brand h1 br { display: none; }
   .tb-split, .tb-notes { display: none; }
   .sheet { min-height: 0; }
+  .sheet.zoomed { height: auto; } /* the page scrolls down, the sheet scrolls sideways */
 
   .picker {
     width: 100vw;
@@ -671,6 +721,15 @@ kbd {
   .result { padding: 2px; }
   .dir { right: 5px; bottom: 5px; font-size: 9.5px; }
   .current-tag { top: 5px; left: 5px; }
+}
+
+/* Phones: tighter fixed gaps, so the cells stay tappable */
+@media (max-width: 600px) {
+  :root {
+    --cell-fit: calc((100vw - 136px) / 5);
+    --gap-fit: 12px;
+    --dot-fit: 8px;
+  }
 }
 
 @media (max-width: 420px) {

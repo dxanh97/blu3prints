@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { cards, otherCards, cardById } from './cards.js';
 
 const ROWS = 10; // 9 house rows + 1 extra top row (only the middle column is usable)
@@ -10,6 +10,17 @@ const TOTAL_CELLS = (ROWS - 1) * COLS + 1;
 const LANTERNS_KEY = 'bp-planner-lanterns';
 const WALLS_KEY = 'bp-planner-walls';
 const LANTERN_COLORS = ['yellow', 'orange', 'green', 'purple', 'blue', 'red'];
+const ZOOM_KEY = 'bp-planner-zoom';
+const MENU_KEY = 'bp-planner-menu';
+const ZOOM_MIN = 0.25; // far enough out to see the whole plan on a desktop screen
+const ZOOM_MAX = 3; // 1 = the plan fills the width
+const ZOOM_STEP = 0.25;
+
+const clampZoom = (z) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
+// The next multiple of ZOOM_STEP up (dir = 1) or down (dir = -1), so a pinched value like 137% snaps back to the steps
+const stepZoom = (dir) => (z) =>
+  (dir > 0 ? Math.floor(z / ZOOM_STEP + 0.001) + 1 : Math.ceil(z / ZOOM_STEP - 0.001) - 1) * ZOOM_STEP;
+const loadZoom = () => clampZoom(Number(localStorage.getItem(ZOOM_KEY)) || 1);
 
 function loadGrid() {
   try {
@@ -37,7 +48,7 @@ const LANTERNS = (() => {
   const list = [];
   // x is the lantern's horizontal position in cell units, used to keep its menu inside the page
   const add = (key, label, x, left, top) =>
-    list.push({ key, label, left, top, end: x >= 3.5 });
+    list.push({ key, label, left, top, start: x < 1, end: x >= 3.5 });
 
   const midGap = 'calc(var(--gap) / 2)'; // outer circles sit mid-way between the cell edge and the house frame
   const colX = (c) =>
@@ -224,16 +235,6 @@ const splitId = (id) => {
     : { room: id.slice(0, i), dir: id.slice(i + 1).toUpperCase() };
 };
 
-// Keyboard navigation works on the real DOM focus. Every plan object carries data-kind ("room" | "wall" |
-// "lantern") and data-key, and only one of them is a tab stop (roving tabindex), so Tab doesn't walk 300 buttons.
-const objEl = (kind, key) => document.querySelector(`.plan [data-kind="${kind}"][data-key="${key}"]`);
-const centreOf = (el) => {
-  const r = el.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-};
-const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const DEFAULT_TAB_STOP = { kind: 'room', key: String(5 * COLS + TOP_COL) }; // C5, mid-plan
-
 export default function App() {
   const [grid, setGrid] = useState(loadGrid);
   const [picking, setPicking] = useState(null); // cell index being edited
@@ -242,11 +243,55 @@ export default function App() {
   const [walls, setWalls] = useState(loadWalls); // { wallKey: true } for the solid walls
   const [dialog, setDialog] = useState(null); // confirm / info modal: { eyebrow, title, message, ... }
   const [openLantern, setOpenLantern] = useState(null); // lantern key whose colour menu is open
-  const [tabStop, setTabStop] = useState(DEFAULT_TAB_STOP); // the one plan object that Tab lands on
-  const goalRef = useRef(null); // { x, y } the arrow keys steer towards, like a text cursor's goal column
-  const arrowMoveRef = useRef(false); // true while an arrow key is moving focus, so the goal isn't reset
-  const focusPopRef = useRef(false); // true when the colour menu was opened from the keyboard
-  const prevPickingRef = useRef(null);
+  const [zoom, setZoom] = useState(loadZoom); // a view setting, so it isn't part of the exported plan
+  const sheetRef = useRef(null);
+  const anchorRef = useRef(null); // the point of the plan that should stay put while zooming
+  const [menuOpen, setMenuOpen] = useState(() => {
+    const saved = localStorage.getItem(MENU_KEY);
+    return saved ? saved === 'open' : window.innerWidth > 960; // on small screens it would cover the plan
+  });
+
+  useEffect(() => {
+    localStorage.setItem(MENU_KEY, menuOpen ? 'open' : 'collapsed');
+  }, [menuOpen]);
+
+  // `next` maps the current zoom to the new one; `point` is in client coordinates (default: middle of the view)
+  const zoomTo = (next, point) => {
+    const sheet = sheetRef.current;
+    const s = sheet.getBoundingClientRect();
+    const p = sheet.querySelector('.plan').getBoundingClientRect();
+    const x = point?.x ?? (Math.max(s.left, 0) + Math.min(s.right, window.innerWidth)) / 2;
+    const y = point?.y ?? (Math.max(s.top, 0) + Math.min(s.bottom, window.innerHeight)) / 2;
+    anchorRef.current = { x, y, fx: (x - p.left) / p.width, fy: (y - p.top) / p.height };
+    setZoom((z) => clampZoom(next(z)));
+  };
+
+  useLayoutEffect(() => {
+    localStorage.setItem(ZOOM_KEY, String(zoom));
+    const anchor = anchorRef.current;
+    if (!anchor) return;
+    anchorRef.current = null;
+    const sheet = sheetRef.current;
+    const p = sheet.querySelector('.plan').getBoundingClientRect();
+    sheet.scrollLeft += p.left + anchor.fx * p.width - anchor.x;
+    const dy = p.top + anchor.fy * p.height - anchor.y;
+    // The plan is usually taller than the window: scroll whichever of the sheet or the page is doing the scrolling
+    if (sheet.scrollHeight > sheet.clientHeight + 1 && sheet.classList.contains('zoomed')) sheet.scrollTop += dy;
+    else window.scrollBy(0, dy);
+  }, [zoom]);
+
+  // Pinch on a trackpad (or Ctrl + scroll) zooms the plan instead of the page. Needs a non-passive listener.
+  useEffect(() => {
+    const sheet = sheetRef.current;
+    const onWheel = (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const delta = Math.max(-25, Math.min(25, e.deltaY)); // a mouse wheel notch is much bigger than a pinch step
+      zoomTo((z) => z * Math.exp(-delta * 0.01), { x: e.clientX, y: e.clientY });
+    };
+    sheet.addEventListener('wheel', onWheel, { passive: false });
+    return () => sheet.removeEventListener('wheel', onWheel);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(grid));
@@ -284,117 +329,14 @@ export default function App() {
       const { [key]: _, ...rest } = m;
       return color ? { ...rest, [key]: color } : rest;
     });
-    // Picking from the keyboard: hand focus back to the lantern before its menu unmounts
-    if (document.activeElement?.closest('.lantern-pop')) objEl('lantern', key)?.focus();
     setOpenLantern(null);
   };
-
-  // Keyboard-opened colour menu: focus the current colour (or the first one)
-  useEffect(() => {
-    if (openLantern && focusPopRef.current) {
-      const pop = document.querySelector('.lantern-pop');
-      (pop?.querySelector('.swatch[aria-pressed="true"]:not(.none)') ?? pop?.querySelector('.swatch'))?.focus();
-    }
-    focusPopRef.current = false;
-  }, [openLantern]);
-
-  // Closing the directory returns focus to the room that was being edited
-  useEffect(() => {
-    const edited = prevPickingRef.current;
-    prevPickingRef.current = picking;
-    if (picking !== null || edited === null) return;
-    // Deferred: if Enter picked the room, its keypress must finish before a button takes focus,
-    // or that same keypress would click the cell and reopen the directory
-    const id = setTimeout(() => objEl('room', edited)?.focus(), 0);
-    return () => clearTimeout(id);
-  }, [picking]);
 
   const setCell = (index, id) =>
     setGrid((g) => g.map((v, i) => (i === index ? id : v)));
 
   const placed = grid.filter((id) => id && cardById[id]).length;
   const complete = placed >= TOTAL_CELLS;
-
-  // ---- Keyboard: arrows move, R / W / L switch object type, Delete erases (Enter is the buttons' own click) ----
-  const keyRef = useRef(null);
-  keyRef.current = (e) => {
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (picking !== null || dialog) return;
-    const t = e.target;
-    const idle = t === document.body || t === document.documentElement;
-    if (!idle && !t.closest?.('.plan')) return; // typing in a field, or focus on another control
-    if (t.closest?.('.lantern-pop')) return; // the colour menu handles its own keys
-
-    const plan = document.querySelector('.plan');
-    const cur = idle ? null : t.closest('[data-kind]');
-    const key = e.key;
-    const dir = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }[key];
-    const kindKey = { r: 'room', w: 'wall', l: 'lantern' }[key.toLowerCase()];
-    if (!dir && !kindKey && key !== 'Delete' && key !== 'Backspace') return;
-
-    // Nothing focused yet: the first key just lands on the last tab stop
-    if (!cur) {
-      if (!dir && !kindKey) return;
-      e.preventDefault();
-      const target = kindKey && kindKey !== tabStop.kind ? null : objEl(tabStop.kind, tabStop.key);
-      const rect = plan.getBoundingClientRect();
-      const mid = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-      const nearest = (kind) =>
-        [...plan.querySelectorAll(`[data-kind="${kind}"]`)].sort((a, b) => dist(centreOf(a), mid) - dist(centreOf(b), mid))[0];
-      (target ?? nearest(kindKey))?.focus();
-      return;
-    }
-
-    e.preventDefault();
-    const { kind, key: objKey } = cur.dataset;
-    if (openLantern) setOpenLantern(null);
-
-    if (key === 'Delete' || key === 'Backspace') {
-      if (kind === 'room') setCell(Number(objKey), null);
-      else if (kind === 'wall') setWalls(({ [objKey]: _, ...rest }) => rest);
-      else setLanterns(({ [objKey]: _, ...rest }) => rest);
-      return;
-    }
-
-    const c = centreOf(cur);
-    if (kindKey) {
-      // Jump to the object of that type nearest to where the focus is now
-      if (kindKey === kind) return;
-      const next = [...plan.querySelectorAll(`[data-kind="${kindKey}"]`)].sort(
-        (a, b) => dist(centreOf(a), c) - dist(centreOf(b), c),
-      )[0];
-      next?.focus();
-      return;
-    }
-
-    // Arrow: the nearest object of the same type in that direction, inside a 45° cone (a narrower one for rooms).
-    // Candidates are scored by distance, nudged towards the goal row/column so the focus doesn't drift.
-    const horizontal = dir === 'left' || dir === 'right';
-    const goal = goalRef.current ?? c;
-    const slope = kind === 'room' ? 0.5 : 1.05;
-    let best = null;
-    for (const el of plan.querySelectorAll(`[data-kind="${kind}"]`)) {
-      if (el === cur) continue;
-      const p = centreOf(el);
-      const dx = p.x - c.x;
-      const dy = p.y - c.y;
-      const along = horizontal ? (dir === 'right' ? dx : -dx) : dir === 'down' ? dy : -dy;
-      const across = horizontal ? dy : dx;
-      if (along < 2 || Math.abs(across) > slope * along + 2) continue;
-      const drift = horizontal ? Math.abs(p.y - goal.y) : Math.abs(p.x - goal.x);
-      const score = along + 0.5 * drift;
-      if (!best || score < best.score - 0.5) best = { el, score, p };
-    }
-    if (!best) return;
-    goalRef.current = horizontal ? { x: best.p.x, y: goal.y } : { x: goal.x, y: best.p.y };
-    arrowMoveRef.current = true;
-    best.el.focus();
-  };
-  useEffect(() => {
-    const onKey = (e) => keyRef.current(e);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
 
   const fileRef = useRef(null);
 
@@ -489,10 +431,31 @@ export default function App() {
     });
 
   return (
-    <div className="app">
+    <div className={`app${menuOpen ? '' : ' collapsed'}`}>
+      {!menuOpen && (
+        <button
+          className="btn btn-icon menu-open"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Open menu"
+          aria-expanded="false"
+          title="Open menu"
+        >
+          <Icon name="menu" />
+        </button>
+      )}
+
       <aside className="titleblock" aria-label="Drawing details">
         <div className="tb-row tb-brand">
           <h1>blu3prints</h1>
+          <button
+            className="btn btn-icon"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Collapse menu"
+            aria-expanded="true"
+            title="Collapse menu"
+          >
+            <Icon name="collapse" />
+          </button>
         </div>
 
         <div className="tb-row">
@@ -540,6 +503,38 @@ export default function App() {
           </button>
         </div>
 
+        <div className="tb-row tb-zoom">
+          <span className="eyebrow">Zoom</span>
+          <div className="tb-zoom-tools">
+            <button
+              className="btn btn-icon"
+              onClick={() => zoomTo(stepZoom(-1))}
+              disabled={zoom <= ZOOM_MIN}
+              aria-label="Zoom out"
+              title="Zoom out"
+            >
+              <Icon name="minus" />
+            </button>
+            <button
+              className="btn zoom-value"
+              onClick={() => zoomTo(() => 1)}
+              aria-label={`Zoom ${Math.round(zoom * 100)}%. Click to fill the width with the plan.`}
+              title="Fill the width"
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              className="btn btn-icon"
+              onClick={() => zoomTo(stepZoom(1))}
+              disabled={zoom >= ZOOM_MAX}
+              aria-label="Zoom in"
+              title="Zoom in"
+            >
+              <Icon name="plus" />
+            </button>
+          </div>
+        </div>
+
         <div className="tb-row tb-notes">
           <span className="eyebrow">General notes</span>
           <ol>
@@ -547,39 +542,17 @@ export default function App() {
             <li>Right-click a cell to erase it.</li>
             <li>Click a circle to change its lantern colour.</li>
             <li>Click the edge of a gap to toggle a wall.</li>
-            <li>
-              <kbd>Arrow keys</kbd> move the focus. <kbd>R</kbd> <kbd>W</kbd>{' '}
-              <kbd>L</kbd> jump to rooms, walls or lanterns.
-            </li>
-            <li>
-              <kbd>Delete</kbd> or <kbd>Backspace</kbd> erases the focused item.
-            </li>
-            <li>
-              <kbd>Enter</kbd> opens the directory, the colour menu, or toggles
-              the wall.
-            </li>
-            <li>
-              In the directory, type to filter. <kbd>Enter</kbd> picks the first
-              match, <kbd>Esc</kbd> closes.
-            </li>
+            <li>In the directory, type to filter.</li>
+            <li>Pinch over the plan to zoom.</li>
             <li>Plans save in this browser automatically.</li>
           </ol>
         </div>
       </aside>
 
-      <main className="sheet">
+      <main className={`sheet${zoom > 1 ? ' zoomed' : ''}`} ref={sheetRef} style={{ '--zoom': zoom }}>
         <div
           className="plan"
           onMouseLeave={() => setHover(null)}
-          onFocus={(e) => {
-            const obj = e.target.closest?.('[data-kind]');
-            if (!obj) return;
-            setTabStop({ kind: obj.dataset.kind, key: obj.dataset.key });
-            if (obj.dataset.kind !== 'room') setHover(null); // the axis crosshair only follows rooms
-            // Focus that didn't come from an arrow key starts a fresh goal
-            if (!arrowMoveRef.current) goalRef.current = centreOf(obj);
-            arrowMoveRef.current = false;
-          }}
         >
           {Array.from(COL_LETTERS).map((letter, col) => (
             <div
@@ -598,7 +571,6 @@ export default function App() {
               row={row}
               grid={grid}
               hover={hover}
-              tabStop={tabStop}
               onHover={setHover}
               onPick={setPicking}
               onClear={(i) => setCell(i, null)}
@@ -615,9 +587,6 @@ export default function App() {
                 key={l.key}
                 className={`wall wall-${l.dir}${on ? ' on' : ''}`}
                 style={{ left: l.left, top: l.top }}
-                data-kind="wall"
-                data-key={l.key}
-                tabIndex={tabStop.kind === 'wall' && tabStop.key === l.key ? 0 : -1}
                 onClick={() => toggleWall(l.key)}
                 aria-label={`${l.label}: ${on ? 'solid' : 'invisible'}. Click to toggle.`}
                 aria-pressed={on}
@@ -637,13 +606,7 @@ export default function App() {
                   top: m.top,
                   '--lantern-color': color && `var(--lantern-${color})`,
                 }}
-                data-kind="lantern"
-                data-key={m.key}
-                tabIndex={tabStop.kind === 'lantern' && tabStop.key === m.key ? 0 : -1}
-                onClick={(e) => {
-                  focusPopRef.current = e.detail === 0; // Enter / Space, not a mouse click
-                  setOpenLantern(openLantern === m.key ? null : m.key);
-                }}
+                onClick={() => setOpenLantern(openLantern === m.key ? null : m.key)}
                 aria-label={`Lantern between ${m.label}: ${color ?? 'none'}. Click to choose a colour.`}
                 aria-expanded={openLantern === m.key}
                 title={`${m.label} · ${color ?? 'no lantern'}`}
@@ -653,24 +616,9 @@ export default function App() {
 
           {openLantern && (
             <div
-              className={`lantern-pop${LANTERN_BY_KEY[openLantern].end ? ' end' : ''}`}
+              className={`lantern-pop${LANTERN_BY_KEY[openLantern].start ? ' start' : ''}${LANTERN_BY_KEY[openLantern].end ? ' end' : ''}`}
               role="group"
               aria-label={`Lantern colour between ${LANTERN_BY_KEY[openLantern].label}`}
-              onKeyDown={(e) => {
-                const swatches = [...e.currentTarget.querySelectorAll('.swatch')];
-                const i = swatches.indexOf(document.activeElement);
-                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-                  e.preventDefault();
-                  swatches[(i + 1) % swatches.length].focus();
-                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-                  e.preventDefault();
-                  swatches[(i - 1 + swatches.length) % swatches.length].focus();
-                } else if (e.key === 'Escape') {
-                  e.preventDefault();
-                  objEl('lantern', openLantern)?.focus();
-                  setOpenLantern(null);
-                }
-              }}
               style={{
                 left: LANTERN_BY_KEY[openLantern].left,
                 top: LANTERN_BY_KEY[openLantern].top,
@@ -699,6 +647,11 @@ export default function App() {
         </div>
       </main>
 
+      <div className="caption">
+        <span className="caption-title">The Atelier</span>
+        <span className="caption-sub">The Grounds</span>
+      </div>
+
       {dialog && <ConfirmDialog {...dialog} onClose={() => setDialog(null)} />}
 
       {picking !== null && (
@@ -716,7 +669,7 @@ export default function App() {
   );
 }
 
-function Row({ row, grid, hover, tabStop, onHover, onPick, onClear }) {
+function Row({ row, grid, hover, onHover, onPick, onClear }) {
   const rank = rankOf(row);
   return (
     <>
@@ -739,9 +692,6 @@ function Row({ row, grid, hover, tabStop, onHover, onPick, onClear }) {
             key={i}
             className={`cell${card ? ' filled' : ''}${row === 0 ? ' top' : ''}`}
             style={{ gridRow: row + 1, gridColumn: col + 2 }}
-            data-kind="room"
-            data-key={i}
-            tabIndex={tabStop.kind === 'room' && tabStop.key === String(i) ? 0 : -1}
             onClick={() => onPick(i)}
             onMouseEnter={() => onHover({ row, col })}
             onFocus={() => onHover({ row, col })}
@@ -1011,6 +961,10 @@ const ICONS = {
   erase: 'M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12',
   close: 'M6 6l12 12M18 6L6 18',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm9 2l-4-4',
+  minus: 'M5 12h14',
+  plus: 'M12 5v14M5 12h14',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  collapse: 'M4 5h16v14H4zM15 5v14M8 9l3 3-3 3', // side panel with an arrow pushing it away
 };
 
 function Icon({ name }) {

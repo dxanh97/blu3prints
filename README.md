@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173/blu3prints/. Click a cell to pick a card (type to search, Enter picks the first match), right-click a cell to clear it. The grid is saved in the browser's localStorage.
+Open http://localhost:5173/blu3prints/. Click a cell to pick a card (type to search, Enter picks the first match), right-click a cell to clear it. Zoom the plan with a trackpad pinch or the title block buttons. The menu floats over the plan and can be collapsed. The grid is saved in the browser's localStorage.
 
 ## Deploy
 

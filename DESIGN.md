@@ -19,7 +19,7 @@ Everything on screen should read as something you'd find on a technical drawing:
 3. **Green is for completion only.** `--done` appears once, when every room is drafted; nothing else uses it.
 4. **Red is for destruction only.** `--redline` marks erase/clear actions, nothing else.
 5. **Annotate like a drawing.** Small uppercase mono labels (eyebrows, axis letters, cell codes) carry the theme. Prefer adding an annotation over adding a decorative graphic.
-6. **The plan is the hero.** The floor plan gets the most space and must fit the viewport height on desktop without scrolling.
+6. **The plan is the hero.** The floor plan fills the width of the page and nothing pushes it aside: the page scrolls down to see the rest, and the menu floats over it.
 
 ---
 
@@ -59,7 +59,7 @@ Translucent on purpose, so the drafting grid shows through.
 |---|---|---|
 | `--fill-rest` | white at `.03` | Resting fill: buttons, empty cells |
 | `--fill-hover` | white at `.08` | Hover fill: buttons, cells, directory cards |
-| `--surface-glass` | `rgba(9,34,68,.6)` | Framed panels over the grid (title block) |
+| `--surface-glass` | `rgba(9,34,68,.6)` | Translucent framed panels over the grid (the title block is solid `--paper-deep`, since room art passes under it) |
 | `--surface-ring` | `rgba(9,34,68,.35)` | Inner ring of a panel's double frame |
 | `--surface-chip` | `rgba(6,22,46,.88)` | Small tags on top of card art (`.dir`) |
 | `--scrim` | `rgba(4,16,34,.72)` | Dialog backdrop |
@@ -102,13 +102,15 @@ Rule of thumb: **wide tracking goes with uppercase and small sizes; never track 
 
 | Token | Desktop | ≤960px | Meaning |
 |---|---|---|---|
-| `--cell` | `min((100dvh − 400px)/10, (100vw − 632px)/5, 128px)` | `min((100vw − 216px)/5, 96px)` | Room cell side |
-| `--gap` | 28px | 24px | Gap between all plan tracks; wide enough to hold a lantern |
-| `--dot` | 10px | 8px | Lantern circle diameter |
+| `--cell-fit` | `(100vw − side − label)/6.5` | same (≤600px: `(100vw − 136px)/5`) | Room cell side at 100% zoom |
+| `--gap-fit` | cell / 4 | same (≤600px: 12px) | Gap between all plan tracks; holds a lantern and a wall hit area |
+| `--dot-fit` | cell × 0.15 | same (≤600px: 8px) | Lantern circle diameter |
+| `--cell` / `--gap` / `--dot` | the `-fit` value × `--zoom` (set on `.sheet`) | same | As drawn |
+| `--side` | 180px | 120px | Page margins around the plan, clear of `.menu-open` |
 | `--label` | 26px | 20px | Axis label track |
 | `--frame` | = `--gap` | = `--gap` | How far the house frame sits outside the cells: a full gap, so the outer lanterns sit between the cells and the frame and the frame never touches a lantern |
 
-If you change the chrome around the plan (padding, title block width, extra rows), recompute the constants in `--cell` so the full plan still fits a 900px-tall desktop viewport with no page scroll.
+The plan is `label + 5 cells + 6 gaps` wide, which with quarter-cell gaps is `label + 6.5 cells`. The menu overlays the page, so it never enters this calculation.
 
 ### Elevation
 
@@ -120,7 +122,7 @@ Flat by default. Only these cast shadows, each a token:
 | `--shadow-card-hover` | `0 12px 24px rgba(3,14,32,.55)` | Placed room card on hover |
 | `--shadow-dialog` | `0 40px 100px rgba(0,0,0,.55)` | Dialog |
 
-The title block has no drop shadow; it gets a `--surface-ring` ring plus a `--line-faint` hairline ring instead.
+The title block floats over the plan, so it has `--shadow-card` on top of its `--surface-ring` and `--line-faint` rings.
 
 ### Motion
 
@@ -139,9 +141,11 @@ Motion is small and quick. No bouncing, no looping animation. `prefers-reduced-m
 
 ## 3. Layout
 
-- **Desktop (>960px):** two columns `1fr 320px`, 28px page padding, 40px gap. Plan centred in the left column; title block sticky on the right (like the title block in the corner of a real drawing).
-- **Narrow (≤960px):** one column. Title block first and compact (`.tb-split` and `.tb-notes` hidden), plan below, sized by width. Page may scroll vertically; never horizontally.
+- **One column.** The plan is centred and fills the width at 100% zoom, with the menu open or closed. The page scrolls vertically, never horizontally.
+- **Menu (title block):** an overlay, never a column. Opening or closing it must not move or resize the plan. Desktop: fixed 320px panel in the top-right corner. ≤960px: fixed across the top, compact (`.tb-split` and `.tb-notes` hidden). It scrolls inside itself if taller than the window. No scrim, and it stays open until collapsed.
+- **Collapsed menu:** `.app.collapsed` hides the title block, leaving `.menu-open`, an icon button fixed in the top-right corner. The choice is saved in `localStorage` (`bp-planner-menu`); first visit is open on desktop, collapsed on ≤960px.
 - **Sheet border:** `.app::before` draws a fixed hairline frame 10px (6px mobile) inside the viewport. Keep it.
+- **Zoomed (>100%):** `.sheet.zoomed` is a scrolling viewport with a `--line-faint` border. On narrow screens it scrolls sideways and the page scrolls down. The page itself never scrolls horizontally.
 - **Dialog:** centred, `min(1040px, 94vw)` × `min(88dvh, 920px)`; full-screen with no frame on ≤960px.
 - Test at **1440×900** and **375×812** at minimum.
 
@@ -171,7 +175,13 @@ There is deliberately **no filled "primary" button**. If one is ever needed, it'
 24×24 stroke paths in the `ICONS` map in `App.jsx`, rendered at 16px with `stroke: currentColor`, 1.8 width, round caps. Add new icons to the map in the same style (single path, no fills). Always `aria-hidden`.
 
 ### Title block `.titleblock` / `.tb-row`
-Framed panel split into rows by `--line-soft` dividers, like a drawing's title block. Each row is eyebrow + content. `.tb-split` makes two side-by-side cells with a vertical divider. New app-level info and actions go here as a new `.tb-row`, not in a floating toolbar.
+Framed panel split into rows by `--line-soft` dividers, like a drawing's title block. The brand row holds the "Collapse menu" icon button (see Layout). Each row is eyebrow + content. `.tb-split` makes two side-by-side cells with a vertical divider. New app-level info and actions go here as a new `.tb-row`, not in a floating toolbar.
+
+### Zoom `.tb-zoom`
+A title-block row: eyebrow, then zoom out, the current percentage (`.zoom-value`, click to return to 100%) and zoom in. 100% means the plan fills the width. Range 25–300% in 25% steps; pinch or `Ctrl`/`Cmd` + scroll over the plan zooms smoothly around the pointer. Zoom scales **cells, gaps, lantern circles** and their hit areas together (`--zoom`), so the plan keeps its proportions; strokes and axis labels keep their size. It's a view setting: saved in `localStorage` (`bp-planner-zoom`), not included in the JSON export.
+
+### Location caption `.caption`
+A fixed, bottom-right two-line caption copying the game's room-name overlay: `.caption-title` ("The Atelier") in `--font-caption` (Berkshire Swash) in `--ink`, and a smaller italic `.caption-sub` ("The Grounds") in `--font-caption-sub` (EB Garamond) in `--ink-dim`, both with `--shadow-caption`. Sentence case, never uppercased. `pointer-events: none`, below the menu and dialogs. These two fonts are the **only** exception to the two-family rule and are used nowhere else. They're the closest free match, not the game's own typeface.
 
 ### Progress ruler `.ruler` / `.ruler-fill`
 A ruler with minor ticks per room and major ticks every 10; the fill is a translucent white/grey gradient (`--line-soft` → `--line`) with `mix-blend-mode: screen`, and the count is `--ink`. When every room is drafted (`.complete`) the fill and the count switch to green `--done`. Must keep `role="progressbar"` and `aria-value*`.
@@ -195,12 +205,12 @@ A CSS grid: `label | 5 × cell` columns, `10 × cell | label` rows (top cell in 
 Cell codes are column letter + rank (`C7`), or `TOP` for the extra top cell. Use the same codes anywhere a cell is referred to (titles, dialogs, aria labels).
 
 ### Lantern `.lantern` / `.lantern-pop`
-A small circle in every gap between two cells that can hold rooms (77), plus 30 around the outside of the outer cells (including the top cell), centred in the gap between the cells and the house frame. The frame must never overlap a lantern. The menu aligns to the lantern's right edge (`.end`) on the right side of the plan so it stays clear of the title block. Empty = dashed `--line-soft` circle placeholder; click opens `.lantern-pop`, a small `--paper-deep` panel of six `.swatch` circles (Yellow, Orange, Green, Purple, Blue, Red) plus a dashed "none" swatch that clears it. `Esc` or a click outside closes it. Lit lanterns are solid `--lantern-*` fills with no border. Colours persist in `localStorage` (`bp-planner-lanterns`) and are included in the JSON export (`lanterns`).
+A small circle in every gap between two cells that can hold rooms (77), plus 30 around the outside of the outer cells (including the top cell), centred in the gap between the cells and the house frame. The frame must never overlap a lantern. The menu aligns to the lantern's right edge (`.end`) on the right side of the plan so it stays clear of the title block, and to its left edge (`.start`) in the first column so a zoomed viewport doesn't clip it. Empty = dashed `--line-soft` circle placeholder; click opens `.lantern-pop`, a small `--paper-deep` panel of six `.swatch` circles (Yellow, Orange, Green, Purple, Blue, Red) plus a dashed "none" swatch that clears it. `Esc` or a click outside closes it. Lit lanterns are solid `--lantern-*` fills with no border. Colours persist in `localStorage` (`bp-planner-lanterns`) and are included in the JSON export (`lanterns`).
 
 **The colours are user data, not UI.** The `--lantern-*` tokens are the one place the "single yellow accent" and "red is destructive only" rules don't apply, and they must never be used for chrome. Circles are the one exception to the 2px-radius rule.
 
 ### Wall `.wall`
-A wall joins the closest corners of two neighbouring rooms, along both edges of the gap between them (e.g. the top-right of B5 to the bottom-right of B6, and to the top-left of C5). 170 in all: two per gap. They cover the same 77 gaps that hold lanterns, plus the top row, which has four invisible rooms (`A10`, `B10`, `D10`, `E10`) beside the top room. Those can't be drafted or drawn, they only give the top room and the top-row gaps walls to connect to (16 extra walls). None run around the outside of the house (that's the house frame). Invisible by default; hover shows a faint dashed `--line-soft` preview; click toggles it solid (2px `--stroke`, `aria-pressed`). Hit area is 12px across, confined to the gap so it never covers a cell. Persisted in `localStorage` (`bp-planner-walls`, a list of solid keys) and included in the JSON export (`walls`). Lantern hit areas are `--dot` + 8px so they stay clear of the walls.
+A wall joins the closest corners of two neighbouring rooms, along both edges of the gap between them (e.g. the top-right of B5 to the bottom-right of B6, and to the top-left of C5). 170 in all: two per gap. They cover the same 77 gaps that hold lanterns, plus the top row, which has four invisible rooms (`A10`, `B10`, `D10`, `E10`) beside the top room. Those can't be drafted or drawn, they only give the top room and the top-row gaps walls to connect to (16 extra walls). None run around the outside of the house (that's the house frame). Invisible by default; hover shows a faint dashed `--line-soft` preview; click toggles it solid (2px `--stroke`, `aria-pressed`). Hit area is 12px across at 100% zoom, confined to the gap so it never covers a cell. Persisted in `localStorage` (`bp-planner-walls`, a list of solid keys) and included in the JSON export (`walls`). Lantern hit areas are `--dot` + 8px so they stay clear of the walls.
 
 Terminology: **wall** = a toggleable segment between rooms, **lantern** = a coloured circle in a gap, **house frame** = the fixed outer border. Older saves and exports that use the names `marks` / `lines` are still read.
 
@@ -227,26 +237,12 @@ Replaces the browser's `confirm()` and `alert()`; never use the native ones. Sam
 
 - Every interactive element is a real `<button>`/`<input>`; no clickable `div`s.
 - Focus is always visible: the global `:focus-visible` yellow 2px ring. Don't remove or override it. The only variants are on the plan's thin shapes, where a box would be wrong: a focused `.wall` turns its own line solid `--accent`, and a focused `.lantern` gets a 2px `--accent` ring around the circle.
-- The plan is fully keyboard-operable (see Keyboard below). Any new plan object needs `data-kind` / `data-key`, a roving `tabIndex`, and a place in that scheme.
+- **No custom keyboard shortcuts on the page.** Don't add arrow-key navigation, hotkeys, or notes about keys in General notes. Plan objects keep the browser's default `Tab` / `Enter` behaviour; `Esc` closes overlays, and `Enter` in the directory search picks the first result.
 - Every right-click or hover-only action needs a visible alternative (e.g. right-click-to-clear is also "Clear cell" in the directory) and must be mentioned in General notes.
 - Icon-only buttons and cells have descriptive `aria-label`s ("B6: empty. Click to draft a room."). Decorative elements (axes, the house frame, icons) are `aria-hidden`.
 - Dialogs use `role="dialog"`, `aria-modal`, an `aria-label`, autofocus the first field, and close on `Esc`.
 - Touch targets are ≥38px on buttons; plan cells may be smaller on phones because the plan must fit the width.
 - Inputs are 16px+ to avoid iOS zoom.
-
----
-
-### Keyboard (plan)
-Plan objects have a **kind**: `room`, `wall` or `lantern`. They use roving tabindex (exactly one is a tab stop, the last focused; default C5), so Tab doesn't walk 300+ buttons. Real DOM focus, not a fake cursor.
-
-| Key | Does |
-|---|---|
-| Arrow keys | Move focus to the nearest object of the same kind in that direction. 45° cone (narrower for rooms); candidates are nudged towards the starting row/column so it doesn't drift. Walls and lanterns step diagonally along the corner/gap lattice, which is how every one of them stays reachable. No wrap. |
-| `R` / `W` / `L` | Jump to the nearest room / wall / lantern from the current focus. |
-| `Delete` / `Backspace` | Erase: clear the room, make the wall invisible, clear the lantern colour. |
-| `Enter` (or `Space`) | The button's own click: open the directory, toggle the wall, open the colour menu. |
-
-Rules: keys act when focus is in the plan or nowhere (first key lands on the tab stop); they're ignored while a dialog or the directory is open. The colour menu opened from the keyboard focuses the current colour; Left/Right (Up/Down) move between swatches, `Enter` picks, `Esc` closes, and focus returns to the lantern. Closing the directory returns focus to its room (deferred one tick, otherwise the same Enter keypress would click the cell and reopen it). Every shortcut is listed in General notes.
 
 ---
 
@@ -257,7 +253,6 @@ Speak like a drawing, briefly.
 - Vocabulary: *draft* (place a room), *erase/clear*, *sheet*, *plan*, *directory*, *rank*, *general notes*.
 - Eyebrows and buttons: 1–3 words, uppercase via CSS (write them in sentence case in JSX; don't type caps).
 - Body/help text: sentence case, one idea per line, numbered in General notes.
-- Name keys with `<kbd>` (`Enter`, `Esc`).
 - Empty states say what happened and what to try: "No rooms match “x”. Try a shorter name or a direction like “n”."
 
 ---
@@ -273,7 +268,7 @@ Speak like a drawing, briefly.
 | Use redline only for destructive actions | Colour-code non-destructive things red |
 | Add annotations (eyebrows, codes) for theme | Add clip-art, emoji, or illustrations |
 | Place plan children explicitly in the grid | Rely on auto-placement inside `.plan` |
-| Put new global actions in the title block | Add a separate toolbar or floating buttons |
+| Put new global actions in the title block | Add a separate toolbar or floating buttons (`.menu-open` is the one exception) |
 | Respect reduced motion | Add looping or attention-seeking animation |
 
 ---
@@ -281,7 +276,7 @@ Speak like a drawing, briefly.
 ## 8. Checklist before finishing a UI change
 
 1. No new hardcoded colours; new values became tokens and are documented in §2.
-2. Desktop 1440×900: whole plan visible without scrolling; title block fits.
+2. Desktop 1440×900: plan fills the width and doesn't move when the menu opens; title block fits.
 3. Mobile 375×812: no horizontal scroll; dialog is full-screen and usable.
 4. Keyboard: Tab reaches the control, focus ring is visible, `Esc`/`Enter` behave.
 5. `npm run build` passes and the browser console is clean.
