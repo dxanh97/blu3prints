@@ -5,7 +5,7 @@
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/aquarium-n.webp", "src/assets/rooms/aquarium-e.webp", "src/assets/rooms/aquarium-s.webp", "src/assets/rooms/aquarium-w.webp"],
     "doors": ["esw", "nsw", "new", "nes"],
-    "colors": ["yellow", "orange", "green", "purple", "blue", "red"],
+    "colors": ["yellow", "orange", "green", "purple", "blue", "red", "black"],
     "list": "main"
   },
   {
@@ -364,7 +364,7 @@
     "name": "Greenhouse",
     "orientations": ["n", "s"],
     "filePaths": ["src/assets/rooms/greenhouse-n.webp", "src/assets/rooms/greenhouse-s.webp"],
-    "doors": ["", ""],
+    "doors": ["s", "n"],
     "colors": ["green"],
     "list": "main"
   },
@@ -805,7 +805,7 @@
     "name": "The Armory",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/thearmory-n.webp", "src/assets/rooms/thearmory-e.webp", "src/assets/rooms/thearmory-s.webp", "src/assets/rooms/thearmory-w.webp"],
-    "doors": ["nesw", "nesw", "nesw", "nesw"],
+    "doors": ["sw", "nw", "ne", "es"],
     "colors": ["yellow", "black"],
     "list": "main"
   },
@@ -841,7 +841,7 @@
     "name": "Throne Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/throneroom-n.webp", "src/assets/rooms/throneroom-e.webp", "src/assets/rooms/throneroom-s.webp", "src/assets/rooms/throneroom-w.webp"],
-    "doors": ["nesw", "nesw", "nesw", "nesw"],
+    "doors": ["esw", "nsw", "new", "nes"],
     "colors": ["black"],
     "list": "main"
   },
@@ -850,7 +850,7 @@
     "name": "Tomb",
     "orientations": ["n"],
     "filePaths": ["src/assets/rooms/tomb-n.webp"],
-    "doors": ["nesw"],
+    "doors": ["s"],
     "colors": ["black"],
     "list": "main"
   },
@@ -877,7 +877,7 @@
     "name": "Treasure Trove",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/treasuretrove-n.webp", "src/assets/rooms/treasuretrove-e.webp", "src/assets/rooms/treasuretrove-s.webp", "src/assets/rooms/treasuretrove-w.webp"],
-    "doors": ["nesw", "nesw", "nesw", "nesw"],
+    "doors": ["sw", "nw", "ne", "es"],
     "colors": ["black"],
     "list": "main"
   },
@@ -1004,7 +1004,7 @@
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/aquarium-eel-n.webp", "src/assets/other-rooms/aquarium-eel-e.webp", "src/assets/other-rooms/aquarium-eel-s.webp", "src/assets/other-rooms/aquarium-eel-w.webp"],
     "doors": ["esw", "nsw", "new", "nes"],
-    "colors": ["yellow", "orange", "green", "purple", "blue", "red"],
+    "colors": ["yellow", "orange", "green", "purple", "blue", "red", "black"],
     "list": "other"
   },
   {
@@ -1013,7 +1013,7 @@
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/aquarium-goldfish-n.webp", "src/assets/other-rooms/aquarium-goldfish-e.webp", "src/assets/other-rooms/aquarium-goldfish-s.webp", "src/assets/other-rooms/aquarium-goldfish-w.webp"],
     "doors": ["esw", "nsw", "new", "nes"],
-    "colors": ["yellow", "orange", "green", "purple", "blue", "red"],
+    "colors": ["yellow", "orange", "green", "purple", "blue", "red", "black"],
     "list": "other"
   },
   {
@@ -1022,7 +1022,7 @@
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/aquarium-starfish-n.webp", "src/assets/other-rooms/aquarium-starfish-e.webp", "src/assets/other-rooms/aquarium-starfish-s.webp", "src/assets/other-rooms/aquarium-starfish-w.webp"],
     "doors": ["esw", "nsw", "new", "nes"],
-    "colors": ["yellow", "orange", "green", "purple", "blue", "red"],
+    "colors": ["yellow", "orange", "green", "purple", "blue", "red", "black"],
     "list": "other"
   },
   {
@@ -1265,7 +1265,7 @@
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/emptyfloorplan.webp"],
     "doors": [""],
-    "colors": ["blue"],
+    "colors": [],
     "list": "other"
   },
   {
@@ -1291,7 +1291,7 @@
     "name": "Greenhouse",
     "orientations": ["n", "s"],
     "filePaths": ["src/assets/other-rooms/greenhousesecret-n.webp", "src/assets/other-rooms/greenhousesecret-s.webp"],
-    "doors": ["w", "e"],
+    "doors": ["sw", "ne"],
     "colors": ["green"],
     "list": "other"
   },
@@ -1696,7 +1696,7 @@
     "name": "Tomb",
     "orientations": ["n"],
     "filePaths": ["src/assets/other-rooms/tomb-n-alt.webp"],
-    "doors": ["nesw"],
+    "doors": ["s"],
     "colors": ["black"],
     "list": "other"
   },
