@@ -24,7 +24,7 @@ const ZOOM_MAX = 3;
 const ZOOM_STEP = 0.25;
 
 type LanternColor = (typeof LANTERN_COLORS)[number];
-const VIEWS = ['rooms', 'notes', 'layout'] as const;
+const VIEWS = ['rooms', 'notes'] as const;
 type View = (typeof VIEWS)[number];
 type Grid = (string | null)[];
 type Lanterns = Record<string, LanternColor>;
@@ -490,7 +490,7 @@ export default function App() {
       const incoming: unknown = Array.isArray(data) ? data : data?.grid;
       if (!Array.isArray(incoming) || incoming.length !== ROWS * COLS) {
         throw new Error(
-          `Expected a grid of ${ROWS * COLS} cells (${ROWS} rows × ${COLS} columns).`,
+          `Expected a plan of ${ROWS * COLS} cells (${ROWS} rows × ${COLS} columns).`,
         );
       }
       let dropped = 0;
@@ -513,7 +513,7 @@ export default function App() {
       );
       setDialog({
         eyebrow: 'Import plan',
-        title: 'Replace the current grid?',
+        title: 'Replace the current plan?',
         message:
           'The imported plan replaces every room, note, lantern and wall on the sheet.' +
           (dropped
@@ -562,11 +562,11 @@ export default function App() {
     Object.keys(lanterns).length > 0 || Object.keys(walls).length > 0;
   const clearAll = () =>
     setDialog({
-      eyebrow: 'Clear sheet',
-      title: 'Clear the whole grid?',
+      eyebrow: 'Clear plan',
+      title: 'Clear the whole plan?',
       message:
         'This removes every room, note, lantern and wall from the plan and can’t be undone.',
-      confirmLabel: 'Clear grid',
+      confirmLabel: 'Clear plan',
       danger: true,
       onConfirm: () => {
         setGrid(Array(ROWS * COLS).fill(null));
@@ -592,33 +592,51 @@ export default function App() {
         </button>
       )}
 
-      <div className="zoom" role="group" aria-label="Zoom">
-        <button
-          className="btn btn-icon"
-          onClick={() => zoomTo(stepZoom(-1))}
-          disabled={zoom <= ZOOM_MIN}
-          aria-label="Zoom out"
-          title="Zoom out"
-        >
-          <Icon name="minus" />
-        </button>
-        <button
-          className="btn zoom-value"
-          onClick={fitPlan}
-          aria-label={`Zoom ${Math.round(zoom * 100)}%. Click to fit the whole plan.`}
-          title="Fit the whole plan"
-        >
-          {Math.round(zoom * 100)}%
-        </button>
-        <button
-          className="btn btn-icon"
-          onClick={() => zoomTo(stepZoom(1))}
-          disabled={zoom >= ZOOM_MAX}
-          aria-label="Zoom in"
-          title="Zoom in"
-        >
-          <Icon name="plus" />
-        </button>
+      <div className="plan-controls">
+        <div className="seg view-switch" role="group" aria-label="Plan shows">
+          <button
+            className="btn"
+            onClick={() => setView('rooms')}
+            aria-pressed={view === 'rooms'}
+          >
+            <Icon name="image" /> Rooms
+          </button>
+          <button
+            className="btn"
+            onClick={() => setView('notes')}
+            aria-pressed={view === 'notes'}
+          >
+            <Icon name="note" /> Notes
+          </button>
+        </div>
+        <div className="zoom" role="group" aria-label="Zoom">
+          <button
+            className="btn btn-icon"
+            onClick={() => zoomTo(stepZoom(-1))}
+            disabled={zoom <= ZOOM_MIN}
+            aria-label="Zoom out"
+            title="Zoom out"
+          >
+            <Icon name="minus" />
+          </button>
+          <button
+            className="btn zoom-value"
+            onClick={fitPlan}
+            aria-label={`Zoom ${Math.round(zoom * 100)}%. Click to fit the whole plan.`}
+            title="Fit the whole plan"
+          >
+            {Math.round(zoom * 100)}%
+          </button>
+          <button
+            className="btn btn-icon"
+            onClick={() => zoomTo(stepZoom(1))}
+            disabled={zoom >= ZOOM_MAX}
+            aria-label="Zoom in"
+            title="Zoom in"
+          >
+            <Icon name="plus" />
+          </button>
+        </div>
       </div>
 
       <aside className="titleblock" aria-label="Drawing details">
@@ -657,33 +675,6 @@ export default function App() {
           </div>
         </div>
 
-        <div className="tb-row tb-view">
-          <span className="eyebrow" id="view-label">Plan shows</span>
-          <div className="seg" role="group" aria-labelledby="view-label">
-            <button
-              className="btn"
-              onClick={() => setView('rooms')}
-              aria-pressed={view === 'rooms'}
-            >
-              <Icon name="image" /> Rooms
-            </button>
-            <button
-              className="btn"
-              onClick={() => setView('notes')}
-              aria-pressed={view === 'notes'}
-            >
-              <Icon name="note" /> Notes
-            </button>
-            <button
-              className="btn"
-              onClick={() => setView('layout')}
-              aria-pressed={view === 'layout'}
-            >
-              <Icon name="layout" /> Layout
-            </button>
-          </div>
-        </div>
-
         <div className="tb-row tb-actions">
           <button className="btn" onClick={exportJson}>
             <Icon name="download" /> Export
@@ -715,7 +706,6 @@ export default function App() {
             <li>Hover a drafted room to read its notes.</li>
             <li>Use B and I in the notes for bold and italic.</li>
             <li>Switch the plan to notes to read them in place.</li>
-            <li>Switch it to layout to see only the walls and lanterns.</li>
             <li>Right-click a cell to erase it.</li>
             <li>Erasing a cell also removes its notes.</li>
             <li>Click a circle to change its lantern colour.</li>
@@ -915,12 +905,11 @@ function Row({
         const code = cellCode(row, col);
         const noted = !!card && view === 'notes';
         const hasNote = !noteIsBlank(notes[i]);
-        const outlined = view === 'layout';
         const peekable = !!card && !noted && hasNote;
         return (
           <button
             key={i}
-            className={`cell${card ? ' filled' : ''}${noted ? ' noted' : ''}${outlined ? ' outlined' : ''}${row === 0 ? ' top' : ''}`}
+            className={`cell${card ? ' filled' : ''}${noted ? ' noted' : ''}${row === 0 ? ' top' : ''}`}
             style={{ gridRow: row + 1, gridColumn: col + 2 }}
             onClick={() => (card ? onInspect(i) : onPick(i))}
             onMouseEnter={() => onHover({ row, col })}
@@ -955,16 +944,7 @@ function Row({
               </span>
             ) : card ? (
               <>
-                {outlined ? (
-                  <>
-                    <RoomWalls doors={card.doors} />
-                    <span className="cell-name" aria-hidden="true">
-                      {card.name}
-                    </span>
-                  </>
-                ) : (
-                  <img src={card.url} alt="" />
-                )}
+                <img src={card.url} alt="" />
                 {peekable && (
                   <span className="cell-note cell-note-peek" aria-hidden="true">
                     <span className="cell-note-text">
@@ -981,6 +961,7 @@ function Row({
                 </span>
               </>
             )}
+            {card && <RoomWalls doors={card.doors} />}
           </button>
         );
       })}
@@ -1308,7 +1289,8 @@ function Picker({ code, current, onPick, onClose }: PickerProps) {
           <div className="picker-title">
             <span className="eyebrow">Room directory</span>
             <h2>
-              Drafting cell <span className="code-chip">{code}</span>
+              {current ? 'Redrafting cell' : 'Drafting cell'}{' '}
+              <span className="code-chip">{code}</span>
             </h2>
           </div>
           <div className="picker-tools">
@@ -1385,8 +1367,10 @@ function Picker({ code, current, onPick, onClose }: PickerProps) {
                     onClick={() => onPick(c.id)}
                     title={cardLabel(c)}
                   >
-                    <img src={c.url} alt={cardLabel(c)} loading="lazy" />
-                    <span className="dir">{c.dir || '—'}</span>
+                    <span className="result-art">
+                      <img src={c.url} alt={cardLabel(c)} loading="lazy" />
+                      <RoomWalls doors={c.doors} />
+                    </span>
                     {c.id === current && (
                       <span className="current-tag">Current</span>
                     )}

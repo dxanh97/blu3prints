@@ -13,7 +13,6 @@ const ICONS = {
   bold: 'M7 5h6a3.5 3.5 0 0 1 0 7H7zm0 7h7a3.5 3.5 0 0 1 0 7H7z',
   italic: 'M10 5h8M6 19h8M14 5l-4 14',
   note: 'M6 4h12v16H6zM9 9h6M9 13h6M9 17h3',
-  layout: 'M4 4h16v16H4zM4 12h5M13 12h7M12 4v4M12 16v4',
 };
 
 export type IconName = keyof typeof ICONS;

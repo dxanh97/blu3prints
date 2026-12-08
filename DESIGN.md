@@ -19,7 +19,7 @@ Everything on screen should read as something you'd find on a technical drawing:
 3. **Green is for completion only.** `--done` appears once, when every room is drafted; nothing else uses it.
 4. **Red is for destruction only.** `--redline` marks erase/clear actions, nothing else.
 5. **Annotate like a drawing.** Small uppercase mono labels (eyebrows, axis letters, cell codes) carry the theme. Prefer adding an annotation over adding a decorative graphic.
-6. **The plan is the hero.** The floor plan fills the width of the page and nothing pushes it aside: the page scrolls down to see the rest, and the menu and zoom controls float over it.
+6. **The plan is the hero.** The floor plan fills the width of the page and nothing pushes it aside: the page scrolls down to see the rest, and the menu and the plan controls (view switch and zoom) float over it.
 
 ---
 
@@ -37,7 +37,7 @@ All colours, fonts and plan geometry are CSS custom properties on `:root`. **Nev
 | `--paper-deep` | `#0d2f5a` | Dialog surface; solid backing for sticky headers |
 | `--ink` | `#eaf3ff` | Primary text, icons |
 | `--ink-dim` | `rgba(222,236,255,.72)` | Body copy, secondary text |
-| `--ink-faint` | `rgba(222,236,255,.5)` | Eyebrows, axis labels, cell codes, counts, placeholders |
+| `--ink-faint` | `rgba(222,236,255,.61)` | Eyebrows, axis labels, cell codes, counts, placeholders |
 | `--line` | `rgba(226,239,255,.85)` | Strong lines: title-block frame, hover borders |
 | `--stroke` | `#c4d6ec` | Opaque stroke for the plan's walls and the house frame, so where they cross or overlap the join doesn't get brighter |
 | `--line-soft` | `rgba(206,226,255,.38)` | Default borders, dividers, dashed empty cells |
@@ -58,13 +58,13 @@ Translucent on purpose, so the drafting grid shows through.
 | Token | Value | Use |
 |---|---|---|
 | `--fill-rest` | white at `.03` | Resting fill: buttons, empty cells |
-| `--fill-hover` | white at `.08` | Hover fill: buttons, cells, directory cards |
+| `--fill-hover` | white at `.08` | Hover fill: buttons, empty cells |
 | `--surface-glass` | `rgba(9,34,68,.6)` | Translucent framed panels over the grid (the title block is solid `--paper-deep`, since room art passes under it) |
 | `--surface-ring` | `rgba(9,34,68,.35)` | Inner ring of a panel's double frame |
-| `--surface-chip` | `rgba(6,22,46,.88)` | Small tags on top of card art (`.dir`) and the note overlay |
+| `--surface-chip` | `rgba(6,22,46,.88)` | The note overlay on top of card art |
 | `--scrim` | `rgba(4,16,34,.72)` | Dialog backdrop |
 
-Contrast: `--ink` and `--ink-dim` pass WCAG AA on `--paper`. `--ink-faint` is for **labels of 10px+ that are decorative or redundant** (the same information is available elsewhere or via `aria-label`); don't use it for the only copy of important text.
+Contrast: `--ink` and `--ink-dim` pass WCAG AA on `--paper`. `--ink-faint` passes AA (4.5:1) on `--paper` and `--paper-deep`, so eyebrows in the title block and dialogs are readable, but drops to about 3.9:1 on the brighter `--paper-hi` centre of the vignette; it is for **labels of 10px+ that are decorative or redundant** (the same information is available elsewhere or via `aria-label`); don't use it for the only copy of important text.
 
 The app is **dark-only** (`color-scheme: dark`). Don't add a light theme without a spec update; a "whiteprint" (white paper, blue lines) variant is the agreed direction if one is ever needed.
 
@@ -80,13 +80,13 @@ Two families, loaded from Google Fonts in `index.html`:
 | App title (`h1`) | display | 38px (30px mobile) | 700 | .01em | UPPER |
 | Dialog title (`h2`) | display | 28px (22px mobile) | 600 | .02em | UPPER |
 | Group heading (`h3`) | display | 17px | 600 | .12em | UPPER |
-| Value (`.tb-value`) | display | 19px | 500 | .02em | Sentence |
 | Big number (`.tb-count strong`) | display | 28px | 600 | — | — |
 | Body / notes | mono | 12–13px, line-height 1.6 | 400 | — | Sentence |
 | Input | mono | 16px (never smaller: iOS zoom) | 400 | — | — |
 | Button | mono | 11px | 500 | .06em | UPPER |
 | Eyebrow (`.eyebrow`) | mono | 10.5px | 500 | .14em | UPPER |
-| Axis / code labels | mono | 10–11px | 500 | .06–.14em | UPPER |
+| Axis labels (`.axis`) | mono | 16px, fixed at every zoom | 500 (600 when `.active`) | .08em | UPPER |
+| Cell codes (`.cell-code`) | mono | 12% of `--cell`, 8–10.5px | 400 | .06em | UPPER |
 | Chips / tags | mono | 9.5–10.5px | 600 | .08–.1em | UPPER |
 
 Rule of thumb: **wide tracking goes with uppercase and small sizes; never track sentence-case text.**
@@ -95,7 +95,7 @@ Rule of thumb: **wide tracking goes with uppercase and small sizes; never track 
 
 - Spacing is on a loose 2px grid; common values are 4, 6, 8, 10, 12, 16, 18, 20, 22, 28px. Panel rows pad `16px 18px`; dialogs pad `22px` (16px mobile).
 - **Radius is 2px everywhere.** Drafting is sharp-cornered: no pills, no rounded cards.
-- Borders are 1px. The only exceptions are the plan's strokes (solid `.wall`s, the house frame and the Layout view's `.room-side`s, `var(--wall) solid var(--stroke)`, and a drafted room's hover outline, the same weight in `--accent`): one consistent weight that scales with zoom. Anything positioned against a stroke offsets by `var(--wall) / 2`, never a fixed pixel value.
+- Borders are 1px. The only exceptions are the plan's strokes (solid `.wall`s, the house frame and the room walls' `.room-side`s, `var(--wall) solid var(--stroke)`, which turn `--accent` on a hovered or focused room): one consistent weight that scales with zoom. Anything positioned against a stroke offsets by `var(--wall) / 2`, never a fixed pixel value.
 - Framed panels get a second outer frame (box-shadow ring or `outline` with `outline-offset: 6px`) like a drawing border.
 
 ### Plan geometry
@@ -105,7 +105,7 @@ Rule of thumb: **wide tracking goes with uppercase and small sizes; never track 
 | `--cell-fit` | `(100vw − side − label)/6.5` | same (≤600px: `(100vw − 148px)/5`) | Room cell side at 100% zoom |
 | `--gap-fit` | cell / 4 | same (≤600px: 14px) | Gap between all plan tracks; holds a lantern and a wall hit area |
 | `--dot-fit` | min(cell × 0.105, gap − wall) | same (≤600px: 6px) | Lantern circle diameter; never wider than the space between two strokes |
-| `--wall-fit` | 8px | same (≤600px: 6px) | Weight of walls, house frame and drafted-room hover outlines at 100% zoom |
+| `--wall-fit` | 6px | same (≤600px: 4.5px) | Weight of walls, house frame and room walls at 100% zoom |
 | `--cell` / `--gap` / `--dot` / `--wall` | the `-fit` value × `--zoom` (set on `.sheet`) | same | As drawn |
 | `--side` | 180px | 120px | Page margins around the plan, clear of `.menu-open` |
 | `--label` | 26px | 20px | Axis label track |
@@ -115,7 +115,7 @@ The plan is `label + 5 cells + 6 gaps` wide, which with quarter-cell gaps is `la
 
 ### Elevation
 
-Flat by default. Only these cast shadows, each a token (the one other case is the glow of a lit lantern, see Lantern):
+Flat by default. Only these cast shadows, each a token:
 
 | Token | Value | Use |
 |---|---|---|
@@ -134,6 +134,12 @@ The title block floats over the plan, so it has `--shadow-card` on top of its `-
 | Progress ruler | 0.35s | ease |
 | Overlay fade-in | 0.18s | ease-out |
 | Dialog rise-in | 0.22s | `cubic-bezier(.2,.8,.2,1)` |
+| Menu slide-in (`slide-in`: fade + 8px from the right, each time the title block opens) | 0.18s | ease-out |
+| Collapsed menu button fade-in | 0.18s | ease-out |
+| Lantern popover drop-in (`drop`: fade + 4px down) | 0.15s | ease-out |
+| Room card or notes fade-in in a drafted cell (when a room is drafted or the view switches) | 0.18s | ease-out |
+
+Every animation is an entry: things appear with motion and leave at once. Entry offsets use the `translate` property, never `transform`, so they add to an element's own positioning transform (`.lantern-pop`'s `translateX`). Zoom changes are not animated, since the zoom anchors the scroll position to the pointer in the same frame.
 
 Motion is small and quick. No bouncing, no looping animation. `prefers-reduced-motion: reduce` disables all of it (global rule at the end of `styles.css`); keep that rule last.
 
@@ -142,7 +148,7 @@ Motion is small and quick. No bouncing, no looping animation. `prefers-reduced-m
 ## 3. Layout
 
 - **One column.** The plan is centred and fills the width at 100% zoom, with the menu open or closed. The page scrolls vertically, never horizontally.
-- **Menu (title block):** an overlay, never a column. Opening or closing it must not move or resize the plan. Desktop: fixed 320px panel in the top-right corner. ≤960px: fixed across the top, compact (`.tb-split` and `.tb-notes` hidden). It scrolls inside itself if taller than the window. No scrim, and it stays open until collapsed.
+- **Menu (title block):** an overlay, never a column. Opening or closing it must not move or resize the plan. Desktop: fixed 320px panel in the top-right corner. ≤960px: fixed across the top, compact (`.tb-notes` hidden). It scrolls inside itself if taller than the window. No scrim, and it stays open until collapsed.
 - **Collapsed menu:** `.app.collapsed` hides the title block, leaving `.menu-open`, an icon button fixed in the top-right corner. The choice is saved in `localStorage` (`bp-planner-menu`); first visit is open on desktop, collapsed on ≤960px.
 - **Top margin:** the page keeps 28px above the plan on desktop (60px at ≤960px, clear of `.menu-open`), so the house frame never touches the window edge.
 - **Sheet border:** `.app::before` draws a fixed hairline frame 10px (6px mobile) inside the viewport. Keep it.
@@ -176,19 +182,22 @@ There is deliberately **no filled "primary" button**. If one is ever needed, it'
 24×24 stroke paths in the `ICONS` map in `App.tsx`, rendered at 16px with `stroke: currentColor`, 1.8 width, round caps. Add new icons to the map in the same style (single path, no fills). Always `aria-hidden`.
 
 ### Title block `.titleblock` / `.tb-row`
-Framed panel split into rows by `--line-soft` dividers, like a drawing's title block. The brand row holds the "Collapse menu" icon button (see Layout). Each row is eyebrow + content. `.tb-split` makes two side-by-side cells with a vertical divider. New app-level info and actions go here as a new `.tb-row`, not in a floating toolbar.
+Framed panel split into rows by `--line-soft` dividers, like a drawing's title block. The brand row holds the "Collapse menu" icon button (see Layout). Each row is eyebrow + content. New app-level info and actions go here as a new `.tb-row`, not in a floating toolbar.
 
 ### Segmented switch `.seg`
 Two or more `.btn`s joined edge to edge (shared 1px border) inside a `role="group"` labelled by an eyebrow. Each button has `aria-pressed`; the pressed one gets an `--accent` border and text (no fill), so it reads as the current selection. This pressed look is shared by every toggle `.btn` (`.btn[aria-pressed='true']`), including the note formatting buttons. Used for view settings that pick one of a few modes, never for actions.
 
-### Plan view switch `.tb-view`
-A title-block row: eyebrow "Plan shows" above a full-width `.seg` of three equal buttons, **Rooms** (image icon), **Notes** (note icon) and **Layout** (floor-plan icon). Rooms shows card art in drafted cells (the default). Notes replaces the art in every drafted cell (`.cell.noted`, solid `--paper-deep`) with `.cell-note`: the room name as a small uppercase `--ink-faint` label (one line, ellipsis), then the cell's notes in `--ink` mono (line breaks, bold and italic kept), or "No notes" in italic `--ink-faint`. Text sizes and padding are fractions of `--cell` with no clamps, so they scale with zoom like the rest of the plan and padding clears the hover outline (`var(--wall) / 2`); long notes fade out at the bottom with a mask instead of cutting through a line. Hover and click behaviour are unchanged. Layout (`.cell.outlined`) strips the plan to its skeleton, like an empty architect's plan: every cell, empty or drafted, loses its fill, border and shadow, so only the house frame, the solid walls and the lanterns are drawn. A drafted cell is drawn as a floor-plan room (`RoomWalls`): `.room-walls` holds four `.room-side` bars drawn exactly like a solid `.wall`, `var(--wall)` of solid `--stroke`, centred on the cell edge (the same box as the hover outline), so the walls between rooms run straight into the room's corners and the two read as one drawing. Each side the card has a door on (its `doors` in `src/rooms.json`) gets a centred doorway `--door` (30% of `--cell`) wide, cut with a gradient. Inside it is the room name (`.cell-name`), centred in `--font-display` uppercase `--ink`, a fraction of `--cell` with no clamp, wrapping only between words. Empty cells keep their faint cell code, and hover, the note overlay and clicks work as in Rooms. Empty cells look the same in Rooms and Notes. It's a view setting like zoom: saved in `localStorage` (`bp-planner-view`), not included in the JSON export.
+### Plan view switch `.view-switch`
+A `.seg` of **Rooms** (image icon) and **Notes** (note icon) in its own floating panel (the same panel as Zoom), stacked directly above the zoom controls in `.plan-controls` (see Zoom), so the two plan settings sit together and stay reachable with the menu collapsed. It has no visible label; the group is `aria-label="Plan shows"`. Rooms shows card art in drafted cells (the default). Notes replaces the art in every drafted cell (`.cell.noted`, solid `--paper-deep`) with `.cell-note`: the room name as a small uppercase `--ink-faint` label (one line, ellipsis), then the cell's notes in `--ink` mono (line breaks, bold and italic kept), or "No notes" in italic `--ink-faint`. Text sizes and padding are fractions of `--cell` with no clamps, so they scale with zoom like the rest of the plan and padding clears the room walls (`var(--wall) / 2`); long notes fade out at the bottom with a mask instead of cutting through a line. Hover and click behaviour are unchanged. Empty cells look the same in both views. Drafted cells show their room walls in both (see Room walls). It's a view setting like zoom: saved in `localStorage` (`bp-planner-view`), not included in the JSON export.
+
+### Room walls `.room-walls` / `.room-side`
+Every drafted cell is drawn as a floor-plan room (`RoomWalls`, `src/RoomWalls.tsx`) in both views: over the card art in Rooms (and over its note overlay) and over the notes in Notes, so a room's doorways always line up with the walls and lanterns around it. It's the cell's last child, so it sits above the art and notes. Room cards in the directory use the same walls as their hover and focus state (see Dialog: room directory); a room never gets a hover border. The colour is one registered custom property, `--wall-color` (`@property`, `<color>`), `--stroke` at rest and `--accent` while the cell is hovered or keyboard-focused, so the doorway gradients fade with the solid sides (0.15s). `.room-walls` holds four `.room-side` bars drawn exactly like a solid `.wall`, `var(--wall)` of solid `--stroke`, centred on the cell edge (the same box as the hover outline), so the walls between rooms run straight into the room's corners and the two read as one drawing. Each side the card has a door on (its `doors` in `src/rooms.json`) gets a centred doorway `--door` (15.4% of `--cell`) wide, cut with a gradient. That's the card art's door notch, measured where it meets the card edge (79 of 512px on nearly every card), so on the `#verify` overlay the gap sits exactly on the notch.
 
 ### Note overlay `.cell-note.cell-note-peek`
-In the Rooms view, hovering or keyboard-focusing a drafted cell that has notes fades them in over the card art: a `--surface-chip` wash covering the cell, with the notes in `--ink` laid out like the notes view (without the room name). Text is a tenth of `--cell` but never under 9px, so it stays readable on a zoomed-out plan; long notes fade out at the bottom, and the full text is in the drafted-room dialog. It replaces the cell's native `title`, and the hover outline stays on top. Cells without notes show nothing extra, and touch screens don't show it on tap.
+In the Rooms view, hovering or keyboard-focusing a drafted cell that has notes fades them in over the card art: a `--surface-chip` wash covering the cell, with the notes in `--ink` laid out like the notes view (without the room name). Text is a tenth of `--cell` but never under 9px, so it stays readable on a zoomed-out plan; long notes fade out at the bottom, and the full text is in the drafted-room dialog. It replaces the cell's native `title`, and the room walls stay on top, yellow while hovered. Cells without notes show nothing extra, and touch screens don't show it on tap.
 
-### Zoom `.zoom`
-A small `--paper-deep` panel (`--line-soft` border, `--shadow-card`) fixed in the bottom-left corner (40px in and 52px up, so it clears the zoomed sheet’s horizontal scrollbar; 12px both ways at ≤960px), shown whether the menu is open or collapsed; the menu covers it where they overlap. It holds zoom out, the current percentage (`.zoom-value`, click to fit the whole plan: it returns to the default view below, scrolls to the top and forgets the saved zoom) and zoom in. 100% means the plan fills the width; until the user zooms, the plan opens at the zoom that fits all of it in the window (never above 100%) and refits when the window is resized; phones (≤600px) open at 100% instead. Range 10–300% in 25% steps; pinch or `Ctrl`/`Cmd` + scroll over the plan zooms smoothly around the pointer. Zoom scales **cells, gaps, lantern circles, plan strokes** and the hit areas together (`--zoom`), so the plan keeps its proportions; 1px hairlines and axis labels keep their size. It's a view setting: saved in `localStorage` (`bp-planner-zoom-level`) only once the user changes it, not included in the JSON export.
+### Zoom `.zoom` and plan controls `.plan-controls`
+`.plan-controls` is a column fixed in the bottom-left corner (40px in and 52px up, so it clears the zoomed sheet’s horizontal scrollbar; 12px both ways at ≤960px), shown whether the menu is open or collapsed; the menu covers it where they overlap. It stacks the view switch above `.zoom`, 8px apart, both stretched to the same width. Each is a small `--paper-deep` panel (`--line-soft` border, `--shadow-card`, 4px padding). At ≤960px the sheet's bottom padding (`--foot`) is 128px so the plan scrolls clear of the stack. It holds zoom out, the current percentage (`.zoom-value`, click to fit the whole plan: it returns to the default view below, scrolls to the top and forgets the saved zoom) and zoom in. 100% means the plan fills the width; until the user zooms, the plan opens at the zoom that fits all of it in the window (never above 100%) and refits when the window is resized; phones (≤600px) open at 100% instead. Range 10–300% in 25% steps; pinch or `Ctrl`/`Cmd` + scroll over the plan zooms smoothly around the pointer. Zoom scales **cells, gaps, lantern circles, plan strokes** and the hit areas together (`--zoom`), so the plan keeps its proportions; 1px hairlines and axis labels keep their size. It's a view setting: saved in `localStorage` (`bp-planner-zoom-level`) only once the user changes it, not included in the JSON export.
 
 ### Location caption `.caption`
 A fixed, bottom-right two-line caption copying the game's room-name overlay: `.caption-title` ("The Atelier") in `--font-caption` (Berkshire Swash) in `--ink`, and a smaller italic `.caption-sub` ("The Grounds") in `--font-caption-sub` (EB Garamond) in `--ink-dim`, both with `--shadow-caption`. Sentence case, never uppercased. `pointer-events: none`, below the menu and dialogs. These two fonts are the **only** exception to the two-family rule and are used nowhere else. They're the closest free match, not the game's own typeface.
@@ -210,15 +219,14 @@ A CSS grid: `label | 5 × cell` columns, `10 × cell | label` rows (top cell in 
 |---|---|
 | Empty | Dashed `--line-soft` border, 3.5% white fill, cell code top-left (`.cell-code`) |
 | Empty hover/focus | Solid `--line` border, 8% fill, centred `+` fades/scales in |
-| Filled (`.filled`) | Card art edge-to-edge, square corners, no outline at rest, drop shadow |
-| Filled hover | `--wall` `--accent` outline fades in, centred on the cell edge; the room stays put (no lift, same shadow) |
-| Filled, notes view (`.filled.noted`) | Room name and notes on `--paper-deep` instead of the art (see Plan view switch) |
-| Layout view (`.outlined`) | No fill, border or shadow; drafted cells show the room's walls and doorways and its name; hover still outlines the cell (see Plan view switch) |
+| Filled (`.filled`) | Card art edge-to-edge, square corners, drop shadow, with the room's walls and doorways drawn over its edge |
+| Filled hover / focus | The room's walls (see Room walls) fade from `--stroke` to `--accent`, doorway gaps and all, instead of an outline around the cell; the room stays put (no lift, same shadow) |
+| Filled, notes view (`.filled.noted`) | Room name and notes on `--paper-deep` instead of the art, with the room's walls and doorways (see Plan view switch) |
 
 Cell codes are column letter + rank (`C7`), or `TOP` for the extra top cell. Use the same codes anywhere a cell is referred to (titles, dialogs, aria labels).
 
 ### Lantern `.lantern` / `.lantern-pop`
-A small circle in every gap between two cells that can hold rooms (77), plus 25 around the top and sides of the outer cells (including the top cell), centred in the gap between the cells and the house frame. There are none below rank 1; the gap there stays so the frame keeps its place. The frame must never overlap a lantern. The menu aligns to the lantern's right edge (`.end`) on the right side of the plan so it stays clear of the title block, and to its left edge (`.start`) in the first column so a zoomed viewport doesn't clip it. Empty = dashed `--line-soft` circle placeholder; click opens `.lantern-pop`, a small `--paper-deep` panel of six `.swatch` circles (Yellow, Orange, Green, Purple, Blue, Red) plus a dashed "none" swatch that clears it. `Esc` or a click outside closes it. Lit lanterns are solid `--lantern-*` fills with no border and a static glow in the same colour (blur `--dot` × 0.6, spread `--dot` × 0.1, so it scales with zoom). Hover and focus rings sit on top of the glow. Swatches in the menu don't glow, and the glow never pulses. Colours persist in `localStorage` (`bp-planner-lanterns`) and are included in the JSON export (`lanterns`).
+A small circle in every gap between two cells that can hold rooms (77), plus 25 around the top and sides of the outer cells (including the top cell), centred in the gap between the cells and the house frame. There are none below rank 1; the gap there stays so the frame keeps its place. The frame must never overlap a lantern. The menu aligns to the lantern's right edge (`.end`) on the right side of the plan so it stays clear of the title block, and to its left edge (`.start`) in the first column so a zoomed viewport doesn't clip it. Empty = dashed `--line-soft` circle placeholder; click opens `.lantern-pop`, a small `--paper-deep` panel of six `.swatch` circles (Yellow, Orange, Green, Purple, Blue, Red) plus a dashed "none" swatch that clears it. `Esc` or a click outside closes it. Lit lanterns are flat, solid `--lantern-*` fills with no border and no glow; hover and focus add only a 2px ring. Colours persist in `localStorage` (`bp-planner-lanterns`) and are included in the JSON export (`lanterns`).
 
 | Lantern token | Value |
 |---|---|
@@ -255,27 +263,26 @@ Notes belong to the cell: reselecting the room keeps them, clearing the cell rem
 
 ### Dialog: room directory `.overlay` / `.picker`
 - Overlay: dark blue scrim + 4px blur; click outside or `Esc` closes.
-- Header: eyebrow + display title, with the target cell as a `.code-chip` (accent outline). Actions top-right.
+- Header: eyebrow + display title, with the target cell as a `.code-chip` (accent outline): "Drafting cell" for an empty cell, "Redrafting cell" when it already holds a room. Actions top-right.
 - `.search`: underline-only field with a leading icon and a trailing count. Focused underline + icon turn yellow. Autofocus on open; `Enter` picks the first result.
 - Results are grouped by room (`.group`) with a sticky `h3` (solid `--paper-deep` background so cards scroll under it) and an orientation count.
 - When opened on a drafted cell (via "Reselect room"), the results start with that room's group, and its current orientation is the first card (so `Enter` on an empty search keeps it); the rest follow in directory order.
-- `.result`: card art + `.dir` tag (N/E/S/W/NS…). `.selected` (the cell's current card) = accent border, four accent crop marks (12px × 2px L-brackets, 6px outside the frame; 8px and 3px at ≤960px) and the `.current-tag` ("Current", solid accent) centred on the bottom frame line, half outside the card, so nothing covers the art. `.group-cards` keeps 10px of bottom padding (taken from the next `h3`'s top padding) so the next sticky heading's solid fill never hides the marks or the tag.
+- `.result`: the card art alone, with no tag over it; the orientation is only in its tooltip and alt text ("Attic · E"). Hovering or keyboard-focusing a card draws its room walls (see Room walls) over the art in `--accent`, fading in from transparent, instead of a hover border or fill, plus the hover lift; no focus ring. The art sits in `.result-art`, a size container that sets `--cell` to its width and `--wall` to 3.5% of that, so the walls and doorways match the card at any size. `.selected` (the cell's current card) = accent border, four accent crop marks (12px × 2px L-brackets, 6px outside the frame; 8px and 3px at ≤960px) and the `.current-tag` ("Current", solid accent) centred on the bottom frame line, half outside the card, so nothing covers the art. `.group-cards` keeps 10px of bottom padding (taken from the next `h3`'s top padding) so the next sticky heading's solid fill never hides the marks or the tag.
 - `.empty`: plain sentence explaining what to try next, followed by a default `.btn` "Search other rooms" (search icon). Only the main directory (`assets/rooms`) is searched by default; the button opts in to `assets/other-rooms` (upgrade variants, antechamber, misc tiles) for that query. Results then show under a `.results-note` eyebrow ("Other rooms · …"); if they're empty too, the sentence says so and the button is gone. Editing the query returns to the main directory. Cards placed from either folder render on the plan.
 
 ### Compass rose `.compass`
-A white (`--ink`) eight-point compass floating in the bottom-right corner of the room directory, with N up to match the `.dir` tags. Drawn as inline SVG by `CompassRose` in `App.tsx`: double ring with eight ticks, points split into a solid half and a `--paper-deep` half, N/E/S/W in `--font-display`, a `--surface-glass` face and a `--shadow-card` drop shadow so it reads over card art. 160px (104px at ≤960px). Decorative: `aria-hidden`, `pointer-events: none`, static. `.results` has bottom padding so the last row scrolls clear of it. It appears only in the directory.
+A white (`--ink`) eight-point compass floating in the bottom-right corner of the room directory, with N up, matching how card orientations are named. Drawn as inline SVG by `CompassRose` in `App.tsx`: double ring with eight ticks, points split into a solid half and a `--paper-deep` half, N/E/S/W in `--font-display`, a `--surface-glass` face and a `--shadow-card` drop shadow so it reads over card art. 160px (104px at ≤960px). Decorative: `aria-hidden`, `pointer-events: none`, static. `.results` has bottom padding so the last row scrolls clear of it. It appears only in the directory.
 
 ### Chips and tags
 - `.code-chip`: accent **outline**, for identifying a cell.
 - `.current-tag`: accent **fill** with `--accent-ink`, for status. It sits on a frame line, never on top of card art.
-- `.dir`: dark translucent fill with `--line-soft` border, for metadata on top of card art.
 
 ---
 
 ## 5. Interaction and accessibility rules
 
 - Every interactive element is a real `<button>`/`<input>`; no clickable `div`s.
-- Focus is always visible: the global `:focus-visible` yellow 2px ring. Don't remove or override it. The only variants are on the plan's thin shapes, where a box would be wrong: a focused `.wall` turns its own line solid `--accent`, and a focused `.lantern` gets a 2px `--accent` ring around the circle.
+- Focus is always visible: the global `:focus-visible` yellow 2px ring. Don't remove or override it. The only variants are on the plan's thin shapes, where a box would be wrong: a focused `.wall` turns its own line solid `--accent`, a focused drafted cell or directory card turns its room walls `--accent` (no ring), and a focused `.lantern` gets a 2px `--accent` ring around the circle.
 - **No custom keyboard shortcuts on the page.** Don't add arrow-key navigation, hotkeys, or notes about keys in General notes. Plan objects keep the browser's default `Tab` / `Enter` behaviour; `Esc` closes overlays, and `Enter` in the directory search picks the first result.
 - Every right-click or hover-only action needs a visible alternative (e.g. right-click-to-clear is also "Clear cell" in the drafted-room dialog) and must be mentioned in General notes.
 - Icon-only buttons and cells have descriptive `aria-label`s ("B6: empty. Click to draft a room."). Decorative elements (axes, the house frame, icons) are `aria-hidden`.
@@ -307,7 +314,7 @@ Speak like a drawing, briefly.
 | Use redline only for destructive actions | Colour-code non-destructive things red |
 | Add annotations (eyebrows, codes) for theme | Add clip-art, emoji, or illustrations (the one exception is the directory's compass rose) |
 | Place plan children explicitly in the grid | Rely on auto-placement inside `.plan` |
-| Put new global actions in the title block | Add a separate toolbar or floating buttons (`.menu-open` and `.zoom` are the exceptions) |
+| Put new global actions in the title block | Add a separate toolbar or floating buttons (`.menu-open` and `.plan-controls` are the exceptions) |
 | Respect reduced motion | Add looping or attention-seeking animation |
 
 ---
@@ -326,4 +333,4 @@ Speak like a drawing, briefly.
 ## 9. Known debt
 
 - Room names, groups, orientations, doors and colours come from `src/rooms.json`.
-- **Throwaway: the `#verify` page** (`src/Verify.tsx`, loaded by `main.tsx` only in dev, so it's not in the production build). It steps through every card (main directory first, `←`/`→` keys or Prev/Next), narrowed by a `.search` field that matches name, card id, colour and `main`/`other` (`Enter` leaves the field so the arrows step through the matches, `Esc` clears it), draws its Layout-view walls and doorways on top of the card art at the same size (a Skeleton toggle hides them), edits doors per card and colours per room (kept in `localStorage`, `bp-verify-edits`), and exports the corrected `rooms.json`. It breaks the no-shortcuts rule on purpose. Delete it, its `.verify*` styles and the `Root` hash switch in `main.tsx` once the room data is verified.
+- **Throwaway: the `#verify` page** (`src/Verify.tsx`, loaded by `main.tsx` only in dev, so it's not in the production build). It steps through every card (main directory first, `←`/`→` keys or Prev/Next), narrowed by a `.search` field that matches name, card id, colour and `main`/`other` (`Enter` leaves the field so the arrows step through the matches, `Esc` clears it), draws its room walls and doorways on top of the card art at the same size (a Skeleton toggle hides them), edits doors per card and colours per room (kept in `localStorage`, `bp-verify-edits`), and exports the corrected `rooms.json`. It breaks the no-shortcuts rule on purpose. Delete it, its `.verify*` styles and the `Root` hash switch in `main.tsx` once the room data is verified.
