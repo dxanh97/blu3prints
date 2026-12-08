@@ -185,6 +185,8 @@ const LANTERNS = ((): Lantern[] => {
 })();
 const roomCode = (row: number, col: number) =>
   row === 0 && col !== TOP_COL ? `${COL_LETTERS[col]}10` : cellCode(row, col);
+const wallEnd = (row: number, col: number) =>
+  row < 0 || row >= ROWS || col < 0 || col >= COLS ? 'the house frame' : roomCode(row, col);
 
 const WALLS = ((): Wall[] => {
   const list: Wall[] = [];
@@ -192,7 +194,8 @@ const WALLS = ((): Wall[] => {
     `calc(var(--label) + var(--gap) + ${c} * (var(--cell) + var(--gap)))`;
   const cellY = (r: number) => `calc(${r} * (var(--cell) + var(--gap)))`;
   for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS - 1; c++) {
+    for (let c = -1; c < COLS; c++) {
+      if (r === 0 && (c < 0 || c === COLS - 1)) continue;
       for (const [edge, dy] of [
         ['top', '0px'],
         ['bottom', 'var(--cell)'],
@@ -200,15 +203,16 @@ const WALLS = ((): Wall[] => {
         list.push({
           key: `lh:${r}:${c}:${edge}`,
           dir: 'h',
-          label: `${titleCase(edge)} wall between ${roomCode(r, c)} and ${roomCode(r, c + 1)}`,
+          label: `${titleCase(edge)} wall between ${wallEnd(r, c)} and ${wallEnd(r, c + 1)}`,
           left: `calc(${cellX(c)} + var(--cell) - var(--wall) / 2)`,
           top: `calc(${cellY(r)} + ${dy})`,
         });
       }
     }
   }
-  for (let r = 0; r < ROWS - 1; r++) {
+  for (let r = -1; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
+      if (r < 0 && c !== TOP_COL) continue;
       for (const [edge, dx] of [
         ['left', '0px'],
         ['right', 'var(--cell)'],
@@ -216,7 +220,7 @@ const WALLS = ((): Wall[] => {
         list.push({
           key: `lv:${r}:${c}:${edge}`,
           dir: 'v',
-          label: `${titleCase(edge)} wall between ${roomCode(r, c)} and ${roomCode(r + 1, c)}`,
+          label: `${titleCase(edge)} wall between ${wallEnd(r, c)} and ${wallEnd(r + 1, c)}`,
           left: `calc(${cellX(c)} + ${dx})`,
           top: `calc(${cellY(r)} + var(--cell) - var(--wall) / 2)`,
         });
