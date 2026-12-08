@@ -95,7 +95,7 @@ Rule of thumb: **wide tracking goes with uppercase and small sizes; never track 
 
 - Spacing is on a loose 2px grid; common values are 4, 6, 8, 10, 12, 16, 18, 20, 22, 28px. Panel rows pad `16px 18px`; dialogs pad `22px` (16px mobile).
 - **Radius is 2px everywhere.** Drafting is sharp-cornered: no pills, no rounded cards.
-- Borders are 1px. The only exceptions are the plan's strokes (solid `.wall`s, the house frame and a drafted room's outline): `var(--wall) solid var(--stroke)`, one consistent weight that scales with zoom. Anything positioned against a stroke offsets by `var(--wall) / 2`, never a fixed pixel value.
+- Borders are 1px. The only exceptions are the plan's strokes (solid `.wall`s and the house frame, `var(--wall) solid var(--stroke)`, and a drafted room's hover outline, the same weight in `--accent`): one consistent weight that scales with zoom. Anything positioned against a stroke offsets by `var(--wall) / 2`, never a fixed pixel value.
 - Framed panels get a second outer frame (box-shadow ring or `outline` with `outline-offset: 6px`) like a drawing border.
 
 ### Plan geometry
@@ -105,7 +105,7 @@ Rule of thumb: **wide tracking goes with uppercase and small sizes; never track 
 | `--cell-fit` | `(100vw − side − label)/6.5` | same (≤600px: `(100vw − 148px)/5`) | Room cell side at 100% zoom |
 | `--gap-fit` | cell / 4 | same (≤600px: 14px) | Gap between all plan tracks; holds a lantern and a wall hit area |
 | `--dot-fit` | min(cell × 0.105, gap − wall) | same (≤600px: 6px) | Lantern circle diameter; never wider than the space between two strokes |
-| `--wall-fit` | 8px | same (≤600px: 6px) | Weight of walls, house frame and drafted-room outlines at 100% zoom |
+| `--wall-fit` | 8px | same (≤600px: 6px) | Weight of walls, house frame and drafted-room hover outlines at 100% zoom |
 | `--cell` / `--gap` / `--dot` / `--wall` | the `-fit` value × `--zoom` (set on `.sheet`) | same | As drawn |
 | `--side` | 180px | 120px | Page margins around the plan, clear of `.menu-open` |
 | `--label` | 26px | 20px | Axis label track |
@@ -182,10 +182,10 @@ Framed panel split into rows by `--line-soft` dividers, like a drawing's title b
 Two or more `.btn`s joined edge to edge (shared 1px border) inside a `role="group"` labelled by an eyebrow. Each button has `aria-pressed`; the pressed one gets an `--accent` border and text (no fill), so it reads as the current selection. This pressed look is shared by every toggle `.btn` (`.btn[aria-pressed='true']`), including the note formatting buttons. Used for view settings that pick one of a few modes, never for actions.
 
 ### Plan view switch `.tb-view`
-A title-block row: eyebrow "Plan shows" + a `.seg` of **Rooms** (image icon) and **Notes** (note icon). Rooms shows card art in drafted cells (the default). Notes replaces the art in every drafted cell (`.cell.noted`, solid `--paper-deep`) with `.cell-note`: the room name as a small uppercase `--ink-faint` label (one line, ellipsis), then the cell's notes in `--ink` mono (line breaks, bold and italic kept), or "No notes" in italic `--ink-faint`. Text sizes and padding are fractions of `--cell` with no clamps, so they scale with zoom like the rest of the plan and padding clears the outline (`var(--wall) / 2`); long notes fade out at the bottom with a mask instead of cutting through a line. The outline, hover and click behaviour are unchanged. Empty cells look the same in both views. It's a view setting like zoom: saved in `localStorage` (`bp-planner-view`), not included in the JSON export.
+A title-block row: eyebrow "Plan shows" + a `.seg` of **Rooms** (image icon) and **Notes** (note icon). Rooms shows card art in drafted cells (the default). Notes replaces the art in every drafted cell (`.cell.noted`, solid `--paper-deep`) with `.cell-note`: the room name as a small uppercase `--ink-faint` label (one line, ellipsis), then the cell's notes in `--ink` mono (line breaks, bold and italic kept), or "No notes" in italic `--ink-faint`. Text sizes and padding are fractions of `--cell` with no clamps, so they scale with zoom like the rest of the plan and padding clears the hover outline (`var(--wall) / 2`); long notes fade out at the bottom with a mask instead of cutting through a line. Hover and click behaviour are unchanged. Empty cells look the same in both views. It's a view setting like zoom: saved in `localStorage` (`bp-planner-view`), not included in the JSON export.
 
 ### Note overlay `.cell-note.cell-note-peek`
-In the Rooms view, hovering or keyboard-focusing a drafted cell that has notes fades them in over the card art: a `--surface-chip` wash covering the cell, with the notes in `--ink` laid out like the notes view (without the room name). Text is a tenth of `--cell` but never under 9px, so it stays readable on a zoomed-out plan; long notes fade out at the bottom, and the full text is in the drafted-room dialog. It replaces the cell's native `title`, and the outline stays on top. Cells without notes show nothing extra, and touch screens don't show it on tap.
+In the Rooms view, hovering or keyboard-focusing a drafted cell that has notes fades them in over the card art: a `--surface-chip` wash covering the cell, with the notes in `--ink` laid out like the notes view (without the room name). Text is a tenth of `--cell` but never under 9px, so it stays readable on a zoomed-out plan; long notes fade out at the bottom, and the full text is in the drafted-room dialog. It replaces the cell's native `title`, and the hover outline stays on top. Cells without notes show nothing extra, and touch screens don't show it on tap.
 
 ### Zoom `.zoom`
 A small `--paper-deep` panel (`--line-soft` border, `--shadow-card`) fixed in the bottom-left corner (40px in and 52px up, so it clears the zoomed sheet’s horizontal scrollbar; 12px both ways at ≤960px), shown whether the menu is open or collapsed; the menu covers it where they overlap. It holds zoom out, the current percentage (`.zoom-value`, click to fit the whole plan: it returns to the default view below, scrolls to the top and forgets the saved zoom) and zoom in. 100% means the plan fills the width; until the user zooms, the plan opens at the zoom that fits all of it in the window (never above 100%) and refits when the window is resized; phones (≤600px) open at 100% instead. Range 10–300% in 25% steps; pinch or `Ctrl`/`Cmd` + scroll over the plan zooms smoothly around the pointer. Zoom scales **cells, gaps, lantern circles, plan strokes** and the hit areas together (`--zoom`), so the plan keeps its proportions; 1px hairlines and axis labels keep their size. It's a view setting: saved in `localStorage` (`bp-planner-zoom-level`) only once the user changes it, not included in the JSON export.
@@ -210,8 +210,8 @@ A CSS grid: `label | 5 × cell` columns, `10 × cell | label` rows (top cell in 
 |---|---|
 | Empty | Dashed `--line-soft` border, 3.5% white fill, cell code top-left (`.cell-code`) |
 | Empty hover/focus | Solid `--line` border, 8% fill, centred `+` fades/scales in |
-| Filled (`.filled`) | Card art edge-to-edge, square corners, solid `--wall` `--stroke` outline (centred on the cell edge, same stroke as the house frame and `.wall`s, so it joins them seamlessly), drop shadow |
-| Filled hover | Outline turns `--accent`; the room stays put (no lift, same shadow) |
+| Filled (`.filled`) | Card art edge-to-edge, square corners, no outline at rest, drop shadow |
+| Filled hover | `--wall` `--accent` outline fades in, centred on the cell edge; the room stays put (no lift, same shadow) |
 | Filled, notes view (`.filled.noted`) | Room name and notes on `--paper-deep` instead of the art (see Plan view switch) |
 
 Cell codes are column letter + rank (`C7`), or `TOP` for the extra top cell. Use the same codes anywhere a cell is referred to (titles, dialogs, aria labels).

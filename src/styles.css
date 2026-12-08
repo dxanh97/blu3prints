@@ -473,7 +473,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   content: '';
   position: absolute;
   inset: calc(var(--wall) / -2);
-  border: var(--wall) solid var(--stroke);
+  border: var(--wall) solid transparent;
   pointer-events: none;
   transition: border-color 0.15s;
 }
