@@ -3,6 +3,7 @@ import rooms from './rooms.json';
 import { cards, otherCards } from './cards';
 import type { Card } from './cards';
 import { ROOM_SIDES, RoomWalls } from './RoomWalls';
+import { Icon } from './Icon';
 import type { RoomSide } from './RoomWalls';
 
 const EDITS_KEY = 'bp-verify-edits';
@@ -69,12 +70,39 @@ const roomsJson = (list: Room[]) =>
 
 const originalColors = (card: Card) => roomById[card.room]?.colors ?? [];
 
+const ALL_INDICES = DECK.map((_, i) => i);
+
+function matchingIndices(query: string): number[] {
+  const terms = query.toLowerCase().split(/[\s-]+/).filter(Boolean);
+  if (!terms.length) return ALL_INDICES;
+  return ALL_INDICES.filter((i) => {
+    const { card, list } = DECK[i];
+    const haystack = `${card.search} ${originalColors(card).join(' ')} ${list}`;
+    return terms.every((t) => haystack.includes(t));
+  });
+}
+
 export default function Verify() {
   const [index, setIndex] = useState(loadIndex);
   const [edits, setEdits] = useState(loadEdits);
   const [copied, setCopied] = useState(false);
   const [overlay, setOverlay] = useState(true);
+  const [query, setQuery] = useState('');
+  const matches = useMemo(() => matchingIndices(query), [query]);
+  const position = matches.indexOf(index);
   const { card, list } = DECK[index];
+
+  const step = (dir: 1 | -1) => {
+    if (!matches.length) return;
+    if (position < 0) return setIndex(matches[0]);
+    setIndex(matches[Math.min(matches.length - 1, Math.max(0, position + dir))]);
+  };
+
+  const search = (next: string) => {
+    setQuery(next);
+    const found = matchingIndices(next);
+    if (found.length && !found.includes(index)) setIndex(found[0]);
+  };
 
   useEffect(() => {
     localStorage.setItem(INDEX_KEY, String(index));
@@ -87,17 +115,18 @@ export default function Verify() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.metaKey || e.ctrlKey) return;
-      if (e.key === 'ArrowLeft') setIndex((i) => Math.max(0, i - 1));
-      if (e.key === 'ArrowRight') setIndex((i) => Math.min(DECK.length - 1, i + 1));
+      if (e.target instanceof HTMLInputElement) return;
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  });
 
   useEffect(() => {
-    const next = DECK[index + 1];
+    const next = DECK[matches[position + 1]];
     if (next) new Image().src = next.card.url;
-  }, [index]);
+  }, [matches, position]);
 
   const doors = edits.doors[card.id] ?? card.doors;
   const colors = edits.colors[card.room] ?? originalColors(card);
@@ -159,25 +188,46 @@ export default function Verify() {
           </h2>
           <span className="verify-meta">
             {card.id} · {index + 1} / {DECK.length}
+            {query && position >= 0 && ` · match ${position + 1} / ${matches.length}`}
           </span>
         </div>
         <div className="verify-nav">
           <button
             className="btn"
-            onClick={() => setIndex((i) => Math.max(0, i - 1))}
-            disabled={index === 0}
+            onClick={() => step(-1)}
+            disabled={!matches.length || position === 0}
           >
             ← Prev
           </button>
           <button
             className="btn"
-            onClick={() => setIndex((i) => Math.min(DECK.length - 1, i + 1))}
-            disabled={index === DECK.length - 1}
+            onClick={() => step(1)}
+            disabled={!matches.length || position === matches.length - 1}
           >
             Next →
           </button>
         </div>
       </header>
+
+      <label className="search">
+        <Icon name="search" />
+        <input
+          value={query}
+          onChange={(e) => search(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') e.currentTarget.blur();
+            if (e.key === 'Escape') {
+              if (query) search('');
+              else e.currentTarget.blur();
+            }
+          }}
+          placeholder="Search cards… e.g. hallway, black, other"
+          aria-label="Search cards"
+        />
+        <span className="count">
+          {matches.length} {matches.length === 1 ? 'card' : 'cards'}
+        </span>
+      </label>
 
       <div className="verify-body">
         <figure className="verify-panel">

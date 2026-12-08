@@ -920,6 +920,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   justify-content: space-between;
   gap: 16px;
 }
+.verify .search { margin: 0; }
 .verify-meta { font-size: 11px; letter-spacing: 0.06em; color: var(--ink-faint); }
 .verify-nav { display: flex; gap: 8px; }
 .verify-body {
