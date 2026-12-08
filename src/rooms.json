@@ -4,6 +4,8 @@
     "name": "Aquarium",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/aquarium-n.webp", "src/assets/rooms/aquarium-e.webp", "src/assets/rooms/aquarium-s.webp", "src/assets/rooms/aquarium-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["yellow", "orange", "green", "purple", "blue", "red"],
     "list": "main"
   },
   {
@@ -11,6 +13,8 @@
     "name": "Archives",
     "orientations": ["4"],
     "filePaths": ["src/assets/rooms/archives-4.webp"],
+    "doors": ["nesw"],
+    "colors": ["red"],
     "list": "main"
   },
   {
@@ -18,6 +22,8 @@
     "name": "Attic",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/attic-n.webp", "src/assets/rooms/attic-e.webp", "src/assets/rooms/attic-s.webp", "src/assets/rooms/attic-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -25,6 +31,8 @@
     "name": "Ballroom",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/rooms/ballroom-n.webp", "src/assets/rooms/ballroom-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -32,6 +40,8 @@
     "name": "Bedroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/bedroom-n.webp", "src/assets/rooms/bedroom-e.webp", "src/assets/rooms/bedroom-s.webp", "src/assets/rooms/bedroom-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["purple"],
     "list": "main"
   },
   {
@@ -39,6 +49,8 @@
     "name": "Billiard Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/billiardroom-n.webp", "src/assets/rooms/billiardroom-e.webp", "src/assets/rooms/billiardroom-s.webp", "src/assets/rooms/billiardroom-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -46,6 +58,8 @@
     "name": "Boiler Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/boilerroom-n.webp", "src/assets/rooms/boilerroom-e.webp", "src/assets/rooms/boilerroom-s.webp", "src/assets/rooms/boilerroom-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -53,6 +67,8 @@
     "name": "Bookshop",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/bookshop-n.webp", "src/assets/rooms/bookshop-e.webp", "src/assets/rooms/bookshop-s.webp", "src/assets/rooms/bookshop-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["yellow"],
     "list": "main"
   },
   {
@@ -60,6 +76,8 @@
     "name": "Boudoir",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/boudoir-n.webp", "src/assets/rooms/boudoir-e.webp", "src/assets/rooms/boudoir-s.webp", "src/assets/rooms/boudoir-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["purple"],
     "list": "main"
   },
   {
@@ -67,6 +85,8 @@
     "name": "Bunk Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/bunkroom-n.webp", "src/assets/rooms/bunkroom-e.webp", "src/assets/rooms/bunkroom-s.webp", "src/assets/rooms/bunkroom-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "main"
   },
   {
@@ -74,6 +94,8 @@
     "name": "Casino",
     "orientations": ["ne", "se", "sw", "nw"],
     "filePaths": ["src/assets/rooms/casino-ne.webp", "src/assets/rooms/casino-se.webp", "src/assets/rooms/casino-sw.webp", "src/assets/rooms/casino-nw.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["yellow"],
     "list": "main"
   },
   {
@@ -81,6 +103,8 @@
     "name": "Chamber of Mirrors",
     "orientations": ["e", "s", "w", "4"],
     "filePaths": ["src/assets/rooms/chamberofmirrors-e.webp", "src/assets/rooms/chamberofmirrors-s.webp", "src/assets/rooms/chamberofmirrors-w.webp", "src/assets/rooms/chamberofmirrors-4.webp"],
+    "doors": ["w", "n", "e", "s"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -88,6 +112,8 @@
     "name": "Chapel",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/chapel-n.webp", "src/assets/rooms/chapel-e.webp", "src/assets/rooms/chapel-s.webp", "src/assets/rooms/chapel-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["red"],
     "list": "main"
   },
   {
@@ -95,6 +121,8 @@
     "name": "Classroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/classroom-n.webp", "src/assets/rooms/classroom-e.webp", "src/assets/rooms/classroom-s.webp", "src/assets/rooms/classroom-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -102,6 +130,8 @@
     "name": "Clock Tower",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/clocktower-n.webp", "src/assets/rooms/clocktower-e.webp", "src/assets/rooms/clocktower-s.webp", "src/assets/rooms/clocktower-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -109,6 +139,8 @@
     "name": "Cloister",
     "orientations": ["4"],
     "filePaths": ["src/assets/rooms/cloister-4.webp"],
+    "doors": ["nesw"],
+    "colors": ["green"],
     "list": "main"
   },
   {
@@ -116,6 +148,8 @@
     "name": "Closed Exhibit",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/closedexhibit-n.webp", "src/assets/rooms/closedexhibit-e.webp", "src/assets/rooms/closedexhibit-s.webp", "src/assets/rooms/closedexhibit-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["red"],
     "list": "main"
   },
   {
@@ -123,6 +157,8 @@
     "name": "Closet",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/closet-n.webp", "src/assets/rooms/closet-e.webp", "src/assets/rooms/closet-s.webp", "src/assets/rooms/closet-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -130,6 +166,8 @@
     "name": "Coat Check",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/coatcheck-n.webp", "src/assets/rooms/coatcheck-e.webp", "src/assets/rooms/coatcheck-s.webp", "src/assets/rooms/coatcheck-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -137,6 +175,8 @@
     "name": "Commissary",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/commissary-n.webp", "src/assets/rooms/commissary-e.webp", "src/assets/rooms/commissary-s.webp", "src/assets/rooms/commissary-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["yellow"],
     "list": "main"
   },
   {
@@ -144,6 +184,8 @@
     "name": "Conference Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/conferenceroom-n.webp", "src/assets/rooms/conferenceroom-e.webp", "src/assets/rooms/conferenceroom-s.webp", "src/assets/rooms/conferenceroom-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -151,6 +193,8 @@
     "name": "Conservatory",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/conservatory-n.webp", "src/assets/rooms/conservatory-e.webp", "src/assets/rooms/conservatory-s.webp", "src/assets/rooms/conservatory-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["green"],
     "list": "main"
   },
   {
@@ -158,6 +202,8 @@
     "name": "Corridor",
     "orientations": ["ns", "ew"],
     "filePaths": ["src/assets/rooms/corridor-ns.webp", "src/assets/rooms/corridor-ew.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["orange"],
     "list": "main"
   },
   {
@@ -165,6 +211,8 @@
     "name": "Courtyard",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/courtyard-n.webp", "src/assets/rooms/courtyard-e.webp", "src/assets/rooms/courtyard-s.webp", "src/assets/rooms/courtyard-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["green"],
     "list": "main"
   },
   {
@@ -172,6 +220,8 @@
     "name": "Darkroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/darkroom-n.webp", "src/assets/rooms/darkroom-e.webp", "src/assets/rooms/darkroom-s.webp", "src/assets/rooms/darkroom-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["red"],
     "list": "main"
   },
   {
@@ -179,6 +229,8 @@
     "name": "Den",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/den-n.webp", "src/assets/rooms/den-e.webp", "src/assets/rooms/den-s.webp", "src/assets/rooms/den-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -186,6 +238,8 @@
     "name": "Dining Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/diningroom-n.webp", "src/assets/rooms/diningroom-e.webp", "src/assets/rooms/diningroom-s.webp", "src/assets/rooms/diningroom-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -193,6 +247,8 @@
     "name": "Dormitory",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/dormitory-n.webp", "src/assets/rooms/dormitory-e.webp", "src/assets/rooms/dormitory-s.webp", "src/assets/rooms/dormitory-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "main"
   },
   {
@@ -200,6 +256,8 @@
     "name": "Dovecote",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/dovecote-n.webp", "src/assets/rooms/dovecote-e.webp", "src/assets/rooms/dovecote-s.webp", "src/assets/rooms/dovecote-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -207,6 +265,8 @@
     "name": "Drafting Studio",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/draftingstudio-n.webp", "src/assets/rooms/draftingstudio-e.webp", "src/assets/rooms/draftingstudio-s.webp", "src/assets/rooms/draftingstudio-w.webp"],
+    "doors": ["ns", "ew", "ns", "ew"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -214,6 +274,8 @@
     "name": "Drawing Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/drawingroom-n.webp", "src/assets/rooms/drawingroom-e.webp", "src/assets/rooms/drawingroom-s.webp", "src/assets/rooms/drawingroom-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -221,6 +283,8 @@
     "name": "East Wing Hall",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/eastwinghall-n.webp", "src/assets/rooms/eastwinghall-e.webp", "src/assets/rooms/eastwinghall-s.webp", "src/assets/rooms/eastwinghall-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["orange"],
     "list": "main"
   },
   {
@@ -228,6 +292,8 @@
     "name": "Entrance Hall",
     "orientations": ["4"],
     "filePaths": ["src/assets/rooms/entrancehall-4.webp"],
+    "doors": ["nesw"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -235,6 +301,8 @@
     "name": "Foyer",
     "orientations": ["ns", "ew"],
     "filePaths": ["src/assets/rooms/foyer-ns.webp", "src/assets/rooms/foyer-ew.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["orange"],
     "list": "main"
   },
   {
@@ -242,6 +310,8 @@
     "name": "Freezer",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/freezer-n.webp", "src/assets/rooms/freezer-e.webp", "src/assets/rooms/freezer-s.webp", "src/assets/rooms/freezer-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -249,6 +319,8 @@
     "name": "Furnace",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/furnace-n.webp", "src/assets/rooms/furnace-e.webp", "src/assets/rooms/furnace-s.webp", "src/assets/rooms/furnace-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["red"],
     "list": "main"
   },
   {
@@ -256,6 +328,8 @@
     "name": "Gallery",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/rooms/gallery-n.webp", "src/assets/rooms/gallery-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -263,6 +337,8 @@
     "name": "Garage",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/garage-n.webp", "src/assets/rooms/garage-e.webp", "src/assets/rooms/garage-s.webp", "src/assets/rooms/garage-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -270,6 +346,8 @@
     "name": "Gift Shop",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/giftshop-n.webp", "src/assets/rooms/giftshop-e.webp", "src/assets/rooms/giftshop-s.webp", "src/assets/rooms/giftshop-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["yellow"],
     "list": "main"
   },
   {
@@ -277,6 +355,8 @@
     "name": "Great Hall",
     "orientations": ["s", "w", "ns", "ew"],
     "filePaths": ["src/assets/rooms/greathall-s.webp", "src/assets/rooms/greathall-w.webp", "src/assets/rooms/greathall-ns.webp", "src/assets/rooms/greathall-ew.webp"],
+    "doors": ["nesw", "nesw", "nesw", "nesw"],
+    "colors": ["orange"],
     "list": "main"
   },
   {
@@ -284,6 +364,8 @@
     "name": "Greenhouse",
     "orientations": ["n", "s"],
     "filePaths": ["src/assets/rooms/greenhouse-n.webp", "src/assets/rooms/greenhouse-s.webp"],
+    "doors": ["", ""],
+    "colors": ["green"],
     "list": "main"
   },
   {
@@ -291,6 +373,8 @@
     "name": "Guest Bedroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/guestbedroom-n.webp", "src/assets/rooms/guestbedroom-e.webp", "src/assets/rooms/guestbedroom-s.webp", "src/assets/rooms/guestbedroom-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "main"
   },
   {
@@ -298,6 +382,8 @@
     "name": "Gymnasium",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/gymnasium-n.webp", "src/assets/rooms/gymnasium-e.webp", "src/assets/rooms/gymnasium-s.webp", "src/assets/rooms/gymnasium-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["red"],
     "list": "main"
   },
   {
@@ -305,6 +391,8 @@
     "name": "Hallway",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/hallway-n.webp", "src/assets/rooms/hallway-e.webp", "src/assets/rooms/hallway-s.webp", "src/assets/rooms/hallway-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["orange"],
     "list": "main"
   },
   {
@@ -312,6 +400,8 @@
     "name": "Her Ladyship's Chamber",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/herladyshipschamber-n.webp", "src/assets/rooms/herladyshipschamber-e.webp", "src/assets/rooms/herladyshipschamber-s.webp", "src/assets/rooms/herladyshipschamber-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "main"
   },
   {
@@ -319,6 +409,8 @@
     "name": "Hovel",
     "orientations": ["n"],
     "filePaths": ["src/assets/rooms/hovel-n.webp"],
+    "doors": ["s"],
+    "colors": ["purple"],
     "list": "main"
   },
   {
@@ -326,6 +418,8 @@
     "name": "Kitchen",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/kitchen-n.webp", "src/assets/rooms/kitchen-e.webp", "src/assets/rooms/kitchen-s.webp", "src/assets/rooms/kitchen-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["yellow"],
     "list": "main"
   },
   {
@@ -333,6 +427,8 @@
     "name": "Laboratory",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/laboratory-n.webp", "src/assets/rooms/laboratory-e.webp", "src/assets/rooms/laboratory-s.webp", "src/assets/rooms/laboratory-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -340,6 +436,8 @@
     "name": "Laundry Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/laundryroom-n.webp", "src/assets/rooms/laundryroom-e.webp", "src/assets/rooms/laundryroom-s.webp", "src/assets/rooms/laundryroom-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["yellow"],
     "list": "main"
   },
   {
@@ -347,6 +445,8 @@
     "name": "Lavatory",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/lavatory-n.webp", "src/assets/rooms/lavatory-e.webp", "src/assets/rooms/lavatory-s.webp", "src/assets/rooms/lavatory-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["red"],
     "list": "main"
   },
   {
@@ -354,6 +454,8 @@
     "name": "Library",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/library-n.webp", "src/assets/rooms/library-e.webp", "src/assets/rooms/library-s.webp", "src/assets/rooms/library-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -361,6 +463,8 @@
     "name": "Locker Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/lockerroom-n.webp", "src/assets/rooms/lockerroom-e.webp", "src/assets/rooms/lockerroom-s.webp", "src/assets/rooms/lockerroom-w.webp"],
+    "doors": ["ns", "ew", "ns", "ew"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -368,6 +472,8 @@
     "name": "Locksmith",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/locksmith-n.webp", "src/assets/rooms/locksmith-e.webp", "src/assets/rooms/locksmith-s.webp", "src/assets/rooms/locksmith-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["yellow"],
     "list": "main"
   },
   {
@@ -375,6 +481,8 @@
     "name": "Lost & Found",
     "orientations": ["ne", "se", "sw", "nw"],
     "filePaths": ["src/assets/rooms/lostandfound-ne.webp", "src/assets/rooms/lostandfound-se.webp", "src/assets/rooms/lostandfound-sw.webp", "src/assets/rooms/lostandfound-nw.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["red"],
     "list": "main"
   },
   {
@@ -382,6 +490,8 @@
     "name": "Maid's Chamber",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/maidschambers-n.webp", "src/assets/rooms/maidschambers-e.webp", "src/assets/rooms/maidschambers-s.webp", "src/assets/rooms/maidschambers-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["purple", "red"],
     "list": "main"
   },
   {
@@ -389,6 +499,8 @@
     "name": "Mail Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/mailroom-n.webp", "src/assets/rooms/mailroom-e.webp", "src/assets/rooms/mailroom-s.webp", "src/assets/rooms/mailroom-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -396,6 +508,8 @@
     "name": "Master Bedroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/masterbedroom-n.webp", "src/assets/rooms/masterbedroom-e.webp", "src/assets/rooms/masterbedroom-s.webp", "src/assets/rooms/masterbedroom-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "main"
   },
   {
@@ -403,6 +517,8 @@
     "name": "Mechanarium",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/mechanarium-n.webp", "src/assets/rooms/mechanarium-e.webp", "src/assets/rooms/mechanarium-s.webp", "src/assets/rooms/mechanarium-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -410,6 +526,8 @@
     "name": "Morning Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/monringroom-n.webp", "src/assets/rooms/monringroom-e.webp", "src/assets/rooms/monringroom-s.webp", "src/assets/rooms/monringroom-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["green"],
     "list": "main"
   },
   {
@@ -417,6 +535,8 @@
     "name": "Music Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/musicroom-n.webp", "src/assets/rooms/musicroom-e.webp", "src/assets/rooms/musicroom-s.webp", "src/assets/rooms/musicroom-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -424,6 +544,8 @@
     "name": "Nook",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/nook-n.webp", "src/assets/rooms/nook-e.webp", "src/assets/rooms/nook-s.webp", "src/assets/rooms/nook-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -431,6 +553,8 @@
     "name": "Nursery",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/nursery-n.webp", "src/assets/rooms/nursery-e.webp", "src/assets/rooms/nursery-s.webp", "src/assets/rooms/nursery-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "main"
   },
   {
@@ -438,6 +562,8 @@
     "name": "Observatory",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/observatory-n.webp", "src/assets/rooms/observatory-e.webp", "src/assets/rooms/observatory-s.webp", "src/assets/rooms/observatory-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -445,6 +571,8 @@
     "name": "Office",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/office-n.webp", "src/assets/rooms/office-e.webp", "src/assets/rooms/office-s.webp", "src/assets/rooms/office-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -452,6 +580,8 @@
     "name": "Pantry",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/pantry-n.webp", "src/assets/rooms/pantry-e.webp", "src/assets/rooms/pantry-s.webp", "src/assets/rooms/pantry-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -459,6 +589,8 @@
     "name": "Parlor",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/parlor-n.webp", "src/assets/rooms/parlor-e.webp", "src/assets/rooms/parlor-s.webp", "src/assets/rooms/parlor-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -466,6 +598,8 @@
     "name": "Passageway",
     "orientations": ["4"],
     "filePaths": ["src/assets/rooms/passageway-4.webp"],
+    "doors": ["nesw"],
+    "colors": ["orange"],
     "list": "main"
   },
   {
@@ -473,6 +607,8 @@
     "name": "Patio",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/patio-n.webp", "src/assets/rooms/patio-e.webp", "src/assets/rooms/patio-s.webp", "src/assets/rooms/patio-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["green"],
     "list": "main"
   },
   {
@@ -480,6 +616,8 @@
     "name": "Planetarium",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/planetarium-n.webp", "src/assets/rooms/planetarium-e.webp", "src/assets/rooms/planetarium-s.webp", "src/assets/rooms/planetarium-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -487,6 +625,8 @@
     "name": "Pump Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/pumproom-n.webp", "src/assets/rooms/pumproom-e.webp", "src/assets/rooms/pumproom-s.webp", "src/assets/rooms/pumproom-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -494,6 +634,8 @@
     "name": "Room 46",
     "orientations": ["n"],
     "filePaths": ["src/assets/rooms/room46-n.webp"],
+    "doors": ["s"],
+    "colors": [],
     "list": "main"
   },
   {
@@ -501,6 +643,8 @@
     "name": "Room 8",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/room8-n.webp", "src/assets/rooms/room8-e.webp", "src/assets/rooms/room8-s.webp", "src/assets/rooms/room8-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -508,6 +652,8 @@
     "name": "Root Cellar",
     "orientations": ["n"],
     "filePaths": ["src/assets/rooms/rootcellar-n.webp"],
+    "doors": ["s"],
+    "colors": ["green"],
     "list": "main"
   },
   {
@@ -515,6 +661,8 @@
     "name": "Rotunda",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/rotunda-n.webp", "src/assets/rooms/rotunda-e.webp", "src/assets/rooms/rotunda-s.webp", "src/assets/rooms/rotunda-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -522,6 +670,8 @@
     "name": "Rumpus Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/rumpusroom-n.webp", "src/assets/rooms/rumpusroom-e.webp", "src/assets/rooms/rumpusroom-s.webp", "src/assets/rooms/rumpusroom-w.webp"],
+    "doors": ["ns", "ew", "ns", "ew"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -529,6 +679,8 @@
     "name": "Sauna",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/sauna-n.webp", "src/assets/rooms/sauna-e.webp", "src/assets/rooms/sauna-s.webp", "src/assets/rooms/sauna-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -536,6 +688,8 @@
     "name": "Schoolhouse",
     "orientations": ["n"],
     "filePaths": ["src/assets/rooms/schoolhouse-n.webp"],
+    "doors": ["s"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -543,6 +697,8 @@
     "name": "Secret Garden",
     "orientations": ["n", "e", "w"],
     "filePaths": ["src/assets/rooms/secretgarden-n.webp", "src/assets/rooms/secretgarden-e.webp", "src/assets/rooms/secretgarden-w.webp"],
+    "doors": ["esw", "nsw", "nes"],
+    "colors": ["green"],
     "list": "main"
   },
   {
@@ -550,6 +706,8 @@
     "name": "Secret Passage",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/secretpassage-n.webp", "src/assets/rooms/secretpassage-e.webp", "src/assets/rooms/secretpassage-s.webp", "src/assets/rooms/secretpassage-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["orange"],
     "list": "main"
   },
   {
@@ -557,6 +715,8 @@
     "name": "Security",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/security-n.webp", "src/assets/rooms/security-e.webp", "src/assets/rooms/security-s.webp", "src/assets/rooms/security-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -564,6 +724,8 @@
     "name": "Servant's Quarters",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/servantsquarters-n.webp", "src/assets/rooms/servantsquarters-e.webp", "src/assets/rooms/servantsquarters-s.webp", "src/assets/rooms/servantsquarters-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "main"
   },
   {
@@ -571,6 +733,8 @@
     "name": "Shelter",
     "orientations": ["n"],
     "filePaths": ["src/assets/rooms/shelter-n.webp"],
+    "doors": ["s"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -578,6 +742,8 @@
     "name": "Showroom",
     "orientations": ["ns", "ew"],
     "filePaths": ["src/assets/rooms/showroom-ns.webp", "src/assets/rooms/showroom-ew.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["yellow"],
     "list": "main"
   },
   {
@@ -585,6 +751,8 @@
     "name": "Shrine",
     "orientations": ["n"],
     "filePaths": ["src/assets/rooms/shrine-n.webp"],
+    "doors": ["s"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -592,6 +760,8 @@
     "name": "Solarium",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/solarium-n.webp", "src/assets/rooms/solarium-e.webp", "src/assets/rooms/solarium-s.webp", "src/assets/rooms/solarium-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["green"],
     "list": "main"
   },
   {
@@ -599,6 +769,8 @@
     "name": "Spare Room",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/rooms/spareroom-n.webp", "src/assets/rooms/spareroom-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -606,6 +778,8 @@
     "name": "Storeroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/storeroom-n.webp", "src/assets/rooms/storeroom-e.webp", "src/assets/rooms/storeroom-s.webp", "src/assets/rooms/storeroom-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -613,6 +787,8 @@
     "name": "Study",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/study-n.webp", "src/assets/rooms/study-e.webp", "src/assets/rooms/study-s.webp", "src/assets/rooms/study-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -620,6 +796,8 @@
     "name": "Terrace",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/terrace-n.webp", "src/assets/rooms/terrace-e.webp", "src/assets/rooms/terrace-s.webp", "src/assets/rooms/terrace-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["green"],
     "list": "main"
   },
   {
@@ -627,6 +805,8 @@
     "name": "The Armory",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/thearmory-n.webp", "src/assets/rooms/thearmory-e.webp", "src/assets/rooms/thearmory-s.webp", "src/assets/rooms/thearmory-w.webp"],
+    "doors": ["nesw", "nesw", "nesw", "nesw"],
+    "colors": ["yellow", "black"],
     "list": "main"
   },
   {
@@ -634,6 +814,8 @@
     "name": "The Foundation",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/thefoundation-n.webp", "src/assets/rooms/thefoundation-e.webp", "src/assets/rooms/thefoundation-s.webp", "src/assets/rooms/thefoundation-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -641,6 +823,8 @@
     "name": "The Kennel",
     "orientations": ["n", "w"],
     "filePaths": ["src/assets/rooms/thekennel-n.webp", "src/assets/rooms/thekennel-w.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -648,6 +832,8 @@
     "name": "The Pool",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/thepool-n.webp", "src/assets/rooms/thepool-e.webp", "src/assets/rooms/thepool-s.webp", "src/assets/rooms/thepool-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -655,6 +841,8 @@
     "name": "Throne Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/throneroom-n.webp", "src/assets/rooms/throneroom-e.webp", "src/assets/rooms/throneroom-s.webp", "src/assets/rooms/throneroom-w.webp"],
+    "doors": ["nesw", "nesw", "nesw", "nesw"],
+    "colors": ["black"],
     "list": "main"
   },
   {
@@ -662,6 +850,8 @@
     "name": "Tomb",
     "orientations": ["n"],
     "filePaths": ["src/assets/rooms/tomb-n.webp"],
+    "doors": ["nesw"],
+    "colors": ["black"],
     "list": "main"
   },
   {
@@ -669,6 +859,8 @@
     "name": "Toolshed",
     "orientations": ["n"],
     "filePaths": ["src/assets/rooms/toolshed-n.webp"],
+    "doors": ["s"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -676,6 +868,8 @@
     "name": "Trading Post",
     "orientations": ["n"],
     "filePaths": ["src/assets/rooms/tradingpost-n.webp"],
+    "doors": ["s"],
+    "colors": ["yellow"],
     "list": "main"
   },
   {
@@ -683,6 +877,8 @@
     "name": "Treasure Trove",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/treasuretrove-n.webp", "src/assets/rooms/treasuretrove-e.webp", "src/assets/rooms/treasuretrove-s.webp", "src/assets/rooms/treasuretrove-w.webp"],
+    "doors": ["nesw", "nesw", "nesw", "nesw"],
+    "colors": ["black"],
     "list": "main"
   },
   {
@@ -690,6 +886,8 @@
     "name": "Trophy Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/trophyroom-n.webp", "src/assets/rooms/trophyroom-e.webp", "src/assets/rooms/trophyroom-s.webp", "src/assets/rooms/trophyroom-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -697,6 +895,8 @@
     "name": "Tunnel",
     "orientations": ["n"],
     "filePaths": ["src/assets/rooms/tunnel-n.webp"],
+    "doors": ["ns"],
+    "colors": ["orange"],
     "list": "main"
   },
   {
@@ -704,6 +904,8 @@
     "name": "Utility Closet",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/utilitycloset-n.webp", "src/assets/rooms/utilitycloset-e.webp", "src/assets/rooms/utilitycloset-s.webp", "src/assets/rooms/utilitycloset-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -711,6 +913,8 @@
     "name": "Vault",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/vault-n.webp", "src/assets/rooms/vault-e.webp", "src/assets/rooms/vault-s.webp", "src/assets/rooms/vault-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -718,6 +922,8 @@
     "name": "Veranda",
     "orientations": ["n", "s"],
     "filePaths": ["src/assets/rooms/veranda-n.webp", "src/assets/rooms/veranda-s.webp"],
+    "doors": ["ns", "ns"],
+    "colors": ["green"],
     "list": "main"
   },
   {
@@ -725,6 +931,8 @@
     "name": "Vestibule",
     "orientations": ["4"],
     "filePaths": ["src/assets/rooms/vestibule-4.webp"],
+    "doors": ["nesw"],
+    "colors": ["orange"],
     "list": "main"
   },
   {
@@ -732,6 +940,8 @@
     "name": "Walk-in Closet",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/walkincloset-n.webp", "src/assets/rooms/walkincloset-e.webp", "src/assets/rooms/walkincloset-s.webp", "src/assets/rooms/walkincloset-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -739,6 +949,8 @@
     "name": "Weight Room",
     "orientations": ["4"],
     "filePaths": ["src/assets/rooms/weightroom-4.webp"],
+    "doors": ["nesw"],
+    "colors": ["red"],
     "list": "main"
   },
   {
@@ -746,6 +958,8 @@
     "name": "West Wing Hall",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/westwinghall-n.webp", "src/assets/rooms/westwinghall-e.webp", "src/assets/rooms/westwinghall-s.webp", "src/assets/rooms/westwinghall-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["orange"],
     "list": "main"
   },
   {
@@ -753,6 +967,8 @@
     "name": "Wine Cellar",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/winecellar-n.webp", "src/assets/rooms/winecellar-e.webp", "src/assets/rooms/winecellar-s.webp", "src/assets/rooms/winecellar-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -760,6 +976,8 @@
     "name": "Workshop",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/rooms/workshop-n.webp", "src/assets/rooms/workshop-e.webp", "src/assets/rooms/workshop-s.webp", "src/assets/rooms/workshop-w.webp"],
+    "doors": ["ns", "ew", "ns", "ew"],
+    "colors": ["blue"],
     "list": "main"
   },
   {
@@ -767,6 +985,8 @@
     "name": "Antechamber",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/antechamber-open.webp"],
+    "doors": ["nesw"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -774,6 +994,8 @@
     "name": "Antechamber",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/antechamber.webp"],
+    "doors": ["nesw"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -781,6 +1003,8 @@
     "name": "Electric Eel Aquarium",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/aquarium-eel-n.webp", "src/assets/other-rooms/aquarium-eel-e.webp", "src/assets/other-rooms/aquarium-eel-s.webp", "src/assets/other-rooms/aquarium-eel-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["yellow", "orange", "green", "purple", "blue", "red"],
     "list": "other"
   },
   {
@@ -788,6 +1012,8 @@
     "name": "Goldfish Aquarium",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/aquarium-goldfish-n.webp", "src/assets/other-rooms/aquarium-goldfish-e.webp", "src/assets/other-rooms/aquarium-goldfish-s.webp", "src/assets/other-rooms/aquarium-goldfish-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["yellow", "orange", "green", "purple", "blue", "red"],
     "list": "other"
   },
   {
@@ -795,6 +1021,8 @@
     "name": "Starfish Aquarium",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/aquarium-starfish-n.webp", "src/assets/other-rooms/aquarium-starfish-e.webp", "src/assets/other-rooms/aquarium-starfish-s.webp", "src/assets/other-rooms/aquarium-starfish-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["yellow", "orange", "green", "purple", "blue", "red"],
     "list": "other"
   },
   {
@@ -802,6 +1030,8 @@
     "name": "Archived Floor Plan",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/archivetile.webp"],
+    "doors": [""],
+    "colors": [],
     "list": "other"
   },
   {
@@ -809,6 +1039,8 @@
     "name": "Break Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/billiardroom-breakroom-n.webp", "src/assets/other-rooms/billiardroom-breakroom-e.webp", "src/assets/other-rooms/billiardroom-breakroom-s.webp", "src/assets/other-rooms/billiardroom-breakroom-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -816,6 +1048,8 @@
     "name": "Pool Hall",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/billiardroom-poolhallA-n.webp", "src/assets/other-rooms/billiardroom-poolhallA-e.webp", "src/assets/other-rooms/billiardroom-poolhallA-s.webp", "src/assets/other-rooms/billiardroom-poolhallA-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["orange"],
     "list": "other"
   },
   {
@@ -823,6 +1057,8 @@
     "name": "Pool Hall",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/billiardroom-poolhallB-n.webp", "src/assets/other-rooms/billiardroom-poolhallB-e.webp", "src/assets/other-rooms/billiardroom-poolhallB-s.webp", "src/assets/other-rooms/billiardroom-poolhallB-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["orange"],
     "list": "other"
   },
   {
@@ -830,6 +1066,8 @@
     "name": "Pool Hall",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/billiardroom-poolhallC-n.webp", "src/assets/other-rooms/billiardroom-poolhallC-e.webp", "src/assets/other-rooms/billiardroom-poolhallC-s.webp", "src/assets/other-rooms/billiardroom-poolhallC-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["orange"],
     "list": "other"
   },
   {
@@ -837,6 +1075,8 @@
     "name": "Speakeasy",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/billiardroom-speakeasy-n.webp", "src/assets/other-rooms/billiardroom-speakeasy-e.webp", "src/assets/other-rooms/billiardroom-speakeasy-s.webp", "src/assets/other-rooms/billiardroom-speakeasy-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -844,6 +1084,8 @@
     "name": "Boudoir",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/boudoir-obs-n.webp", "src/assets/other-rooms/boudoir-obs-e.webp", "src/assets/other-rooms/boudoir-obs-s.webp", "src/assets/other-rooms/boudoir-obs-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -851,6 +1093,8 @@
     "name": "Boudoir",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/boudoir-par-n.webp", "src/assets/other-rooms/boudoir-par-e.webp", "src/assets/other-rooms/boudoir-par-s.webp", "src/assets/other-rooms/boudoir-par-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -858,6 +1102,8 @@
     "name": "Boudoir",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/boudoir-walk-n.webp", "src/assets/other-rooms/boudoir-walk-e.webp", "src/assets/other-rooms/boudoir-walk-s.webp", "src/assets/other-rooms/boudoir-walk-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -865,6 +1111,8 @@
     "name": "Bunk Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/bunkroom-gems-n.webp", "src/assets/other-rooms/bunkroom-gems-e.webp", "src/assets/other-rooms/bunkroom-gems-s.webp", "src/assets/other-rooms/bunkroom-gems-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -872,6 +1120,8 @@
     "name": "Bunk Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/bunkroom-gold-n.webp", "src/assets/other-rooms/bunkroom-gold-e.webp", "src/assets/other-rooms/bunkroom-gold-s.webp", "src/assets/other-rooms/bunkroom-gold-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -879,6 +1129,8 @@
     "name": "Bunk Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/bunkroom-keys-n.webp", "src/assets/other-rooms/bunkroom-keys-e.webp", "src/assets/other-rooms/bunkroom-keys-s.webp", "src/assets/other-rooms/bunkroom-keys-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -886,6 +1138,8 @@
     "name": "Cloister of Dauja",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/cloister-of-dauja.webp"],
+    "doors": ["nesw"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -893,6 +1147,8 @@
     "name": "Cloister of Draxus",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/cloister-of-draxus.webp"],
+    "doors": ["nesw"],
+    "colors": ["red"],
     "list": "other"
   },
   {
@@ -900,6 +1156,8 @@
     "name": "Cloister of Joya",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/cloister-of-joya.webp"],
+    "doors": ["nesw"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -907,6 +1165,8 @@
     "name": "Cloister of Lydia",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/cloister-of-lydia.webp"],
+    "doors": ["nesw"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -914,6 +1174,8 @@
     "name": "Cloister of Mila",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/cloister-of-mila.webp"],
+    "doors": ["nesw"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -921,6 +1183,8 @@
     "name": "Cloister of Orinda",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/cloister-of-orinda.webp"],
+    "doors": ["nesw"],
+    "colors": ["black"],
     "list": "other"
   },
   {
@@ -928,6 +1192,8 @@
     "name": "Cloister of Rynna",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/cloister-of-rynna.webp"],
+    "doors": ["nesw"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -935,6 +1201,8 @@
     "name": "Cloister of Veia",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/cloister-of-veia.webp"],
+    "doors": ["nesw"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -942,6 +1210,8 @@
     "name": "Bedroom Closet",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/closet-bed-n.webp", "src/assets/other-rooms/closet-bed-e.webp", "src/assets/other-rooms/closet-bed-s.webp", "src/assets/other-rooms/closet-bed-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -949,6 +1219,8 @@
     "name": "Empty Closet",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/closet-empty-n.webp", "src/assets/other-rooms/closet-empty-e.webp", "src/assets/other-rooms/closet-empty-s.webp", "src/assets/other-rooms/closet-empty-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["red"],
     "list": "other"
   },
   {
@@ -956,6 +1228,8 @@
     "name": "Hallway Closet",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/closet-hall-n.webp", "src/assets/other-rooms/closet-hall-e.webp", "src/assets/other-rooms/closet-hall-s.webp", "src/assets/other-rooms/closet-hall-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -963,6 +1237,8 @@
     "name": "Corriyard",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/corriyard-n.webp", "src/assets/other-rooms/corriyard-e.webp", "src/assets/other-rooms/corriyard-s.webp", "src/assets/other-rooms/corriyard-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["orange", "green"],
     "list": "other"
   },
   {
@@ -970,6 +1246,8 @@
     "name": "Courtyard",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/courtyard-digs-n.webp", "src/assets/other-rooms/courtyard-digs-e.webp", "src/assets/other-rooms/courtyard-digs-s.webp", "src/assets/other-rooms/courtyard-digs-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -977,6 +1255,8 @@
     "name": "Courtyard",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/courtyard-gems-n.webp", "src/assets/other-rooms/courtyard-gems-e.webp", "src/assets/other-rooms/courtyard-gems-s.webp", "src/assets/other-rooms/courtyard-gems-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -984,6 +1264,8 @@
     "name": "Empty Floor Plan",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/emptyfloorplan.webp"],
+    "doors": [""],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -991,6 +1273,8 @@
     "name": "Garage",
     "orientations": ["n", "w"],
     "filePaths": ["src/assets/other-rooms/garage-pierce-n.webp", "src/assets/other-rooms/garage-pierce-w.webp"],
+    "doors": ["s", "e"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -998,6 +1282,8 @@
     "name": "Great Hall",
     "orientations": ["ns", "ew"],
     "filePaths": ["src/assets/other-rooms/greathall-ns-unlocked.webp", "src/assets/other-rooms/greathall-ew-unlocked.webp"],
+    "doors": ["nesw", "nesw"],
+    "colors": ["orange"],
     "list": "other"
   },
   {
@@ -1005,6 +1291,8 @@
     "name": "Greenhouse",
     "orientations": ["n", "s"],
     "filePaths": ["src/assets/other-rooms/greenhousesecret-n.webp", "src/assets/other-rooms/greenhousesecret-s.webp"],
+    "doors": ["w", "e"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -1012,6 +1300,8 @@
     "name": "Geist Bedroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/guestbedroom-geist-n.webp", "src/assets/other-rooms/guestbedroom-geist-e.webp", "src/assets/other-rooms/guestbedroom-geist-s.webp", "src/assets/other-rooms/guestbedroom-geist-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -1019,6 +1309,8 @@
     "name": "Guess Bedroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/guestbedroom-guess-n.webp", "src/assets/other-rooms/guestbedroom-guess-e.webp", "src/assets/other-rooms/guestbedroom-guess-s.webp", "src/assets/other-rooms/guestbedroom-guess-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -1026,6 +1318,8 @@
     "name": "Quest Bedroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/guestbedroom-quest-n.webp", "src/assets/other-rooms/guestbedroom-quest-e.webp", "src/assets/other-rooms/guestbedroom-quest-s.webp", "src/assets/other-rooms/guestbedroom-quest-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -1033,6 +1327,8 @@
     "name": "Hallway",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/hallway-1key-n.webp", "src/assets/other-rooms/hallway-1key-e.webp", "src/assets/other-rooms/hallway-1key-s.webp", "src/assets/other-rooms/hallway-1key-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["orange"],
     "list": "other"
   },
   {
@@ -1040,6 +1336,8 @@
     "name": "Hallway",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/hallway-2keys-n.webp", "src/assets/other-rooms/hallway-2keys-e.webp", "src/assets/other-rooms/hallway-2keys-s.webp", "src/assets/other-rooms/hallway-2keys-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["orange"],
     "list": "other"
   },
   {
@@ -1047,6 +1345,8 @@
     "name": "Hallway",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/hallway-4keys-n.webp", "src/assets/other-rooms/hallway-4keys-e.webp", "src/assets/other-rooms/hallway-4keys-s.webp", "src/assets/other-rooms/hallway-4keys-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["orange"],
     "list": "other"
   },
   {
@@ -1054,6 +1354,8 @@
     "name": "Hovel",
     "orientations": ["n"],
     "filePaths": ["src/assets/other-rooms/hovel-n-alt.webp"],
+    "doors": ["s"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -1061,6 +1363,8 @@
     "name": "Mail Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/mailroom-n-deliv.webp", "src/assets/other-rooms/mailroom-e-deliv.webp", "src/assets/other-rooms/mailroom-s-deliv.webp", "src/assets/other-rooms/mailroom-w-deliv.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1068,6 +1372,8 @@
     "name": "Mail Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/mailroom-freight-n.webp", "src/assets/other-rooms/mailroom-freight-e.webp", "src/assets/other-rooms/mailroom-freight-s.webp", "src/assets/other-rooms/mailroom-freight-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1075,6 +1381,8 @@
     "name": "Mail Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/mailroom-intransit-n.webp", "src/assets/other-rooms/mailroom-intransit-e.webp", "src/assets/other-rooms/mailroom-intransit-s.webp", "src/assets/other-rooms/mailroom-intransit-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1082,6 +1390,8 @@
     "name": "Mail Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/mailroom-nocontact-n.webp", "src/assets/other-rooms/mailroom-nocontact-e.webp", "src/assets/other-rooms/mailroom-nocontact-s.webp", "src/assets/other-rooms/mailroom-nocontact-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1089,6 +1399,8 @@
     "name": "Mail Room",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/mailroom-sameday-n.webp", "src/assets/other-rooms/mailroom-sameday-e.webp", "src/assets/other-rooms/mailroom-sameday-s.webp", "src/assets/other-rooms/mailroom-sameday-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1096,6 +1408,8 @@
     "name": "Nook",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/nook-2keys-n.webp", "src/assets/other-rooms/nook-2keys-e.webp", "src/assets/other-rooms/nook-2keys-s.webp", "src/assets/other-rooms/nook-2keys-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1103,6 +1417,8 @@
     "name": "Breakfast Nook",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/nook-breakfast-n.webp", "src/assets/other-rooms/nook-breakfast-e.webp", "src/assets/other-rooms/nook-breakfast-s.webp", "src/assets/other-rooms/nook-breakfast-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1110,6 +1426,8 @@
     "name": "Reading Nook",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/nook-reading-n.webp", "src/assets/other-rooms/nook-reading-e.webp", "src/assets/other-rooms/nook-reading-s.webp", "src/assets/other-rooms/nook-reading-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1117,6 +1435,8 @@
     "name": "Nursery",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/nursery-10-n.webp", "src/assets/other-rooms/nursery-10-e.webp", "src/assets/other-rooms/nursery-10-s.webp", "src/assets/other-rooms/nursery-10-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -1124,6 +1444,8 @@
     "name": "Indoor Nursery",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/nursery-indoor-n.webp", "src/assets/other-rooms/nursery-indoor-e.webp", "src/assets/other-rooms/nursery-indoor-s.webp", "src/assets/other-rooms/nursery-indoor-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -1131,6 +1453,8 @@
     "name": "Nurse's Station",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/nursesstation-n.webp", "src/assets/other-rooms/nursesstation-e.webp", "src/assets/other-rooms/nursesstation-s.webp", "src/assets/other-rooms/nursesstation-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -1138,6 +1462,8 @@
     "name": "Parlor",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/parlor-3gems-n.webp", "src/assets/other-rooms/parlor-3gems-e.webp", "src/assets/other-rooms/parlor-3gems-s.webp", "src/assets/other-rooms/parlor-3gems-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1145,6 +1471,8 @@
     "name": "Funeral Parlor",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/parlor-funeral-n.webp", "src/assets/other-rooms/parlor-funeral-e.webp", "src/assets/other-rooms/parlor-funeral-s.webp", "src/assets/other-rooms/parlor-funeral-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["red"],
     "list": "other"
   },
   {
@@ -1152,6 +1480,8 @@
     "name": "Parlor",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/parlor-riddle-n.webp", "src/assets/other-rooms/parlor-riddle-e.webp", "src/assets/other-rooms/parlor-riddle-s.webp", "src/assets/other-rooms/parlor-riddle-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1159,6 +1489,8 @@
     "name": "Parlor",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/parlor-windup-n.webp", "src/assets/other-rooms/parlor-windup-e.webp", "src/assets/other-rooms/parlor-windup-s.webp", "src/assets/other-rooms/parlor-windup-w.webp"],
+    "doors": ["sw", "nw", "ne", "es"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1166,6 +1498,8 @@
     "name": "Root Cellar",
     "orientations": ["n"],
     "filePaths": ["src/assets/other-rooms/rootcellar-n-alt.webp"],
+    "doors": ["s"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -1173,6 +1507,8 @@
     "name": "Rotunda",
     "orientations": ["any"],
     "filePaths": ["src/assets/other-rooms/rotunda-old.webp"],
+    "doors": ["sw"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1180,6 +1516,8 @@
     "name": "Schoolhouse",
     "orientations": ["n"],
     "filePaths": ["src/assets/other-rooms/schoolhouse-n-alt.webp"],
+    "doors": ["s"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1187,6 +1525,8 @@
     "name": "Shelter",
     "orientations": ["n"],
     "filePaths": ["src/assets/other-rooms/shelter-n-alt.webp"],
+    "doors": ["s"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1194,6 +1534,8 @@
     "name": "Shrine",
     "orientations": ["n"],
     "filePaths": ["src/assets/other-rooms/shrine-n-alt.webp"],
+    "doors": ["s"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1201,6 +1543,8 @@
     "name": "Spare Bedroom",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/other-rooms/sparebedroom-n.webp", "src/assets/other-rooms/sparebedroom-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -1208,6 +1552,8 @@
     "name": "Spare Greenroom",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/other-rooms/sparegreenroom-n.webp", "src/assets/other-rooms/sparegreenroom-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -1215,6 +1561,8 @@
     "name": "Spare Hall",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/other-rooms/sparehall-n.webp", "src/assets/other-rooms/sparehall-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["orange"],
     "list": "other"
   },
   {
@@ -1222,6 +1570,8 @@
     "name": "Spare Foyer",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/other-rooms/spareroom-foyer-n.webp", "src/assets/other-rooms/spareroom-foyer-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["orange"],
     "list": "other"
   },
   {
@@ -1229,6 +1579,8 @@
     "name": "Spare Great Hall",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/other-rooms/spareroom-greathall-n.webp", "src/assets/other-rooms/spareroom-greathall-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["orange"],
     "list": "other"
   },
   {
@@ -1236,6 +1588,8 @@
     "name": "Her Ladyship's Spare Room",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/other-rooms/spareroom-ladyships-n.webp", "src/assets/other-rooms/spareroom-ladyships-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -1243,6 +1597,8 @@
     "name": "Spare Master Bedroom",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/other-rooms/spareroom-master-n.webp", "src/assets/other-rooms/spareroom-master-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -1250,6 +1606,8 @@
     "name": "Spare Patio",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/other-rooms/spareroom-patio-n.webp", "src/assets/other-rooms/spareroom-patio-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -1257,6 +1615,8 @@
     "name": "Spare Secret Passage",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/spareroom-secret-n.webp", "src/assets/other-rooms/spareroom-secret-e.webp", "src/assets/other-rooms/spareroom-secret-s.webp", "src/assets/other-rooms/spareroom-secret-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["orange"],
     "list": "other"
   },
   {
@@ -1264,6 +1624,8 @@
     "name": "Servant's Spare Quarters",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/other-rooms/spareroom-servants-n.webp", "src/assets/other-rooms/spareroom-servants-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["purple"],
     "list": "other"
   },
   {
@@ -1271,6 +1633,8 @@
     "name": "Spare Terrace",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/other-rooms/spareroom-terrace-n.webp", "src/assets/other-rooms/spareroom-terrace-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -1278,6 +1642,8 @@
     "name": "Spare Veranda",
     "orientations": ["n", "e"],
     "filePaths": ["src/assets/other-rooms/spareroom-veranda-n.webp", "src/assets/other-rooms/spareroom-veranda-e.webp"],
+    "doors": ["ns", "ew"],
+    "colors": ["green"],
     "list": "other"
   },
   {
@@ -1285,6 +1651,8 @@
     "name": "Storeroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/storeroom-gems-n.webp", "src/assets/other-rooms/storeroom-gems-e.webp", "src/assets/other-rooms/storeroom-gems-s.webp", "src/assets/other-rooms/storeroom-gems-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1292,6 +1660,8 @@
     "name": "Storeroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/storeroom-gold-n.webp", "src/assets/other-rooms/storeroom-gold-e.webp", "src/assets/other-rooms/storeroom-gold-s.webp", "src/assets/other-rooms/storeroom-gold-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1299,6 +1669,8 @@
     "name": "Storeroom",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/storeroom-keys-n.webp", "src/assets/other-rooms/storeroom-keys-e.webp", "src/assets/other-rooms/storeroom-keys-s.webp", "src/assets/other-rooms/storeroom-keys-w.webp"],
+    "doors": ["s", "w", "n", "e"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1306,6 +1678,8 @@
     "name": "The Pool",
     "orientations": ["n"],
     "filePaths": ["src/assets/other-rooms/thepool-permapump-n.webp"],
+    "doors": ["esw"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1313,6 +1687,8 @@
     "name": "Throne of the Blue Prince",
     "orientations": ["n", "e", "s", "w"],
     "filePaths": ["src/assets/other-rooms/throneroom-b-n.webp", "src/assets/other-rooms/throneroom-b-e.webp", "src/assets/other-rooms/throneroom-b-s.webp", "src/assets/other-rooms/throneroom-b-w.webp"],
+    "doors": ["esw", "nsw", "new", "nes"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1320,6 +1696,8 @@
     "name": "Tomb",
     "orientations": ["n"],
     "filePaths": ["src/assets/other-rooms/tomb-n-alt.webp"],
+    "doors": ["nesw"],
+    "colors": ["black"],
     "list": "other"
   },
   {
@@ -1327,6 +1705,8 @@
     "name": "Toolshed",
     "orientations": ["n"],
     "filePaths": ["src/assets/other-rooms/toolshed-n-alt.webp"],
+    "doors": ["s"],
+    "colors": ["blue"],
     "list": "other"
   },
   {
@@ -1334,6 +1714,8 @@
     "name": "Trading Post",
     "orientations": ["n"],
     "filePaths": ["src/assets/other-rooms/tradingpost-n-alt.webp"],
+    "doors": ["s"],
+    "colors": ["yellow"],
     "list": "other"
   }
 ]

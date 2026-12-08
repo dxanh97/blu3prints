@@ -8,15 +8,20 @@ export interface Card {
   name: string
   room: string
   dir: string
+  doors: string
+  colors: string[]
   search: string
   order: number
 }
 
-const roomByCardId: Record<string, { room: Room; orientation: string; order: number } | undefined> = {}
+const roomByCardId: Record<
+  string,
+  { room: Room; orientation: string; doors: string; order: number } | undefined
+> = {}
 for (const room of rooms) {
   room.filePaths.forEach((path, i) => {
     const id = path.split('/').pop()!.replace(/\.webp$/, '')
-    roomByCardId[id] = { room, orientation: room.orientations[i], order: i }
+    roomByCardId[id] = { room, orientation: room.orientations[i], doors: room.doors[i], order: i }
   })
 }
 
@@ -29,8 +34,10 @@ const toCards = (modules: Record<string, string>): Card[] =>
       const room = entry?.room.id ?? id
       const dir = entry && entry.orientation !== 'any' ? entry.orientation.toUpperCase() : ''
       const search = `${name} ${id.replace(/-/g, ' ')}`.toLowerCase()
+      const doors = entry?.doors ?? ''
+      const colors = entry?.room.colors ?? []
       const order = entry?.order ?? 0
-      return { id, url, name, room, dir, search, order }
+      return { id, url, name, room, dir, doors, colors, search, order }
     })
     .sort(
       (a, b) =>

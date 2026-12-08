@@ -95,7 +95,7 @@ Rule of thumb: **wide tracking goes with uppercase and small sizes; never track 
 
 - Spacing is on a loose 2px grid; common values are 4, 6, 8, 10, 12, 16, 18, 20, 22, 28px. Panel rows pad `16px 18px`; dialogs pad `22px` (16px mobile).
 - **Radius is 2px everywhere.** Drafting is sharp-cornered: no pills, no rounded cards.
-- Borders are 1px. The only exceptions are the plan's strokes (solid `.wall`s and the house frame, `var(--wall) solid var(--stroke)`, and a drafted room's hover outline, the same weight in `--accent`): one consistent weight that scales with zoom. Anything positioned against a stroke offsets by `var(--wall) / 2`, never a fixed pixel value.
+- Borders are 1px. The only exceptions are the plan's strokes (solid `.wall`s, the house frame and the Layout view's `.room-side`s, `var(--wall) solid var(--stroke)`, and a drafted room's hover outline, the same weight in `--accent`): one consistent weight that scales with zoom. Anything positioned against a stroke offsets by `var(--wall) / 2`, never a fixed pixel value.
 - Framed panels get a second outer frame (box-shadow ring or `outline` with `outline-offset: 6px`) like a drawing border.
 
 ### Plan geometry
@@ -182,7 +182,7 @@ Framed panel split into rows by `--line-soft` dividers, like a drawing's title b
 Two or more `.btn`s joined edge to edge (shared 1px border) inside a `role="group"` labelled by an eyebrow. Each button has `aria-pressed`; the pressed one gets an `--accent` border and text (no fill), so it reads as the current selection. This pressed look is shared by every toggle `.btn` (`.btn[aria-pressed='true']`), including the note formatting buttons. Used for view settings that pick one of a few modes, never for actions.
 
 ### Plan view switch `.tb-view`
-A title-block row: eyebrow "Plan shows" + a `.seg` of **Rooms** (image icon) and **Notes** (note icon). Rooms shows card art in drafted cells (the default). Notes replaces the art in every drafted cell (`.cell.noted`, solid `--paper-deep`) with `.cell-note`: the room name as a small uppercase `--ink-faint` label (one line, ellipsis), then the cell's notes in `--ink` mono (line breaks, bold and italic kept), or "No notes" in italic `--ink-faint`. Text sizes and padding are fractions of `--cell` with no clamps, so they scale with zoom like the rest of the plan and padding clears the hover outline (`var(--wall) / 2`); long notes fade out at the bottom with a mask instead of cutting through a line. Hover and click behaviour are unchanged. Empty cells look the same in both views. It's a view setting like zoom: saved in `localStorage` (`bp-planner-view`), not included in the JSON export.
+A title-block row: eyebrow "Plan shows" above a full-width `.seg` of three equal buttons, **Rooms** (image icon), **Notes** (note icon) and **Layout** (floor-plan icon). Rooms shows card art in drafted cells (the default). Notes replaces the art in every drafted cell (`.cell.noted`, solid `--paper-deep`) with `.cell-note`: the room name as a small uppercase `--ink-faint` label (one line, ellipsis), then the cell's notes in `--ink` mono (line breaks, bold and italic kept), or "No notes" in italic `--ink-faint`. Text sizes and padding are fractions of `--cell` with no clamps, so they scale with zoom like the rest of the plan and padding clears the hover outline (`var(--wall) / 2`); long notes fade out at the bottom with a mask instead of cutting through a line. Hover and click behaviour are unchanged. Layout (`.cell.outlined`) strips the plan to its skeleton, like an empty architect's plan: every cell, empty or drafted, loses its fill, border and shadow, so only the house frame, the solid walls and the lanterns are drawn. A drafted cell is drawn as a floor-plan room (`RoomWalls`): `.room-walls` holds four `.room-side` bars drawn exactly like a solid `.wall`, `var(--wall)` of solid `--stroke`, centred on the cell edge (the same box as the hover outline), so the walls between rooms run straight into the room's corners and the two read as one drawing. Each side the card has a door on (its `doors` in `src/rooms.json`) gets a centred doorway `--door` (30% of `--cell`) wide, cut with a gradient. Inside it is the room name (`.cell-name`), centred in `--font-display` uppercase `--ink`, a fraction of `--cell` with no clamp, wrapping only between words. Empty cells keep their faint cell code, and hover, the note overlay and clicks work as in Rooms. Empty cells look the same in Rooms and Notes. It's a view setting like zoom: saved in `localStorage` (`bp-planner-view`), not included in the JSON export.
 
 ### Note overlay `.cell-note.cell-note-peek`
 In the Rooms view, hovering or keyboard-focusing a drafted cell that has notes fades them in over the card art: a `--surface-chip` wash covering the cell, with the notes in `--ink` laid out like the notes view (without the room name). Text is a tenth of `--cell` but never under 9px, so it stays readable on a zoomed-out plan; long notes fade out at the bottom, and the full text is in the drafted-room dialog. It replaces the cell's native `title`, and the hover outline stays on top. Cells without notes show nothing extra, and touch screens don't show it on tap.
@@ -213,6 +213,7 @@ A CSS grid: `label | 5 × cell` columns, `10 × cell | label` rows (top cell in 
 | Filled (`.filled`) | Card art edge-to-edge, square corners, no outline at rest, drop shadow |
 | Filled hover | `--wall` `--accent` outline fades in, centred on the cell edge; the room stays put (no lift, same shadow) |
 | Filled, notes view (`.filled.noted`) | Room name and notes on `--paper-deep` instead of the art (see Plan view switch) |
+| Layout view (`.outlined`) | No fill, border or shadow; drafted cells show the room's walls and doorways and its name; hover still outlines the cell (see Plan view switch) |
 
 Cell codes are column letter + rank (`C7`), or `TOP` for the extra top cell. Use the same codes anywhere a cell is referred to (titles, dialogs, aria labels).
 
@@ -229,6 +230,8 @@ A small circle in every gap between two cells that can hold rooms (77), plus 25 
 | `--lantern-red` | `#ff3b4e` |
 
 The values are saturated so each reads on `--paper` (at least 3:1) and apart from its neighbours; blue leans cyan so it doesn't sink into the page.
+
+Room colours (each room's `colors` in `src/rooms.json`: the frame colours of its card) use `--room-*` tokens: `--room-yellow` … `--room-red` alias the six lantern colours, and `--room-black` is `#05080f`. They're game data like the lanterns, under the same rules.
 
 **The colours are user data, not UI.** The `--lantern-*` tokens are the one place the "single yellow accent" and "red is destructive only" rules don't apply, and they must never be used for chrome. Circles are the one exception to the 2px-radius rule.
 
@@ -322,4 +325,5 @@ Speak like a drawing, briefly.
 
 ## 9. Known debt
 
-- None right now. Room names, groups and orientations come from `src/rooms.json`.
+- Room names, groups, orientations, doors and colours come from `src/rooms.json`.
+- **Throwaway: the `#verify` page** (`src/Verify.tsx`, loaded by `main.tsx` only in dev, so it's not in the production build). It steps through every card (main directory first, `←`/`→` keys or Prev/Next), draws its Layout-view walls and doorways on top of the card art at the same size (a Skeleton toggle hides them), edits doors per card and colours per room (kept in `localStorage`, `bp-verify-edits`), and exports the corrected `rooms.json`. It breaks the no-shortcuts rule on purpose. Delete it, its `.verify*` styles and the `Root` hash switch in `main.tsx` once the room data is verified.

@@ -3,6 +3,7 @@ import type { ChangeEvent, ReactNode } from 'react';
 import { cards, otherCards, cardById } from './cards';
 import type { Card } from './cards';
 import { parseNote, noteToHtml, htmlToNote, noteIsBlank } from './notes';
+import { RoomWalls } from './RoomWalls';
 
 const ROWS = 10;
 const COLS = 5;
@@ -22,7 +23,8 @@ const ZOOM_MAX = 3;
 const ZOOM_STEP = 0.25;
 
 type LanternColor = (typeof LANTERN_COLORS)[number];
-type View = 'rooms' | 'notes';
+const VIEWS = ['rooms', 'notes', 'layout'] as const;
+type View = (typeof VIEWS)[number];
 type Grid = (string | null)[];
 type Lanterns = Record<string, LanternColor>;
 type Walls = Record<string, true>;
@@ -322,9 +324,10 @@ export default function App() {
     localStorage.setItem(MENU_KEY, menuOpen ? 'open' : 'collapsed');
   }, [menuOpen]);
 
-  const [view, setView] = useState<View>(() =>
-    localStorage.getItem(VIEW_KEY) === 'notes' ? 'notes' : 'rooms',
-  );
+  const [view, setView] = useState<View>(() => {
+    const saved = localStorage.getItem(VIEW_KEY);
+    return VIEWS.find((v) => v === saved) ?? 'rooms';
+  });
   useEffect(() => {
     localStorage.setItem(VIEW_KEY, view);
   }, [view]);
@@ -670,6 +673,13 @@ export default function App() {
             >
               <Icon name="note" /> Notes
             </button>
+            <button
+              className="btn"
+              onClick={() => setView('layout')}
+              aria-pressed={view === 'layout'}
+            >
+              <Icon name="layout" /> Layout
+            </button>
           </div>
         </div>
 
@@ -704,6 +714,7 @@ export default function App() {
             <li>Hover a drafted room to read its notes.</li>
             <li>Use B and I in the notes for bold and italic.</li>
             <li>Switch the plan to notes to read them in place.</li>
+            <li>Switch it to layout to see only the walls and lanterns.</li>
             <li>Right-click a cell to erase it.</li>
             <li>Erasing a cell also removes its notes.</li>
             <li>Click a circle to change its lantern colour.</li>
@@ -903,11 +914,12 @@ function Row({
         const code = cellCode(row, col);
         const noted = !!card && view === 'notes';
         const hasNote = !noteIsBlank(notes[i]);
-        const peekable = !!card && view === 'rooms' && hasNote;
+        const outlined = view === 'layout';
+        const peekable = !!card && !noted && hasNote;
         return (
           <button
             key={i}
-            className={`cell${card ? ' filled' : ''}${noted ? ' noted' : ''}${row === 0 ? ' top' : ''}`}
+            className={`cell${card ? ' filled' : ''}${noted ? ' noted' : ''}${outlined ? ' outlined' : ''}${row === 0 ? ' top' : ''}`}
             style={{ gridRow: row + 1, gridColumn: col + 2 }}
             onClick={() => (card ? onInspect(i) : onPick(i))}
             onMouseEnter={() => onHover({ row, col })}
@@ -942,7 +954,16 @@ function Row({
               </span>
             ) : card ? (
               <>
-                <img src={card.url} alt="" />
+                {outlined ? (
+                  <>
+                    <RoomWalls doors={card.doors} />
+                    <span className="cell-name" aria-hidden="true">
+                      {card.name}
+                    </span>
+                  </>
+                ) : (
+                  <img src={card.url} alt="" />
+                )}
                 {peekable && (
                   <span className="cell-note cell-note-peek" aria-hidden="true">
                     <span className="cell-note-text">
@@ -1428,6 +1449,7 @@ const ICONS = {
   bold: 'M7 5h6a3.5 3.5 0 0 1 0 7H7zm0 7h7a3.5 3.5 0 0 1 0 7H7z',
   italic: 'M10 5h8M6 19h8M14 5l-4 14',
   note: 'M6 4h12v16H6zM9 9h6M9 13h6M9 17h3',
+  layout: 'M4 4h16v16H4zM4 12h5M13 12h7M12 4v4M12 16v4',
 };
 
 type IconName = keyof typeof ICONS;
