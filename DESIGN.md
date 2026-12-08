@@ -61,7 +61,7 @@ Translucent on purpose, so the drafting grid shows through.
 | `--fill-hover` | white at `.08` | Hover fill: buttons, cells, directory cards |
 | `--surface-glass` | `rgba(9,34,68,.6)` | Translucent framed panels over the grid (the title block is solid `--paper-deep`, since room art passes under it) |
 | `--surface-ring` | `rgba(9,34,68,.35)` | Inner ring of a panel's double frame |
-| `--surface-chip` | `rgba(6,22,46,.88)` | Small tags on top of card art (`.dir`) |
+| `--surface-chip` | `rgba(6,22,46,.88)` | Small tags on top of card art (`.dir`) and the note overlay |
 | `--scrim` | `rgba(4,16,34,.72)` | Dialog backdrop |
 
 Contrast: `--ink` and `--ink-dim` pass WCAG AA on `--paper`. `--ink-faint` is for **labels of 10px+ that are decorative or redundant** (the same information is available elsewhere or via `aria-label`); don't use it for the only copy of important text.
@@ -183,6 +183,9 @@ Two or more `.btn`s joined edge to edge (shared 1px border) inside a `role="grou
 
 ### Plan view switch `.tb-view`
 A title-block row: eyebrow "Plan shows" + a `.seg` of **Rooms** (image icon) and **Notes** (note icon). Rooms shows card art in drafted cells (the default). Notes replaces the art in every drafted cell (`.cell.noted`, solid `--paper-deep`) with `.cell-note`: the room name as a small uppercase `--ink-faint` label (one line, ellipsis), then the cell's notes in `--ink` mono (line breaks, bold and italic kept), or "No notes" in italic `--ink-faint`. Text sizes and padding are fractions of `--cell` with no clamps, so they scale with zoom like the rest of the plan and padding clears the outline (`var(--wall) / 2`); long notes fade out at the bottom with a mask instead of cutting through a line. The outline, hover and click behaviour are unchanged. Empty cells look the same in both views. It's a view setting like zoom: saved in `localStorage` (`bp-planner-view`), not included in the JSON export.
+
+### Note overlay `.cell-note.cell-note-peek`
+In the Rooms view, hovering or keyboard-focusing a drafted cell that has notes fades them in over the card art: a `--surface-chip` wash covering the cell, with the notes in `--ink` laid out like the notes view (without the room name). Text is a tenth of `--cell` but never under 9px, so it stays readable on a zoomed-out plan; long notes fade out at the bottom, and the full text is in the drafted-room dialog. It replaces the cell's native `title`, and the outline stays on top. Cells without notes show nothing extra, and touch screens don't show it on tap.
 
 ### Zoom `.zoom`
 A small `--paper-deep` panel (`--line-soft` border, `--shadow-card`) fixed in the bottom-left corner (40px in and 52px up, so it clears the zoomed sheet’s horizontal scrollbar; 12px both ways at ≤960px), shown whether the menu is open or collapsed; the menu covers it where they overlap. It holds zoom out, the current percentage (`.zoom-value`, click to fit the whole plan: it returns to the default view below, scrolls to the top and forgets the saved zoom) and zoom in. 100% means the plan fills the width; until the user zooms, the plan opens at the zoom that fits all of it in the window (never above 100%) and refits when the window is resized; phones (≤600px) open at 100% instead. Range 10–300% in 25% steps; pinch or `Ctrl`/`Cmd` + scroll over the plan zooms smoothly around the pointer. Zoom scales **cells, gaps, lantern circles, plan strokes** and the hit areas together (`--zoom`), so the plan keeps its proportions; 1px hairlines and axis labels keep their size. It's a view setting: saved in `localStorage` (`bp-planner-zoom-level`) only once the user changes it, not included in the JSON export.

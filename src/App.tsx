@@ -697,6 +697,7 @@ export default function App() {
           <ol>
             <li>Click a cell to draft a room.</li>
             <li>Click a drafted room to add notes or reselect it.</li>
+            <li>Hover a drafted room to read its notes.</li>
             <li>Use B and I in the notes for bold and italic.</li>
             <li>Switch the plan to notes to read them in place.</li>
             <li>Right-click a cell to erase it.</li>
@@ -734,7 +735,8 @@ export default function App() {
               key={row}
               row={row}
               grid={grid}
-              notes={view === 'notes' ? notes : null}
+              notes={notes}
+              view={view}
               hover={hover}
               onHover={setHover}
               onPick={setPicking}
@@ -859,7 +861,8 @@ export default function App() {
 interface RowProps {
   row: number;
   grid: Grid;
-  notes: Notes | null;
+  notes: Notes;
+  view: View;
   hover: CellPos | null;
   onHover: (cell: CellPos) => void;
   onPick: (index: number) => void;
@@ -867,7 +870,17 @@ interface RowProps {
   onClear: (index: number) => void;
 }
 
-function Row({ row, grid, notes, hover, onHover, onPick, onInspect, onClear }: RowProps) {
+function Row({
+  row,
+  grid,
+  notes,
+  view,
+  hover,
+  onHover,
+  onPick,
+  onInspect,
+  onClear,
+}: RowProps) {
   const rank = rankOf(row);
   return (
     <>
@@ -884,10 +897,13 @@ function Row({ row, grid, notes, hover, onHover, onPick, onInspect, onClear }: R
         const id = grid[i];
         const card = cardOf(id);
         const code = cellCode(row, col);
+        const noted = !!card && view === 'notes';
+        const hasNote = !noteIsBlank(notes[i]);
+        const peekable = !!card && view === 'rooms' && hasNote;
         return (
           <button
             key={i}
-            className={`cell${card ? ' filled' : ''}${card && notes ? ' noted' : ''}${row === 0 ? ' top' : ''}`}
+            className={`cell${card ? ' filled' : ''}${noted ? ' noted' : ''}${row === 0 ? ' top' : ''}`}
             style={{ gridRow: row + 1, gridColumn: col + 2 }}
             onClick={() => (card ? onInspect(i) : onPick(i))}
             onMouseEnter={() => onHover({ row, col })}
@@ -902,15 +918,17 @@ function Row({ row, grid, notes, hover, onHover, onPick, onInspect, onClear }: R
                 : `${code}: empty. Click to draft a room.`
             }
             title={
-              card
-                ? `${code} · ${cardLabel(card)} (right-click to clear)`
-                : `${code} · empty`
+              peekable
+                ? undefined
+                : card
+                  ? `${code} · ${cardLabel(card)} (right-click to clear)`
+                  : `${code} · empty`
             }
           >
-            {card && notes ? (
+            {card && noted ? (
               <span className="cell-note" aria-hidden="true">
                 <span className="cell-note-room">{card.name}</span>
-                {!noteIsBlank(notes[i]) ? (
+                {hasNote ? (
                   <span className="cell-note-text">
                     <NoteText note={notes[i]} />
                   </span>
@@ -919,7 +937,16 @@ function Row({ row, grid, notes, hover, onHover, onPick, onInspect, onClear }: R
                 )}
               </span>
             ) : card ? (
-              <img src={card.url} alt="" />
+              <>
+                <img src={card.url} alt="" />
+                {peekable && (
+                  <span className="cell-note cell-note-peek" aria-hidden="true">
+                    <span className="cell-note-text">
+                      <NoteText note={notes[i]} />
+                    </span>
+                  </span>
+                )}
+              </>
             ) : (
               <>
                 <span className="cell-code">{code}</span>

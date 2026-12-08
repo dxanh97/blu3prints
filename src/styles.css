@@ -517,6 +517,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   mask-image: linear-gradient(to bottom, black calc(100% - 1.2em), transparent);
 }
 .cell-note-empty { color: var(--ink-faint); font-style: italic; }
+.cell-note-peek {
+  background: var(--surface-chip);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.cell-note-peek .cell-note-text { font-size: max(9px, var(--cell) * 0.1); }
+.cell:focus-visible .cell-note-peek { opacity: 1; }
+@media (hover: hover) {
+  .cell:hover .cell-note-peek { opacity: 1; }
+}
 
 .caption {
   position: fixed;
