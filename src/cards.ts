@@ -55,3 +55,7 @@ export const otherCards = toCards(
 )
 
 export const cardById: Partial<Record<string, Card>> = Object.fromEntries([...cards, ...otherCards].map((c) => [c.id, c]))
+
+export const cardOf = (id: string | null | undefined) => (id ? cardById[id] : undefined)
+
+export const cardLabel = (card: Card) => (card.dir ? `${card.name} · ${card.dir}` : card.name)
