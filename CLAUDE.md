@@ -37,4 +37,5 @@ Blue Prince floor planner: React 19 + Vite + TypeScript (strict), no UI library.
 
 - `npm run dev`: dev server (also configured in `.claude/launch.json`)
 - `npm run typecheck`: `tsc` type check only
+- `npm run format` / `npm run format:check`: Prettier write / check (`src/rooms.json` is excluded; the `#verify` page lays it out)
 - `npm run build`: type check + production build; must pass before finishing
