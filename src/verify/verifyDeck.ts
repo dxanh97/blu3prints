@@ -35,7 +35,11 @@ const roomById: Partial<Record<string, Room>> = Object.fromEntries(
   rooms.map((room) => [room.id, room]),
 );
 
-const cardIdOf = (path: string) => path.split('/').pop()!.replace(/\.webp$/, '');
+const cardIdOf = (path: string) =>
+  path
+    .split('/')
+    .pop()!
+    .replace(/\.webp$/, '');
 
 const sortedDoors = (doors: string) => ROOM_SIDES.filter((side) => doors.includes(side)).join('');
 
@@ -89,7 +93,10 @@ export function toggleColor(edits: Edits, card: Card, color: string): Edits {
 }
 
 export function matchingIndices(query: string): number[] {
-  const terms = query.toLowerCase().split(/[\s-]+/).filter(Boolean);
+  const terms = query
+    .toLowerCase()
+    .split(/[\s-]+/)
+    .filter(Boolean);
   if (!terms.length) return ALL_INDICES;
   return ALL_INDICES.filter((i) => {
     const { card, list } = DECK[i];
@@ -115,5 +122,4 @@ const roomJson = (room: Room) =>
     .map(([key, value]) => `    ${JSON.stringify(key)}: ${jsonValue(value)}`)
     .join(',\n')}\n  }`;
 
-export const roomsJson = (edits: Edits) =>
-  `[\n${withEdits(edits).map(roomJson).join(',\n')}\n]\n`;
+export const roomsJson = (edits: Edits) => `[\n${withEdits(edits).map(roomJson).join(',\n')}\n]\n`;

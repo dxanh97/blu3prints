@@ -1,7 +1,7 @@
-import 'react'
+import 'react';
 
 declare module 'react' {
   interface CSSProperties {
-    [property: `--${string}`]: string | number | undefined
+    [property: `--${string}`]: string | number | undefined;
   }
 }

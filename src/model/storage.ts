@@ -33,8 +33,7 @@ function readJson(...keys: string[]): unknown {
   }
 }
 
-const writeJson = (key: string, value: unknown) =>
-  localStorage.setItem(key, JSON.stringify(value));
+const writeJson = (key: string, value: unknown) => localStorage.setItem(key, JSON.stringify(value));
 
 export function loadGrid(): Grid {
   const saved = readJson(KEYS.grid);

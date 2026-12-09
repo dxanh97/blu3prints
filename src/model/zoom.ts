@@ -8,8 +8,7 @@ export const clampZoom = (zoom: number) =>
   Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(zoom * 100) / 100));
 
 export const stepZoom = (dir: ZoomStep) => (zoom: number) =>
-  (dir > 0
-    ? Math.floor(zoom / ZOOM_STEP + 0.001) + 1
-    : Math.ceil(zoom / ZOOM_STEP - 0.001) - 1) * ZOOM_STEP;
+  (dir > 0 ? Math.floor(zoom / ZOOM_STEP + 0.001) + 1 : Math.ceil(zoom / ZOOM_STEP - 0.001) - 1) *
+  ZOOM_STEP;
 
 export const zoomPercent = (zoom: number) => Math.round(zoom * 100);

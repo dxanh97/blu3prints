@@ -103,7 +103,11 @@ export function Verify() {
           </span>
         </div>
         <div className="verify-nav">
-          <button className="btn" onClick={() => step(-1)} disabled={!matches.length || position === 0}>
+          <button
+            className="btn"
+            onClick={() => step(-1)}
+            disabled={!matches.length || position === 0}
+          >
             ← Prev
           </button>
           <button
@@ -169,7 +173,10 @@ export function Verify() {
                   onClick={() => setEdits((e) => toggleColor(e, card, color))}
                   aria-pressed={colors.includes(color)}
                 >
-                  <span className="verify-swatch" style={{ '--room-color': `var(--room-${color})` }} />
+                  <span
+                    className="verify-swatch"
+                    style={{ '--room-color': `var(--room-${color})` }}
+                  />
                   {color}
                 </button>
               ))}

@@ -1,11 +1,5 @@
 import { COLS, ROWS, TOP_COL, cellCode } from './grid';
-import {
-  HALF_GAP,
-  cellCenterX,
-  cellCenterY,
-  cellLeft,
-  cellRight,
-} from './planGeometry';
+import { HALF_GAP, cellCenterX, cellCenterY, cellLeft, cellRight } from './planGeometry';
 
 export const LANTERN_COLORS = ['yellow', 'orange', 'green', 'purple', 'blue', 'red'] as const;
 
@@ -61,7 +55,13 @@ function buildLanterns(): Lantern[] {
     );
   }
   for (let r = 1; r < ROWS; r++) {
-    add(`ol:${r}`, `left of ${cellCode(r, 0)}`, 0, `calc(${cellLeft(0)} - ${HALF_GAP})`, cellCenterY(r));
+    add(
+      `ol:${r}`,
+      `left of ${cellCode(r, 0)}`,
+      0,
+      `calc(${cellLeft(0)} - ${HALF_GAP})`,
+      cellCenterY(r),
+    );
     add(
       `or:${r}`,
       `right of ${cellCode(r, COLS - 1)}`,
